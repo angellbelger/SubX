@@ -4,870 +4,836 @@
   <meta charset="utf-8">
   <title>Angell Bëlger</title>
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
-  <meta content="" name="keywords">
-  <meta content="" name="description">
+  <meta content="Angell Bëlger — Software Engineer, Law Enforcement Officer, and member of the Intelligence Department." name="description">
+  <meta content="Angell Belger, software engineer, public security, intelligence, Data-Criminis, SINESP, deduction" name="keywords">
 
   <!-- Favicons -->
   <link href="img/favicon.ico" rel="icon">
   <link href="img/apple-touch-icon.png" rel="apple-touch-icon">
 
-  <!-- Bootstrap CSS File -->
-  <link href="lib/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
 
-  <!-- Libraries CSS Files -->
-  <link href="lib/font-awesome/css/font-awesome.min.css" rel="stylesheet">
-  <link href="lib/animate/animate.min.css" rel="stylesheet">
-  <link href="lib/ionicons/css/ionicons.min.css" rel="stylesheet">
-  <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
-  <link href="lib/lightbox/css/lightbox.min.css" rel="stylesheet">
+  <!-- Shared Stylesheet (tokens, nav, hero, footer, to-top) -->
+  <link href="css/article.css" rel="stylesheet">
 
-  <!-- Main Stylesheet File -->
-  <link href="css/style.css" rel="stylesheet">
+  <!-- Page-specific: home sections -->
+  <style>
+  /* ---------- brand wordmark ---------- */
+  .nav-brand.of{
+    font-family:'UnifrakturMaguntia','Old English Text MT',serif;
+    font-size:24px;letter-spacing:0;text-transform:none;line-height:1;
+  }
 
-  <!-- =======================================================
+  /* ---------- hero ---------- */
+  .hero.home{min-height:90vh;padding:140px 0 96px;align-items:center;}
+  .hero.home .hero-inner{text-align:center;}
+  .hero.home .hero-title{max-width:18ch;margin-left:auto;margin-right:auto;}
+  .hero.home .hero-dek{
+    font-style:normal;font-family:var(--serif);max-width:62ch;
+    margin-left:auto;margin-right:auto;
+    color:rgba(255,255,255,.82);font-size:clamp(15px,1.7vw,17.5px);line-height:1.65;
+    min-height:5.2em;
+  }
+  .hero-rule{width:64px;height:3px;background:#fff;margin:26px auto 0;opacity:.85;}
 
-    Link to ions: https://ionic.io/ionicons/v2/cheatsheet.html
+  /* typing caret */
+  .caret{
+    display:inline-block;width:2px;height:1.05em;background:#fff;
+    margin-left:3px;vertical-align:-2px;animation:blink 1s step-end infinite;
+  }
+  @keyframes blink{50%{opacity:0;}}
+  @media (prefers-reduced-motion:reduce){.caret{display:none;}}
 
-  ======================================================= -->
+  /* ---------- section frame ---------- */
+  .band{max-width:var(--sheet);margin:0 auto;padding:72px 24px 0;}
+  .band.tight{padding-top:52px;}
+  .band-h{text-align:center;margin-bottom:34px;}
+  .band-h h2{
+    font-size:clamp(22px,3vw,30px);font-weight:800;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--ink);
+  }
+  .band-h p{
+    margin-top:10px;font-family:var(--serif);font-size:15.5px;color:var(--muted);
+    max-width:62ch;margin-left:auto;margin-right:auto;line-height:1.6;
+  }
+  .band-h i{display:block;width:46px;height:3px;background:var(--ink);margin:18px auto 0;}
+
+  .panel{background:var(--paper);border:1px solid var(--line);box-shadow:0 24px 60px -34px rgba(0,0,0,.4);}
+
+  /* ---------- about ---------- */
+  .about{display:grid;grid-template-columns:210px 1fr;gap:0;}
+  .about .photo{border-right:1px solid var(--line);padding:30px;display:flex;flex-direction:column;gap:16px;}
+  .about .photo .shotbox{
+    position:relative;aspect-ratio:3/4;background:var(--ink);overflow:hidden;
+  }
+  .about .photo .shotbox img{width:100%;height:100%;object-fit:cover;display:block;}
+  .about .facts p{font-size:12.5px;margin:0 0 7px;color:var(--slate);word-break:break-word;}
+  .about .facts span{
+    display:block;font-family:var(--sans);font-size:9.5px;font-weight:800;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--ink);margin-bottom:1px;
+  }
+  .about .body{padding:32px 34px;}
+  .about .body h3{
+    font-size:12px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--ink);
+    padding-bottom:9px;border-bottom:2px solid var(--ink);margin-bottom:18px;
+  }
+  .about .body .quote{
+    font-family:var(--serif);font-size:18px;line-height:1.68;color:var(--slate);
+  }
+  .about .body .quote em{color:var(--ink);}
+  .about .cta{
+    margin-top:22px;padding-top:18px;border-top:1px solid var(--line-soft);
+    display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  }
+  .btn-ink{
+    display:inline-block;font-family:var(--sans);font-size:11px;font-weight:800;letter-spacing:.18em;
+    text-transform:uppercase;color:#fff;background:var(--ink);padding:11px 20px;
+    border:1px solid var(--ink);transition:background .18s ease,color .18s ease;
+  }
+  .btn-ink:hover{background:transparent;color:var(--ink);}
+  .btn-line{
+    display:inline-block;font-family:var(--sans);font-size:11px;font-weight:800;letter-spacing:.18em;
+    text-transform:uppercase;color:var(--ink);background:transparent;padding:11px 20px;
+    border:1px solid var(--line);transition:border-color .18s ease;
+  }
+  .btn-line:hover{border-color:var(--ink);}
+
+  /* ---------- UN SDGs ---------- */
+  .sdg-lead{
+    font-family:var(--serif);font-size:15.5px;line-height:1.65;color:var(--muted);
+    max-width:78ch;margin:0 auto 30px;text-align:center;
+  }
+  .sdg-lead a{color:var(--ink);border-bottom:1px solid var(--line);}
+  .sdg-lead a:hover{border-color:var(--ink);}
+
+  .sdg{display:grid;grid-template-columns:repeat(3,1fr);gap:20px 28px;}
+  .sdg .g{display:flex;align-items:center;gap:15px;}
+  .sdg .sq{
+    width:66px;height:66px;flex:0 0 66px;position:relative;overflow:hidden;
+    background:var(--c,#777);color:#fff;
+    display:flex;align-items:center;justify-content:center;
+    filter:grayscale(100%);transition:filter .35s ease,transform .35s ease;
+  }
+  .sdg .g:hover .sq{filter:grayscale(0);transform:translateY(-3px);}
+  .sdg .sq .num{font-family:var(--sans);font-size:27px;font-weight:800;line-height:1;letter-spacing:.01em;}
+  .sdg .sq img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;}
+  .sdg .t{min-width:0;}
+  .sdg .t b{
+    display:block;font-family:var(--sans);font-size:12px;font-weight:800;
+    letter-spacing:.16em;text-transform:uppercase;color:var(--ink);
+  }
+  .sdg .t span{
+    display:block;margin-top:4px;font-family:var(--serif);font-size:14.5px;
+    line-height:1.4;color:var(--muted);
+  }
+  .sdg-note{
+    margin-top:30px;padding:14px 16px;
+    background:var(--wash);border:1px solid var(--line-soft);border-left:3px solid var(--ink);
+    font-size:13px;line-height:1.6;color:var(--muted);
+  }
+  .sdg-note b{
+    font-family:var(--sans);font-size:9.5px;font-weight:800;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--ink);display:block;margin-bottom:4px;
+  }
+
+  /* ---------- software cards ---------- */
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  .soft{
+    background:var(--paper);border:1px solid var(--line-soft);padding:26px 22px 22px;
+    display:flex;flex-direction:column;text-align:center;transition:border-color .2s ease,transform .2s ease;
+  }
+  .soft:hover{border-color:var(--ink);transform:translateY(-2px);}
+  .soft .ico{
+    width:76px;height:76px;margin:0 auto 16px;border:1px solid var(--line-soft);
+    overflow:hidden;position:relative;background:var(--paper);
+  }
+  .soft .ico .fb{
+    position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    font-size:10px;font-weight:800;letter-spacing:.1em;color:var(--line);text-align:center;padding:4px;
+  }
+  .soft .ico img{
+    position:absolute;inset:0;width:100%;height:100%;
+    object-fit:contain;background:var(--paper);
+  }
+  .soft h3{font-size:14px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);}
+  .soft p{
+    margin-top:11px;font-family:var(--serif);font-size:14.5px;line-height:1.6;color:var(--muted);flex:1;
+  }
+  .soft .more{
+    margin-top:18px;padding-top:14px;border-top:1px solid var(--line-soft);
+    font-size:10.5px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--ink);
+  }
+  .soft .more.soon{color:var(--line);}
+
+  /* ---------- counters ---------- */
+  .counters{
+    position:relative;margin-top:72px;background:var(--slate) center/cover no-repeat;
+    padding:64px 24px;
+  }
+  .counters:before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.66);}
+  .counters .in{
+    position:relative;max-width:var(--sheet);margin:0 auto;
+    display:grid;grid-template-columns:repeat(4,1fr);gap:0;
+  }
+  .counters .c{text-align:center;color:#fff;padding:6px 12px;border-right:1px solid rgba(255,255,255,.22);}
+  .counters .c:last-child{border-right:0;}
+  .counters .n{font-size:40px;font-weight:800;line-height:1;}
+  .counters .t{
+    margin-top:9px;font-size:10px;font-weight:700;letter-spacing:.2em;
+    text-transform:uppercase;color:rgba(255,255,255,.72);
+  }
+
+  /* ---------- gallery ---------- */
+  .gal{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+  .gal figure{margin:0;cursor:zoom-in;border:1px solid var(--line-soft);background:var(--paper);}
+  .gal .ph{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--wash);}
+  .gal .ph img{
+    width:100%;height:100%;object-fit:cover;display:block;
+    filter:grayscale(100%);transition:filter .35s ease,transform .5s ease;
+  }
+  .gal figure:hover .ph img{filter:grayscale(0);transform:scale(1.03);}
+  .gal figcaption{padding:13px 15px;display:flex;justify-content:space-between;gap:12px;align-items:baseline;}
+  .gal .w{font-size:13px;font-weight:700;color:var(--ink);}
+  .gal .d{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);white-space:nowrap;}
+
+  .lb{
+    position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.92);
+    display:none;align-items:center;justify-content:center;padding:40px 20px;
+  }
+  .lb.on{display:flex;}
+  .lb img{max-width:100%;max-height:86vh;display:block;}
+  .lb .cap{
+    position:absolute;bottom:18px;left:0;right:0;text-align:center;color:#fff;
+    font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+  }
+  .lb .x{position:absolute;top:16px;right:20px;color:#fff;font-size:26px;cursor:pointer;line-height:1;}
+
+  /* ---------- quotes ---------- */
+  .quotes{
+    position:relative;margin-top:72px;background:var(--slate) center/cover no-repeat;padding:70px 24px;
+  }
+  .quotes:before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.72);}
+  .quotes .in{
+    position:relative;max-width:var(--sheet);margin:0 auto;
+    display:grid;grid-template-columns:repeat(2,1fr);gap:34px;
+  }
+  .quotes .q{color:#fff;border-left:3px solid rgba(255,255,255,.5);padding-left:22px;}
+  .quotes .q p{font-family:var(--serif);font-size:20px;line-height:1.5;font-style:italic;}
+  .quotes .q .who{
+    margin-top:14px;display:flex;align-items:center;gap:11px;
+    font-size:10.5px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.75);
+  }
+  .quotes .q .who img{width:30px;height:30px;border-radius:50%;object-fit:cover;}
+
+  /* ---------- posts ---------- */
+  .posts{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  .post{
+    background:var(--paper);border:1px solid var(--line-soft);display:flex;flex-direction:column;
+    transition:border-color .2s ease;
+  }
+  .post:hover{border-color:var(--ink);}
+  .post .ph{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--wash);}
+  .post .ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease;}
+  .post:hover .ph img{transform:scale(1.04);}
+  .post .bd{padding:18px 20px 20px;flex:1;display:flex;flex-direction:column;}
+  .post .cat{
+    font-size:9.5px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--ink);border:1px solid var(--line);padding:3px 8px;align-self:flex-start;
+  }
+  .post h3{margin-top:12px;font-size:16px;font-weight:700;color:var(--ink);line-height:1.3;}
+  .post p{margin-top:8px;font-family:var(--serif);font-size:14.5px;line-height:1.6;color:var(--muted);flex:1;}
+  .post .ft{
+    margin-top:16px;padding-top:12px;border-top:1px solid var(--line-soft);
+    display:flex;justify-content:space-between;align-items:center;gap:10px;
+    font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);
+  }
+  .post .ft .au{display:flex;align-items:center;gap:8px;}
+  .post .ft .au img{width:22px;height:22px;border-radius:50%;object-fit:cover;}
+  .post.soon{opacity:.72;}
+
+  /* ---------- contact ---------- */
+  .contact-band{
+    position:relative;margin-top:78px;background:var(--slate) center/cover no-repeat;padding:78px 24px 40px;
+  }
+  .contact-band:before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.74);}
+  .contact-band .in{position:relative;max-width:var(--sheet);margin:0 auto;}
+  .contact{display:grid;grid-template-columns:1fr 1fr;gap:0;}
+  .contact .side-pad{padding:34px 34px;}
+  .contact .side-pad + .side-pad{border-left:1px solid var(--line);}
+  .contact h3{
+    font-size:12px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--ink);
+    padding-bottom:9px;border-bottom:2px solid var(--ink);margin-bottom:18px;
+  }
+  .field{margin-bottom:13px;}
+  .field input,.field textarea{
+    width:100%;font-family:var(--sans);font-size:14px;color:var(--slate);
+    padding:11px 13px;border:1px solid var(--line);background:var(--paper);
+  }
+  .field input:focus,.field textarea:focus{outline:none;border-color:var(--ink);}
+  .field textarea{resize:vertical;min-height:118px;}
+  .contact .lead{font-family:var(--serif);font-size:16px;line-height:1.65;color:var(--slate);}
+  .contact .info{margin-top:20px;}
+  .contact .info li{
+    display:flex;gap:10px;align-items:flex-start;padding:8px 0;font-size:14px;
+    border-bottom:1px solid var(--line-soft);
+  }
+  .contact .info li:last-child{border-bottom:0;}
+  .contact .info b{
+    font-family:var(--sans);font-size:9.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--ink);width:74px;flex:0 0 74px;padding-top:4px;
+  }
+  .home-foot{
+    position:relative;max-width:var(--sheet);margin:0 auto;padding:34px 24px 10px;
+    text-align:center;color:rgba(255,255,255,.7);font-size:12px;
+  }
+  .home-foot strong{color:#fff;}
+  .home-foot .cr{margin-top:6px;font-size:11px;color:rgba(255,255,255,.45);}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:900px){
+    .grid3,.gal,.posts{grid-template-columns:repeat(2,1fr);}
+    .about{grid-template-columns:1fr;}
+    .about .photo{border-right:0;border-bottom:1px solid var(--line);flex-direction:row;gap:22px;}
+    .about .photo .shotbox{width:130px;flex:0 0 130px;aspect-ratio:3/4;}
+    .sdg{grid-template-columns:repeat(2,1fr);}
+    .counters .in{grid-template-columns:repeat(2,1fr);}
+    .counters .c:nth-child(2){border-right:0;}
+    .counters .c:nth-child(1),.counters .c:nth-child(2){padding-bottom:26px;}
+    .quotes .in{grid-template-columns:1fr;gap:28px;}
+    .contact{grid-template-columns:1fr;}
+    .contact .side-pad + .side-pad{border-left:0;border-top:1px solid var(--line);}
+  }
+  @media (max-width:640px){
+    .grid3,.gal,.posts,.sdg{grid-template-columns:1fr;}
+    .band{padding:52px 16px 0;}
+    .hero.home{min-height:76vh;padding:120px 0 70px;}
+    .about .photo{flex-direction:column;}
+    .about .photo .shotbox{width:100%;}
+    .about .body{padding:24px 20px;}
+    .counters .in{grid-template-columns:1fr;}
+    .counters .c{border-right:0;padding-bottom:22px;}
+    .nav-brand.of{font-size:20px;}
+    .hero.home .hero-dek{min-height:9em;}
+  }
+  </style>
 </head>
 
 <body id="page-top">
 
-  <!--/ Nav Star /-->
+<!--/ Nav Start /-->
+<nav class="nav-b" id="mainNav">
+  <div class="nav-inner">
+    <a class="nav-brand of" href="#page-top">Angell Belger</a>
+    <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" id="navToggle">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home" class="active">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#service">Softwares</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#blog">Deduction</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+<!--/ Nav End /-->
 
-  
-  <nav class="navbar navbar-b navbar-trans navbar-expand-md fixed-top" id="mainNav">
-    <div class="container">
-      <p class="font_tesla"><a class="navbar-brand js-scroll" href="#page-top">ANGELL BELGER</a></p>
-      <button class="navbar-toggler collapsed" type="button" data-toggle="collapse" data-target="#navbarDefault"
-        aria-controls="navbarDefault" aria-expanded="false" aria-label="Toggle navigation">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-      <div class="navbar-collapse collapse justify-content-end" id="navbarDefault">
-        <ul class="navbar-nav">
-          <li class="nav-item">
-            <a class="nav-link js-scroll active" href="#home">Home</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link js-scroll" href="#about">About</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link js-scroll" href="#service">Services</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link js-scroll" href="#work">Work</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link js-scroll" href="#blog">Deduction</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link js-scroll" href="#contact">Contact</a>
-          </li>
+<!--/ Hero Start /-->
+<header id="home" class="hero home" style="background-image:url(img/intro-ab.png)">
+  <div class="hero-inner">
+    <h1 class="hero-title">The Legend of the Hero</h1>
+    <p class="hero-dek" id="dek"><span id="typed">This project summarises my journey as a Software Engineer, Law Enforcement Officer, and member of the Intelligence Department. The visuals are AI-generated to preserve privacy and avoid copyright restrictions, while remaining faithful to the events described. Everything presented here is canon.</span><span class="caret" id="caret" hidden></span></p>
+    <div class="hero-rule"></div>
+  </div>
+</header>
+<!--/ Hero End /-->
+
+<!--/ About Start /-->
+<section id="about" class="band">
+  <div class="panel about">
+    <div class="photo">
+      <div class="shotbox">
+        <img src="img/angell.jpg" alt="Angell Bëlger" onerror="this.remove()">
+      </div>
+      <div class="facts">
+        <p><span>Name</span>Angell Bëlger</p>
+        <p><span>Profile</span>Software Engineer</p>
+        <p><span>Email</span>angellbelger@hotmail.com</p>
+      </div>
+    </div>
+    <div class="body">
+      <h3>About Me</h3>
+      <p class="quote">
+        You can call me Mr. Bëlger. <em>“My mind rebels at stagnation. Give me problems; give me work. Give me the most
+        abstruse cryptogram, the most intricate analysis, and I'm in my proper atmosphere.”</em> This vision, inspired by
+        Sherlock Holmes, reflects my passion for challenges and my analytical skills — essential elements in my approach
+        to work.
+      </p>
+      <div class="cta">
+        <a class="btn-ink" href="cv.html">Curriculum Vitae</a>
+        <a class="btn-line" href="#blog">Investigations &amp; Articles</a>
+      </div>
+    </div>
+  </div>
+</section>
+<!--/ About End /-->
+
+<!--/ Softwares Start /-->
+<section id="service" class="band">
+  <div class="band-h">
+    <h2>Softwares</h2>
+    <p>Some software developed</p>
+    <i></i>
+  </div>
+
+  <div class="grid3">
+
+    <a class="soft" href="softwares/daria.html">
+      <span class="ico"><span class="fb">DARIA</span><img src="img/logos/daria.png" alt="D.A.R.I.A" onerror="this.remove()"></span>
+      <h3>D.A.R.I.A</h3>
+      <p><strong>D</strong>igital <strong>A</strong>ssistant for <strong>R</strong>apid <strong>I</strong>nvestigation &amp;
+        <strong>A</strong>nalysis — software developed to assist in the analysis of police reports with artificial
+        intelligence.</p>
+      <span class="more soon">Coming soon</span>
+    </a>
+
+    <a class="soft" href="softwares/data-criminis.html">
+      <span class="ico"><span class="fb">DC</span><img src="img/logos/dc.png" alt="Data-Criminis" onerror="this.remove()"></span>
+      <h3>Data-Criminis</h3>
+      <p>Intranet developed to help our agents who, supported by police powers, register the <strong>Police Report</strong>
+        in our system, where reports are linked to other databases.</p>
+      <span class="more">See more</span>
+    </a>
+
+    <a class="soft" href="softwares/government.html">
+      <span class="ico"><span class="fb">SEGMUC</span><img src="img/logos/segmuc.png" alt="SEGMUC" onerror="this.remove()"></span>
+      <h3>Government</h3>
+      <p>Official website of the municipal public security department, centralising information for the population and
+        for the agents who serve it.</p>
+      <span class="more">See more</span>
+    </a>
+
+    <a class="soft" href="softwares/gpa_calculator.html">
+      <span class="ico"><span class="fb">GPA</span><img src="img/logos/gpa.png" alt="GPA Calculator" onerror="this.remove()"></span>
+      <h3>GPA Calculator</h3>
+      <p>Converts grades from the Brazilian 0–10 scale to the international 0–4 format, giving students a reliable
+        reading of their GPA.</p>
+      <span class="more">See more</span>
+    </a>
+
+    <a class="soft" href="softwares/code_generator.html">
+      <span class="ico"><span class="fb">QR</span><img src="img/logos/code_generator_02.png" alt="Code Generator" onerror="this.remove()"></span>
+      <h3>Code Generator</h3>
+      <p>Written in Python to generate QR codes — used to construct the functional identities of members of the SUSP,
+        Brazil's Unified Public Security System.</p>
+      <span class="more">See more</span>
+    </a>
+
+  </div>
+</section>
+<!--/ Softwares End /-->
+
+<!--/ Counters Start /-->
+<div class="counters" style="background-image:url(img/ab2.jpg)">
+  <div class="in">
+    <div class="c"><div class="n" data-to="6">6</div><div class="t">Works completed</div></div>
+    <div class="c"><div class="n" data-to="5">5</div><div class="t">Years of experience</div></div>
+    <div class="c"><div class="n" data-to="55">55</div><div class="t">Total clients</div></div>
+    <div class="c"><div class="n" data-to="2">2</div><div class="t">Awards won</div></div>
+  </div>
+</div>
+<!--/ Counters End /-->
+
+<!--/ Portfolio Start /-->
+<section id="work" class="band">
+  <div class="band-h">
+    <h2>Portfolio</h2>
+    <p>Photographs from moments during work</p>
+    <i></i>
+  </div>
+
+  <div class="gal" id="gal">
+    <figure data-src="img/sd-01.jpg" data-cap="Big Operation — 9 June 2022">
+      <div class="ph"><img src="img/sd-01.jpg" alt="Big Operation" onerror="this.remove()"></div>
+      <figcaption><span class="w">Big Operation</span><span class="d">9 Jun 2022</span></figcaption>
+    </figure>
+    <figure data-src="img/sd-02.jpg" data-cap="Police Report — 10 April 2023">
+      <div class="ph"><img src="img/sd-02.jpg" alt="Police Report" onerror="this.remove()"></div>
+      <figcaption><span class="w">Police Report</span><span class="d">10 Apr 2023</span></figcaption>
+    </figure>
+    <figure data-src="img/sd-03.jpg" data-cap="Far from Home — 28 July 2022">
+      <div class="ph"><img src="img/sd-03.jpg" alt="Far from home" onerror="this.remove()"></div>
+      <figcaption><span class="w">Far from Home</span><span class="d">28 Jul 2022</span></figcaption>
+    </figure>
+    <figure data-src="img/sd-04.jpg" data-cap="Division of Intelligence — 28 July 2023">
+      <div class="ph"><img src="img/sd-04.jpg" alt="Division of Intelligence" onerror="this.remove()"></div>
+      <figcaption><span class="w">Division of Intelligence</span><span class="d">28 Jul 2023</span></figcaption>
+    </figure>
+    <figure data-src="img/sd-05.jpg" data-cap="Police Dog — 23 March 2023">
+      <div class="ph"><img src="img/sd-05.jpg" alt="Police Dog" onerror="this.remove()"></div>
+      <figcaption><span class="w">Police Dog</span><span class="d">23 Mar 2023</span></figcaption>
+    </figure>
+    <figure data-src="img/sd-06.jpg" data-cap="Artifacts — 10 April 2023">
+      <div class="ph"><img src="img/sd-06.jpg" alt="Artifacts" onerror="this.remove()"></div>
+      <figcaption><span class="w">Artifacts</span><span class="d">10 Apr 2023</span></figcaption>
+    </figure>
+  </div>
+</section>
+<!--/ Portfolio End /-->
+
+<!--/ Quotes Start /-->
+<div class="quotes" style="background-image:url(img/bg-cwb.jpg)">
+  <div class="in">
+    <div class="q">
+      <p>“When people ask me what he does, I just say: what you and I cannot do.”</p>
+      <div class="who">
+        <img src="img/testimonial-3.png" alt="" onerror="this.remove()">
+        Rick Grimsley
+      </div>
+    </div>
+    <div class="q">
+      <p>“If he doesn't make it, no one else will.”</p>
+      <div class="who">
+        <img src="img/testimonial-1.png" alt="" onerror="this.remove()">
+        Suellen Branch
+      </div>
+    </div>
+  </div>
+</div>
+<!--/ Quotes End /-->
+
+<!--/ Deduction Start /-->
+<section id="blog" class="band">
+  <div class="band-h">
+    <h2>Investigations &amp; Articles</h2>
+    <p>Storytelling of moments that describe a little about me in a different context — real events, told with images
+      generated by artificial intelligence.</p>
+    <i></i>
+  </div>
+
+  <div class="posts">
+
+    <a class="post" href="pages/imitation_game.html">
+      <div class="ph"><img src="img/work-7.jpg" alt="" onerror="this.remove()"></div>
+      <div class="bd">
+        <span class="cat">Article</span>
+        <h3>The Imitation Game in Police Intelligence Systems</h3>
+        <p>Data-Criminis: paper archives to sub-second search, and integration with the national SINESP database.</p>
+        <div class="ft">
+          <span class="au"><img src="img/angell.jpg" alt="" onerror="this.remove()">Angell Bëlger</span>
+          <span>Oct 2024</span>
+        </div>
+      </div>
+    </a>
+
+    <a class="post" href="pages/dark_day.html">
+      <div class="ph"><img src="img/work-1.2.png" alt="" onerror="this.remove()"></div>
+      <div class="bd">
+        <span class="cat">Law Enforcement</span>
+        <h3>Dark Day</h3>
+        <p>A call every fifteen minutes, six of them completed, and the year it took to feel any of it.</p>
+        <div class="ft">
+          <span class="au"><img src="img/angell.jpg" alt="" onerror="this.remove()">Angell Bëlger</span>
+          <span>14 May 2022</span>
+        </div>
+      </div>
+    </a>
+
+    <a class="post" href="pages/mind_palace.html">
+      <div class="ph"><img src="img/work-2.2.png" alt="" onerror="this.remove()"></div>
+      <div class="bd">
+        <span class="cat">Science of Deduction</span>
+        <h3>Mind Palace</h3>
+        <p>A poet walks out of a collapsing banquet hall, walks back in inside his mind, and the art of memory is born.</p>
+        <div class="ft">
+          <span class="au"><img src="img/angell.jpg" alt="" onerror="this.remove()">Angell Bëlger</span>
+          <span>24 Mar 2020</span>
+        </div>
+      </div>
+    </a>
+
+    <a class="post" href="pages/celestial_body.html">
+      <div class="ph"><img src="img/work-3.2.png" alt="" onerror="this.remove()"></div>
+      <div class="bd">
+        <span class="cat">Science of Deduction</span>
+        <h3>The Woman</h3>
+        <p>A friendship in a town called Nowhere, and the price of staying on course.</p>
+        <div class="ft">
+          <span class="au"><img src="img/angell.jpg" alt="" onerror="this.remove()">Angell Bëlger</span>
+          <span>02 Dec 2019</span>
+        </div>
+      </div>
+    </a>
+
+    <a class="post" href="pages/taxi.html">
+      <div class="ph"><img src="img/work-4.2.jpg" alt="" onerror="this.remove()"></div>
+      <div class="bd">
+        <span class="cat">Science of Deduction</span>
+        <h3>Bluff in the Taxi</h3>
+        <p>A stranger, a shared ride, and a 9mm that may never have existed.</p>
+        <div class="ft">
+          <span class="au"><img src="img/angell.jpg" alt="" onerror="this.remove()">Angell Bëlger</span>
+          <span>8 Aug 2022</span>
+        </div>
+      </div>
+    </a>
+
+    <a class="post" href="pages/lies.html">
+      <div class="ph"><img src="img/work-5.3.png" alt="" onerror="this.remove()"></div>
+      <div class="bd">
+        <span class="cat">Science of Deduction</span>
+        <h3>Do Not Believe Her Lies</h3>
+        <p>Case study — a pink study, an investigation, and the anatomy of deception.</p>
+        <div class="ft">
+          <span class="au"><img src="img/angell.jpg" alt="" onerror="this.remove()">Angell Bëlger</span>
+          <span>06 Jun 2022</span>
+        </div>
+      </div>
+    </a>
+
+    <a class="post" href="pages/daddy.html">
+      <div class="ph"><img src="img/work-4.2.jpg" alt="" onerror="this.remove()"></div>
+      <div class="bd">
+        <span class="cat">Personal Story</span>
+        <h3>Daddy's Little Angel</h3>
+        <p>A sad story about a young girl and the difficult times we are living through.</p>
+        <div class="ft">
+          <span class="au"><img src="img/angell.jpg" alt="" onerror="this.remove()">Angell Bëlger</span>
+          <span>—</span>
+        </div>
+      </div>
+    </a>
+
+    <a class="post soon" href="pages/the_eye.html">
+      <div class="ph"><img src="img/work-6.0.png" alt="" onerror="this.remove()"></div>
+      <div class="bd">
+        <span class="cat">Science of Deduction</span>
+        <h3>The Eye</h3>
+        <p>Case study — mastering the art of perception.</p>
+        <div class="ft">
+          <span class="au"><img src="img/angell.jpg" alt="" onerror="this.remove()">Angell Bëlger</span>
+          <span>Coming soon</span>
+        </div>
+      </div>
+    </a>
+
+  </div>
+</section>
+<!--/ Deduction End /-->
+
+<!--/ SDGs Start /-->
+<section id="sdg" class="band">
+  <div class="band-h">
+    <h2>Expertise Related to UN Sustainable Development Goals</h2>
+    <i></i>
+  </div>
+
+  <p class="sdg-lead">
+    In 2015, UN member states agreed to 17 global
+    <a href="https://sdgs.un.org/goals" target="_blank" rel="noopener">Sustainable Development Goals (SDGs)</a>
+    to end poverty, protect the planet and ensure prosperity for all. My work relates to the following goals:
+  </p>
+
+  <div class="sdg">
+
+    <div class="g" style="--c:#E5243B">
+      <span class="sq"><span class="num">1</span><img src="img/sdg/sdg-01.png" alt="" onerror="this.remove()"></span>
+      <span class="t"><b>SDG 1</b><span>No Poverty</span></span>
+    </div>
+
+    <div class="g" style="--c:#DDA63A">
+      <span class="sq"><span class="num">2</span><img src="img/sdg/sdg-02.png" alt="" onerror="this.remove()"></span>
+      <span class="t"><b>SDG 2</b><span>Zero Hunger</span></span>
+    </div>
+
+    <div class="g" style="--c:#C5192D">
+      <span class="sq"><span class="num">4</span><img src="img/sdg/sdg-04.png" alt="" onerror="this.remove()"></span>
+      <span class="t"><b>SDG 4</b><span>Quality Education</span></span>
+    </div>
+
+    <div class="g" style="--c:#FD6925">
+      <span class="sq"><span class="num">9</span><img src="img/sdg/sdg-09.png" alt="" onerror="this.remove()"></span>
+      <span class="t"><b>SDG 9</b><span>Industry, Innovation and Infrastructure</span></span>
+    </div>
+
+    <div class="g" style="--c:#00689D">
+      <span class="sq"><span class="num">16</span><img src="img/sdg/sdg-16.png" alt="" onerror="this.remove()"></span>
+      <span class="t"><b>SDG 16</b><span>Peace, Justice and Strong Institutions</span></span>
+    </div>
+
+    <div class="g" style="--c:#19486A">
+      <span class="sq"><span class="num">17</span><img src="img/sdg/sdg-17.png" alt="" onerror="this.remove()"></span>
+      <span class="t"><b>SDG 17</b><span>Partnerships for the Goals</span></span>
+    </div>
+
+  </div>
+
+  <p class="sdg-note">
+    <b>Note</b>
+    Most of these are goals I am aiming towards rather than areas I am currently working in. They describe the direction
+    of my work, not a claim of completed contribution.
+  </p>
+</section>
+<!--/ SDGs End /-->
+
+<!--/ Contact + Footer Start /-->
+<div class="contact-band" style="background-image:url(img/cambridge-university.jpeg)">
+  <div class="in">
+    <div id="contact" class="panel contact">
+
+      <div class="side-pad">
+        <h3>Send Me a Message</h3>
+        <form action="https://formspree.io/f/mkndwlgr" method="post" class="contactForm">
+          <div class="field"><input type="text" name="name" placeholder="Your name" required></div>
+          <div class="field"><input type="email" name="email" placeholder="Your email" required></div>
+          <div class="field"><input type="text" name="subject" placeholder="Subject" required></div>
+          <div class="field"><textarea name="message" rows="5" placeholder="Message" required></textarea></div>
+          <button type="submit" class="btn-ink">Send Message</button>
+        </form>
+      </div>
+
+      <div class="side-pad">
+        <h3>Get in Touch</h3>
+        <p class="lead">
+          Did you find something interesting and want to tell me about it? Send me a message.
+        </p>
+        <ul class="info">
+          <li><b>Location</b><span>Brazil</span></li>
+          <li><b>Email</b><span>angellbelger@hotmail.com</span></li>
+          <li><b>Curriculum</b><span><a href="cv.html">cv.html</a></span></li>
         </ul>
       </div>
-    </div>
-  </nav>
-  <!--/ Nav End /-->
 
-  <!--/ Intro Skew Star /-->
-  <div id="home" class="intro route bg-image" style="background-image: url(img/intro-ab.jpg)">
-    <div class="overlay-itro"></div>
-    <div class="intro-content display-table">
-      <div class="table-cell">
-        <div class="container">
-          <!--<p class="display-6 color-d">Hello, world!</p>-->
-          <h1 class="intro-title mb-4">Miss Me?</h1>
-          <p class="intro-subtitle"><span class="text-slider-items">CEO Belger Company LTDA,Software Engineer,Law Enforcement Officer,ex Member of the Intelligence Department,Traffic Manager</span><strong class="text-slider"></strong></p>
-          <!-- <p class="pt-3"><a class="btn btn-primary btn js-scroll px-4" href="#about" role="button">Learn More</a></p> -->
-        </div>
-      </div>
-    </div>
-  </div>
-  <!--/ Intro Skew End /-->
-
-  <section id="about" class="about-mf sect-pt4 route">
-    <div class="container">
-      <div class="row">
-        <div class="col-sm-12">
-          <div class="box-shadow-full">
-            <div class="row">
-              <div class="col-md-6">
-                <div class="row">
-                  <div class="col-sm-6 col-md-5">
-                    <div class="about-img">
-                      <img src="img/angell.jpg" class="img-fluid rounded b-shadow-a" alt="">
-                    </div>
-                  </div>
-                  <div class="col-sm-6 col-md-7">
-                    <div class="about-info">
-                      <p><span class="title-s">Name: </span> <span>Angell Bëlger</span></p>
-                      <p><span class="title-s">Profile: </span> <span>Software Engineer</span></p>
-                      <p><span class="title-s">Email: </span> <span>angellbelger@hotmail.com</span></p>
-                    </div>
-                  </div>
-                </div>
-                <div class="skill-mf">
-                  <p class="title-s">Skill</p>
-                  <span>LEADERSHIP</span> <span class="pull-right">85%</span>
-                  <div class="progress">
-                    <div class="progress-bar" role="progressbar" style="width: 85%;" aria-valuenow="85" aria-valuemin="0"
-                      aria-valuemax="100"></div>
-                  </div>
-                  <span>SOFT SKILLS</span> <span class="pull-right">??%</span>
-                  <div class="progress">
-                    <div class="progress-bar" role="progressbar" style="width:%" aria-valuenow="88" aria-valuemin="0"
-                      aria-valuemax="100"></div>
-                  </div>
-                  <span>HARD SKILLS</span> <span class="pull-right">??%</span>
-                  <div class="progress">
-                    <div class="progress-bar" role="progressbar" style="width:" aria-valuenow="82" aria-valuemin="0"
-                      aria-valuemax="100"></div>
-                  </div>
-                  <span>RESILIENT</span> <span class="pull-right">100%</span>
-                  <div class="progress">
-                    <div class="progress-bar" role="progressbar" style="width: 100%" aria-valuenow="100" aria-valuemin="0"
-                      aria-valuemax="100"></div>
-                  </div>
-                </div>
-              </div>
-              <div class="col-md-6">
-                <div class="about-me pt-4 pt-md-0">
-                  <div class="title-box-2">
-                    <h5 class="title-left">
-                      About me
-                    </h5>
-                  </div>
-                  <p class="lead">
-                    You can call me Mr. Belger. "My mind rebels at stagnation. Give me problems; give me work. Give me the most abstruse cryptogram, the most intricate analysis, and I'm in my proper atmosphere." This vision, inspired by Sherlock Holmes, reflects my passion for challenges and my analytical skills, essential elements in my approach to work.
-                  </p>
-                </div>
-              </div>
-              <div class="col-md-12" style="text-align: center;">
-                <strong><a href="cv.html">Curriculum Vitae</a></strong>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!--/ Section Services Star /-->
-  <section id="service" class="services-mf route">
-    <div class="container">
-      <div class="row">
-          <div class="col-sm-12">
-            <div class="title-box text-center">
-              <h3 class="title-a">
-                Softwares
-              </h3>
-              <p class="subtitle-a">
-                Some software developed
-              </p>
-              <div class="line-mf"></div>
-            </div>
-          </div>
-          <div class="col-md-4">
-            <div class="service-box">
-              <div class="service-ico" style="text-align: center;">
-                <img src="img/logos/daria.png" alt="daria">
-              </div>
-              <div class="service-content">
-                <h2 class="s-title">D.A.R.I.A</h2>
-                <p class="s-description text-center">
-                  <strong>D</strong>igital <strong>A</strong>ssistant for <strong>R</strong>apid <strong>I</strong>nvestigation & <strong>A</strong>nalysis, a software developed to assist in the analysis of police reports with Artificial Intelligence.
-                </p>
-                <p style="text-align: center;"><a href="softwares/daria.html">COMING SOON</a></p>
-              </div>
-            </div>
-          </div>
-          <div class="col-md-4">
-            <div class="service-box">
-              <div class="service-ico" style="text-align: center;">
-                <img src="img/logos/cortex.png" alt="cortex">
-              </div>
-              <div class="service-content">
-                <h2 class="s-title">Cortex</h2>
-                <p class="s-description text-center">
-                  Cortex is the core of the main system, through this system, is possible to manage everything, even certifications and anything else, generated from the surface.
-                </p>
-                <p style="text-align: center;"><a href="softwares/daria.html">SEE MORE</a></p>
-              </div>
-            </div>
-          </div>
-          <div class="col-md-4">
-            <div class="service-box">
-              <div class="service-ico" style="text-align: center;">
-                <img src="img/logos/dc.png" alt="">
-              </div>
-              <div class="service-content">
-                <h2 class="s-title">Data-Criminis</h2>
-                <p class="s-description text-center">
-                  Intranet developed to help our agents who, supported by police powers, register the <strong>Police Report</strong> in our system, where they are linked to other databases.
-                </p>
-                <p style="text-align: center;"><a href="softwares/data-criminis.html">SEE MORE</a></p>
-              </div>
-            </div>
-          </div>
-        <div class="col-md-4">
-          <div class="service-box">
-            <div class="service-ico" style="text-align: center;">
-              <img src="img/logos/segmuc.png" alt="">
-            </div>
-            <div class="service-content">
-              <h2 class="s-title">GOVERNMENT</h2>
-              <p class="s-description text-center">
-                Official website of the municipal public security department. Government website to centralize information for the population and agents.
-              </p>
-              <p style="text-align: center;"><a href="softwares/government.html">SEE MORE</a></p>
-            </div>
-          </div>
-        </div>
-        <div class="col-md-4">
-          <div class="service-box">
-            <div class="service-ico" style="text-align: center;">
-              <img src="img/logos/gpa.png" alt="">
-            </div>
-            <div class="service-content">
-              <h2 class="s-title">GPA Calculator</h2>
-              <p class="s-description text-center">
-                Calculator developed to give users an idea of their GPA, converting grades that have a scale from 0 to 10 to the international format, from 0 to 4.
-              </p>
-              <p style="text-align: center;"><a href="softwares/gpa_calculator.html">SEE MORE</a></p>
-            </div>
-          </div>
-        </div>
-        <div class="col-md-4">
-          <div class="service-box">
-            <div class="service-ico" style="text-align: center;">
-              <img src="img/logos/coronscript.png" alt="">
-            </div>
-            <div class="service-content">
-              <h2 class="s-title">CORONSCRIPT</h2>
-              <p class="s-description text-center">
-                Software developed solely for academic purposes in C language, with the intention of understanding its basic and elementary foundations.
-              </p>
-              <p style="text-align: center;"><a href="softwares/coronscript.html">SEE MORE</a></p>
-            </div>
-          </div>
-        </div>
-        <div class="col-md-4">
-          <div class="service-box">
-            <div class="service-ico" style="text-align: center;">
-              <img src="img/logos/code_generator_02.png" alt="">
-            </div>
-            <div class="service-content">
-              <h2 class="s-title">CODE GENERATOR</h2>
-              <p class="s-description text-center">
-                Software developed in Python to generate qr-codes, software used to construct the functional identities of members of the SUSP (Single Public Security System)
-              </p>
-              <p style="text-align: center;"><a href="softwares/code_generator.html">SEE MORE</a></p>
-            </div>
-          </div>
-        </div>
-        <div class="col-md-4">
-          <div class="service-box">
-            <div class="service-ico" style="text-align: center;">
-              <img src="img/logos/binary_tree-v2.png" alt="">
-            </div>
-            <div class="service-content">
-              <h2 class="s-title">Binary Tree</h2>
-              <p class="s-description text-center">
-                Binary tree is software developed for academic purposes with the aim of understanding the data structure in the C language using the concept of nodes.
-              </p>
-              <p style="text-align: center;"><a href="softwares/binary_tree.html">SEE MORE</a></p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-  <!--/ Section Services End /-->
-
-  <div class="section-counter paralax-mf bg-image" style="background-image: url(img/ab2-bg.jpg)">
-    <div class="overlay-mf"></div>
-    <div class="container">
-      <div class="row">
-        <div class="col-sm-3 col-lg-3">
-          <div class="counter-box">
-            <div class="counter-ico">
-              <span class="ico-circle"><i class="ion-checkmark-round"></i></span>
-            </div>
-            <div class="counter-num">
-              <p class="counter">6</p>
-              <span class="counter-text">WORKS COMPLETED</span>
-            </div>
-          </div>
-        </div>
-        <div class="col-sm-3 col-lg-3">
-          <div class="counter-box pt-4 pt-md-0">
-            <div class="counter-ico">
-              <span class="ico-circle"><i class="ion-ios-calendar-outline"></i></span>
-            </div>
-            <div class="counter-num">
-              <p class="counter">2</p>
-              <span class="counter-text">YEARS OF EXPERIENCE</span>
-            </div>
-          </div>
-        </div>
-        <div class="col-sm-3 col-lg-3">
-          <div class="counter-box pt-4 pt-md-0">
-            <div class="counter-ico">
-              <span class="ico-circle"><i class="ion-ios-people"></i></span>
-            </div>
-            <div class="counter-num">
-              <p class="counter">55</p>
-              <span class="counter-text">TOTAL CLIENTS</span>
-            </div>
-          </div>
-        </div>
-        <div class="col-sm-3 col-lg-3">
-          <div class="counter-box pt-4 pt-md-0">
-            <div class="counter-ico">
-              <span class="ico-circle"><i class="ion-ribbon-a"></i></span>
-            </div>
-            <div class="counter-num">
-              <p class="counter">2</p>
-              <span class="counter-text">AWARD WON</span>
-            </div>
-          </div>
-        </div>
-      </div>
     </div>
   </div>
 
-  <!--/ Section Portfolio Star /-->
-  <section id="work" class="portfolio-mf sect-pt4 route">
-    <div class="container">
-      <div class="row">
-        <div class="col-sm-12">
-          <div class="title-box text-center">
-            <h3 class="title-a">
-              Portfolio
-            </h3>
-            <p class="subtitle-a">
-              Photos of some moments during work
-            </p>
-            <div class="line-mf"></div>
-          </div>
-        </div>
-      </div>
-      <div class="row">
-        <div class="col-md-4">
-          <div class="work-box">
-            <a href="img/sd-01.jpg" data-lightbox="gallery-mf">
-              <div class="work-img">
-                <img src="img/sd-01.jpg" alt="" class="img-fluid">
-              </div>
-              <div class="work-content">
-                <div class="row">
-                  <div class="col-sm-8">
-                    <h2 class="w-title">Big Operation</h2>
-                    <div class="w-more">
-                      <span class="w-ctegory"></span>  <span class="w-date">9 June 2022</span>
-                    </div>
-                  </div>
-                  <div class="col-sm-4">
-                    <div class="w-like">
-                      <span class="ion-ios-plus-outline"></span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </a>
-          </div>
-        </div>
-        <div class="col-md-4">
-          <div class="work-box">
-            <a href="img/sd-02.jpg" data-lightbox="gallery-mf">
-              <div class="work-img">
-                <img src="img/sd-02.jpg" alt="" class="img-fluid">
-              </div>
-              <div class="work-content">
-                <div class="row">
-                  <div class="col-sm-8">
-                    <h2 class="w-title">Police Report</h2>
-                    <div class="w-more">
-                      <span class="w-ctegory"></span><span class="w-date">10 Apr. 2023</span>
-                    </div>
-                  </div>
-                  <div class="col-sm-4">
-                    <div class="w-like">
-                      <span class="ion-ios-plus-outline"></span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </a>
-          </div>
-        </div>
-        <div class="col-md-4">
-          <div class="work-box">
-            <a href="img/sd-03.jpg" data-lightbox="gallery-mf">
-              <div class="work-img">
-                <img src="img/sd-03.jpg" alt="" class="img-fluid">
-              </div>
-              <div class="work-content">
-                <div class="row">
-                  <div class="col-sm-8">
-                    <h2 class="w-title">Far from home</h2>
-                    <div class="w-more">
-                      <span class="w-ctegory"></span><span class="w-date">28  July 2022</span>
-                    </div>
-                  </div>
-                  <div class="col-sm-4">
-                    <div class="w-like">
-                      <span class="ion-ios-plus-outline"></span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </a>
-          </div>
-        </div>
-        <div class="col-md-4">
-          <div class="work-box">
-            <a href="img/sd-04.jpg" data-lightbox="gallery-mf">
-              <div class="work-img">
-                <img src="img/sd-04.jpg" alt="" class="img-fluid">
-              </div>
-              <div class="work-content">
-                <div class="row">
-                  <div class="col-sm-8">
-                    <h2 class="w-title">Division of Intelligence</h2>
-                    <div class="w-more">
-                      <span class="w-ctegory"></span><span class="w-date">28 July 2023</span>
-                    </div>
-                  </div>
-                  <div class="col-sm-4">
-                    <div class="w-like">
-                      <span class="ion-ios-plus-outline"></span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </a>
-          </div>
-        </div>
-        <div class="col-md-4">
-          <div class="work-box">
-            <a href="img/sd-05.2.jpg" data-lightbox="gallery-mf">
-              <div class="work-img">
-                <img src="img/sd-05.jpg" alt="" class="img-fluid">
-              </div>
-              <div class="work-content">
-                <div class="row">
-                  <div class="col-sm-8">
-                    <h2 class="w-title">Police Dog</h2>
-                    <div class="w-more">
-                      <span class="w-ctegory"></span><span class="w-date">23 Mar. 2023</span>
-                    </div>
-                  </div>
-                  <div class="col-sm-4">
-                    <div class="w-like">
-                      <span class="ion-ios-plus-outline"></span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </a>
-          </div>
-        </div>
-        <div class="col-md-4">
-          <div class="work-box">
-            <a href="img/sd-06.jpg" data-lightbox="gallery-mf">
-              <div class="work-img">
-                <img src="img/sd-06.jpg" alt="" class="img-fluid">
-              </div>
-              <div class="work-content">
-                <div class="row">
-                  <div class="col-sm-8">
-                    <h2 class="w-title">Artifacts</h2>
-                    <div class="w-more">
-                      <span class="w-ctegory"></span><span class="w-date">10 Apr. 2023</span>
-                    </div>
-                  </div>
-                  <div class="col-sm-4">
-                    <div class="w-like">
-                      <span class="ion-ios-plus-outline"></span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </a>
-          </div>
-        </div>
-        
-      </div>
-    </div>
-  </section>
-  <!--/ Section Portfolio End /-->
+  <footer class="home-foot">
+    <p>&copy; 2026 <strong>Belger Company LTDA</strong>. All rights related to images and texts on this website reserved.</p>
+    <div class="cr">Designed by Angell Bëlger</div>
+  </footer>
+</div>
+<!--/ Contact + Footer End /-->
 
-  <!--/ Section Testimonials Star /-->
-  <div class="testimonials paralax-mf bg-image" style="background-image: url(img/bg-cwb.jpg)">
-    <div class="overlay-mf"></div>
-    <div class="container">
-      <div class="row">
-        <div class="col-md-12">
-          <div id="testimonial-mf" class="owl-carousel owl-theme">
-            <div class="testimonial-box">
-              <div class="author-test">
-                <img src="img/testimonial-3.png" alt="" class="rounded-circle b-shadow-a">
-                <span class="author">Rick Grimsley</span>
-              </div>
-              <div class="content-test">
-                <p class="description lead">
-                  When people ask me what he does, I just say, "what you and I cannot do."
-                </p>
-                <span class="comit"><i class="fa fa-quote-right"></i></span>
-              </div>
-            </div>
-            <div class="testimonial-box">
-              <div class="author-test">
-                <img src="img/testimonial-1.png" alt="" class="rounded-circle b-shadow-a">
-                <span class="author">Suellen Branch</span>
-              </div>
-              <div class="content-test">
-                <p class="description lead">
-                  If he doesn't make it, no one else will
-                </p>
-                <span class="comit"><i class="fa fa-quote-right"></i></span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
+<div class="lb" id="lb">
+  <span class="x" id="lbx">&times;</span>
+  <img id="lbimg" src="" alt="">
+  <div class="cap" id="lbcap"></div>
+</div>
 
-  <!--/ Section Blog Star /-->
-  <section id="blog" class="blog-mf sect-pt4 route">
-    <div class="container">
-      <div class="row">
-        <div class="col-sm-12">
-          <div class="title-box text-center">
-            <h3 class="title-a">
-              Science of Deduction
-            </h3>
-            <p class="subtitle-a">
-              Storytelling of moments that describe a little about me in a different context, real facts told with images generated by artificial intelligence.
-            </p>
-            <div class="line-mf"></div>
-          </div>
-        </div>
-      </div>
-      <div class="row">
-        <div class="col-md-4">
-          <div class="card card-blog">
-            <div class="card-img">
-              <a href="pages/dark_day.html"><img src="img/work-1.2.png" alt="" class="img-fluid"></a>
-            </div>
-            <div class="card-body">
-              <div class="card-category-box">
-                <div class="card-category">
-                  <h6 class="category">Law Enforcement Officer</h6>
-                </div>
-              </div>
-              <h3 class="card-title"><a href="pages/dark_day.html">Dark Day</a></h3>
-              <p class="card-description">
-                Account of a dark day of a law enforcement officer.
-              </p>
-            </div>
-            <div class="card-footer">
-              <div class="post-author">
-                <a href="#">
-                  <img src="img/angell.jpg" alt="" class="avatar rounded-circle">
-                  <span class="author">Angell Belger</span>
-                </a>
-              </div>
-              <div class="post-date">
-                <span class="ion-ios-calendar-outline"></span> 5 May 2022
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="col-md-4">
-          <div class="card card-blog">
-            <div class="card-img">
-              <a href="pages/mind_palace.html"><img src="img/work-2.2.png" alt="" class="img-fluid"></a>
-            </div>
-            <div class="card-body">
-              <div class="card-category-box">
-                <div class="card-category">
-                  <h6 class="category">Science of Deduction</h6>
-                </div>
-              </div>
-              <h3 class="card-title"><a href="pages/mind_palace.html">Mind Palace</a></h3>
-              <p class="card-description">
-                Explanation and demonstration of the power of the Mind Palace.
-              </p>
-            </div>
-            <div class="card-footer">
-              <div class="post-author">
-                <a href="#">
-                  <img src="img/angell.jpg" alt="" class="avatar rounded-circle">
-                  <span class="author">Angell Belger</span>
-                </a>
-              </div>
-              <div class="post-date">
-                <span class="ion-ios-calendar-outline"></span> 24 Mar 2020
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="col-md-4">
-          <div class="card card-blog">
-            <div class="card-img">
-              <a href="pages/celestial_body.html"><img src="img/work-3.2.png" alt="" class="img-fluid"></a>
-            </div>
-            <div class="card-body">
-              <div class="card-category-box">
-                <div class="card-category">
-                  <h6 class="category">Science of Deduction</h6>
-                </div>
-              </div>
-              <h3 class="card-title"><a href="pages/celestial_body.html">The Woman</a></h3>
-              <p class="card-description">
-                A tale about friendship, bonds and determination.
-              </p>
-            </div>
-            <div class="card-footer">
-              <div class="post-author">
-                <a href="#">
-                  <img src="img/angell.jpg" alt="" class="avatar rounded-circle">
-                  <span class="author">Angell Belger</span>
-                </a>
-              </div>
-              <div class="post-date">
-                <span class="ion-ios-calendar-outline"></span> 02 Dec 2019
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="row">
-        <div class="col-md-4">
-          <div class="card card-blog">
-            <div class="card-img">
-              <a href="pages/taxi.html"><img src="img/work-4.2.jpg" alt="" class="img-fluid"></a>
-            </div>
-            <div class="card-body">
-              <div class="card-category-box">
-                <div class="card-category">
-                  <h6 class="category">Science of Deduction</h6>
-                </div>
-              </div>
-              <h3 class="card-title"><a href="pages/taxi.html">Bluff in The Taxi</a></h3>
-              <p class="card-description">
-                Event that emphasizes the power of observation.
-              </p>
-            </div>
-            <div class="card-footer">
-              <div class="post-author">
-                <a href="#">
-                  <img src="img/angell.jpg" alt="" class="avatar rounded-circle">
-                  <span class="author">Angell Belger</span>
-                </a>
-              </div>
-              <div class="post-date">
-                <span class="ion-ios-calendar-outline"></span> 8 Aug 2022
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="col-md-4">
-          <div class="card card-blog">
-            <div class="card-img">
-              <a href="pages/lies.html"><img src="img/work-5.3.png" alt="" class="img-fluid"></a>
-            </div>
-            <div class="card-body">
-              <div class="card-category-box">
-                <div class="card-category">
-                  <h6 class="category">Science of Deduction</h6>
-                </div>
-              </div>
-              <h3 class="card-title"><a href="pages/lies.html">Do not Believe Her Lies</a></h3>
-              <p class="card-description">
-                Case study: A pink study, Investigation and nuances of lying.
-              </p>
-            </div>
-            <div class="card-footer">
-              <div class="post-author">
-                <a href="#">
-                  <img src="img/angell.jpg" alt="" class="avatar rounded-circle">
-                  <span class="author">Angell Belger</span>
-                </a>
-              </div>
-              <div class="post-date">
-                <span class="ion-ios-calendar-outline"></span> 06 June 2022
-              </div>
-            </div>
-          </div>
-        </div>
+<a href="#page-top" class="to-top" id="toTop" aria-label="Back to top">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 15l6-6 6 6"/></svg>
+</a>
 
-        <div class="col-md-4">
-          <div class="card card-blog">
-            <div class="card-img">
-              <a href="pages/the_eye.html"><img src="img/work-6.0.png" alt="" class="img-fluid"></a>
-            </div>
-            <div class="card-body">
-              <div class="card-category-box">
-                <div class="card-category">
-                  <h6 class="category">Science of Deduction</h6>
-                </div>
-              </div>
-              <h3 class="card-title"><a href="pages/the_eye.html">The Eye</a></h3>
-              <p class="card-description">
-                Case study: Mastering the Art of Perception.
-              </p>
-            </div>
-            <div class="card-footer">
-              <div class="post-author">
-                <a href="#">
-                  <img src="img/angell.jpg" alt="" class="avatar rounded-circle">
-                  <span class="author">Angell Belger</span>
-                </a>
-              </div>
-              <div class="post-date">
-                <span class="ion-ios-calendar-outline"></span> Coming Soon
-              </div>
-            </div>
-          </div>
-        </div>
-    </div>
-    
-  </section>
-  <!--/ Section Blog End /-->
+<!-- shared: nav toggle + back to top -->
+<script src="js/article.js"></script>
 
-  <!--/ Section Contact-Footer Star /-->
-  <section class="paralax-mf footer-paralax bg-image sect-mt4 route" style="background-image: url(img/bg-cwb2.jpg)">
-    <div class="overlay-mf"></div>
-    <div class="container">
-      <div class="row">
-        <div class="col-sm-12">
-          <div class="contact-mf">
-            <div id="contact" class="box-shadow-full">
-              <div class="row">
-                <div class="col-md-6">
-                  <div class="title-box-2">
-                    <h5 class="title-left">
-                      Send Message Us
-                    </h5>
-                  </div>
-                  <div>
-                      <form action="https://formspree.io/f/mkndwlgr" method="post" role="form" class="contactForm">
-                      <div id="sendmessage">Your message has been sent. Thank you!</div>
-                      <div id="errormessage"></div>
-                      <div class="row">
-                        <div class="col-md-12 mb-3">
-                          <div class="form-group">
-                            <input type="text" name="name" class="form-control" id="name" placeholder="Your Name" data-rule="minlen:4" data-msg="Please enter at least 4 chars" />
-                            <div class="validation"></div>
-                          </div>
-                        </div>
-                        <div class="col-md-12 mb-3">
-                          <div class="form-group">
-                            <input type="email" class="form-control" name="email" id="email" placeholder="Your Email" data-rule="email" data-msg="Please enter a valid email" />
-                            <div class="validation"></div>
-                          </div>
-                        </div>
-                        <div class="col-md-12 mb-3">
-                            <div class="form-group">
-                              <input type="text" class="form-control" name="subject" id="subject" placeholder="Subject" data-rule="minlen:4" data-msg="Please enter at least 8 chars of subject" />
-                              <div class="validation"></div>
-                            </div>
-                        </div>
-                        <div class="col-md-12 mb-3">
-                          <div class="form-group">
-                            <textarea class="form-control" name="message" rows="5" data-rule="required" data-msg="Please write something for us" placeholder="Message"></textarea>
-                            <div class="validation"></div>
-                          </div>
-                        </div>
-                        <div class="col-md-12">
-                          <button type="submit" class="button button-a button-big button-rouded">Send Message</button>
-                        </div>
-                      </div>
-                    </form>
-                  </div>
-                </div>
-                <div class="col-md-6">
-                  <div class="title-box-2 pt-4 pt-md-0">
-                    <h5 class="title-left">
-                      Get in Touch
-                    </h5>
-                  </div>
-                  <div class="more-info">
-                    <p class="lead">
-                      Did you find something interesting and want to tell me something? Send me a message.
-                    </p>
-                    <ul class="list-ico">
-                      <li><span class="ion-ios-location"></span> Brazil</li>
-                      <li><span class="ion-ios-telephone"></span> </li>
-                      <li><span class="ion-email"></span> angellbelger@hotmail.com</li>
-                    </ul>
-                  </div>
-                  <!--
-                  <div class="socials">
-                    <ul>
-                      <li><a href=""><span class="ico-circle"><i class="ion-social-facebook"></i></span></a></li>
-                      <li><a href=""><span class="ico-circle"><i class="ion-social-instagram"></i></span></a></li>
-                      <li><a href=""><span class="ico-circle"><i class="ion-social-twitter"></i></span></a></li>
-                      <li><a href=""><span class="ico-circle"><i class="ion-social-pinterest"></i></span></a></li>
-                    </ul>
-                  </div>
-                  -->
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <footer>
-      <div class="container">
-        <div class="row">
-          <div class="col-sm-12">
-            <div class="copyright-box">
-              <p class="copyright">
-                &copy; 2023 <strong>Belger Company LTDA</strong>. All rights related to images and texts on this website reserved.
-              </p>
-              <div class="credits">
-                <!--
-                  All the links in the footer should remain intact.
-                  You can delete the links only if you purchased the pro version.
-                  Licensing information: https://bootstrapmade.com/license/
-                  Purchase the pro version with working PHP/AJAX contact form: https://bootstrapmade.com/buy/?theme=DevFolio
-                -->
-                Designed by <a href="https://bootstrapmade.com/">BootstrapMade</a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </footer>
-  </section>
-  <!--/ Section Contact-footer End /-->
+<!-- page-specific: lightbox, counters, scroll-spy -->
+<script>
+(function () {
+  'use strict';
 
-  <a href="#" class="back-to-top"><i class="fa fa-chevron-up"></i></a>
-  <div id="preloader"></div>
+  /* ---------- hero typing effect ---------- */
+  var typed = document.getElementById('typed'),
+      caret = document.getElementById('caret'),
+      reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  <!-- JavaScript Libraries -->
-  <script src="lib/jquery/jquery.min.js"></script>
-  <script src="lib/jquery/jquery-migrate.min.js"></script>
-  <script src="lib/popper/popper.min.js"></script>
-  <script src="lib/bootstrap/js/bootstrap.min.js"></script>
-  <script src="lib/easing/easing.min.js"></script>
-  <script src="lib/counterup/jquery.waypoints.min.js"></script>
-  <script src="lib/counterup/jquery.counterup.js"></script>
-  <script src="lib/owlcarousel/owl.carousel.min.js"></script>
-  <script src="lib/lightbox/js/lightbox.min.js"></script>
-  <script src="lib/typed/typed.min.js"></script>
-  <!-- Contact Form JavaScript File -->
+  var LINES = [
+    'This project summarises my journey as a Software Engineer, Law Enforcement Officer, and member of the Intelligence Department.',
+    'The visuals are AI-generated to preserve privacy and avoid copyright restrictions, while remaining faithful to the events described.',
+    'Everything presented here is canon.'
+  ];
 
-  <!-- Template Main Javascript File -->
-  <script src="js/main.js"></script>
+  var TYPE_MS   = 46,    // per character while typing
+      DELETE_MS = 12,    // per character while deleting
+      HOLD_MS   = 2200,  // pause once a line is complete
+      NEXT_MS   = 420;   // pause once a line is cleared
+
+  if (typed && !reduce) {
+    var line = 0, ch = 0, deleting = false;
+    typed.textContent = '';
+    caret.hidden = false;
+
+    (function tick() {
+      var text = LINES[line];
+
+      if (!deleting) {
+        typed.textContent = text.slice(0, ++ch);
+        if (ch < text.length) {
+          var c = text.charAt(ch - 1);
+          setTimeout(tick, c === ',' ? TYPE_MS + 90 : TYPE_MS);
+        } else {
+          deleting = true;
+          setTimeout(tick, HOLD_MS);
+        }
+      } else {
+        typed.textContent = text.slice(0, --ch);
+        if (ch > 0) {
+          setTimeout(tick, DELETE_MS);
+        } else {
+          deleting = false;
+          line = (line + 1) % LINES.length;
+          setTimeout(tick, NEXT_MS);
+        }
+      }
+    })();
+  }
+
+  /* ---------- lightbox ---------- */
+  var lb = document.getElementById('lb'),
+      lbimg = document.getElementById('lbimg'),
+      lbcap = document.getElementById('lbcap'),
+      gal = document.getElementById('gal');
+
+  if (gal) {
+    gal.addEventListener('click', function (e) {
+      var fig = e.target.closest('figure');
+      if (!fig || !fig.dataset.src) return;
+      lbimg.src = fig.dataset.src;
+      lbcap.textContent = fig.dataset.cap || '';
+      lb.classList.add('on');
+    });
+  }
+  function closeLb() { lb.classList.remove('on'); lbimg.src = ''; }
+  lb.addEventListener('click', function (e) { if (e.target !== lbimg) closeLb(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeLb(); });
+
+  /* ---------- counters ---------- */
+  var nums = document.querySelectorAll('.counters .n'), done = false;
+  function runCounters() {
+    if (done) return;
+    var band = document.querySelector('.counters');
+    if (!band) return;
+    if (band.getBoundingClientRect().top > window.innerHeight - 80) return;
+    done = true;
+    nums.forEach(function (el) {
+      var to = parseInt(el.dataset.to, 10) || 0, step = Math.max(1, Math.round(to / 40)), n = 0;
+      var t = setInterval(function () {
+        n += step;
+        if (n >= to) { n = to; clearInterval(t); }
+        el.textContent = n;
+      }, 28);
+    });
+  }
+
+  /* ---------- scroll spy ---------- */
+  var links = [].slice.call(document.querySelectorAll('.nav-links a[href^="#"]'));
+  function spy() {
+    var pos = window.scrollY + 140, current = links[0];
+    links.forEach(function (a) {
+      var sec = document.querySelector(a.getAttribute('href'));
+      if (sec && sec.offsetTop <= pos) current = a;
+    });
+    links.forEach(function (a) { a.classList.toggle('active', a === current); });
+  }
+
+  window.addEventListener('scroll', function () { runCounters(); spy(); }, { passive: true });
+  runCounters(); spy();
+})();
+</script>
 
 </body>
 </html>

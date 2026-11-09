@@ -15,7 +15,7 @@ body {
 }
 
 :root{
-  --colour01: #000c35;
+  --colour01: #0D1317;
 }
 
 @font-face {
@@ -26,6 +26,11 @@ body {
 @font-face {
   font-family: "olga";
   src: url(../fonts/Olga.ttf);
+}
+
+@font-face{
+  font-family: "oldenglish";
+  src: url(../fonts/old-english.ttf);
 }
 
 h1,
@@ -1164,7 +1169,7 @@ footer .credits a {
 }
 
 .button:hover {
-  background-color: #0062d3;
+  background-color: #C1C1C1;
   color: #fff;
   transition: all 500ms ease;
 }
@@ -1294,6 +1299,10 @@ footer .credits a {
 
 .font_olga {
   font-family: "olga";
+}
+
+.font_oldenglish {
+  font-family: "oldenglish";
 }
 
 /*======================================

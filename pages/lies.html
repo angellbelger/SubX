@@ -2,387 +2,580 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>DevFolio Bootstrap Template</title>
+  <title>Do Not Believe Her Lies — Angell Bëlger</title>
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
-  <meta content="" name="keywords">
-  <meta content="" name="description">
+  <meta content="A first case, a parasite that only lives in raw salmon, and a woman with no record of ever having existed — followed by an anatomy of deception." name="description">
+  <meta content="storytelling, Angell Belger, deception, lie detection, SCANS protocol, investigation" name="keywords">
 
   <!-- Favicons -->
   <link href="../img/favicon.png" rel="icon">
   <link href="../img/apple-touch-icon.png" rel="apple-touch-icon">
 
-  <!-- Bootstrap CSS File -->
-  <link href="../lib/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
 
-  <!-- Libraries CSS Files -->
-  <link href="../lib/font-awesome/css/font-awesome.min.css" rel="stylesheet">
-  <link href="../lib/animate/animate.min.css" rel="stylesheet">
-  <link href="../lib/ionicons/css/ionicons.min.css" rel="stylesheet">
-  <link href="../lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
-  <link href="../lib/lightbox/css/lightbox.min.css" rel="stylesheet">
+  <!-- Article Stylesheet -->
+  <link href="../css/article.css" rel="stylesheet">
 
-  <!-- Main Stylesheet File -->
-  <link href="../css/style.css" rel="stylesheet">
-
-  <!-- =======================================================
-    Theme Name: DevFolio
-    Theme URL: https://bootstrapmade.com/devfolio-bootstrap-portfolio-html-template/
-    Author: BootstrapMade.com
-    License: https://bootstrapmade.com/license/
-  ======================================================= -->
+  <!-- Page-specific additions: numbered criteria and definition rows -->
+  <style>
+  .prose h4{
+    font-family:var(--sans);font-size:13px;font-weight:800;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--ink);margin:26px 0 8px;
+  }
+  .prose h5{
+    font-family:var(--sans);font-size:11.5px;font-weight:700;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--muted);margin:20px 0 6px;
+  }
+  .criteria{counter-reset:crit;margin:26px 0;}
+  .criteria > li{position:relative;padding:18px 0 18px 62px;border-top:1px solid var(--line-soft);}
+  .criteria > li:last-child{border-bottom:1px solid var(--line-soft);}
+  .criteria > li:before{
+    counter-increment:crit;content:counter(crit,decimal-leading-zero);
+    position:absolute;left:0;top:19px;
+    font-family:var(--sans);font-size:20px;font-weight:800;color:var(--line);
+  }
+  .criteria h4{margin:0 0 7px;}
+  .criteria p{font-size:15.5px;margin:0 0 .7em;}
+  .criteria p:last-child{margin-bottom:0;}
+  .def{border-left:3px solid var(--line);padding:2px 0 2px 18px;margin:18px 0;}
+  .def .row{display:grid;grid-template-columns:92px 1fr;gap:14px;margin-bottom:9px;}
+  .def .row:last-child{margin-bottom:0;}
+  .def .k{
+    font-family:var(--sans);font-size:10px;font-weight:800;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--ink);padding-top:5px;
+  }
+  .def .v{font-size:15.5px;}
+  @media (max-width:640px){
+    .criteria > li{padding-left:44px;}
+    .criteria > li:before{font-size:17px;}
+    .def .row{grid-template-columns:1fr;gap:2px;}
+  }
+  </style>
 </head>
 
-<body>
-  <!--/ Nav Star /-->
-  <nav class="navbar navbar-b navbar-trans navbar-expand-md fixed-top" id="mainNav">
-    <div class="container">
-      <a class="navbar-brand js-scroll" href="#page-top">Angell Belger</a>
-      <button class="navbar-toggler collapsed" type="button" data-toggle="collapse" data-target="#navbarDefault"
-        aria-controls="navbarDefault" aria-expanded="false" aria-label="Toggle navigation">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-      <div class="navbar-collapse collapse justify-content-end" id="navbarDefault">
-        <ul class="navbar-nav">
-          <li class="nav-item">
-            <a class="nav-link js-scroll" href="../index.html">Home</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link js-scroll" href="#">About</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link js-scroll" href="#">Services</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link js-scroll" href="#">Work</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link js-scroll" href="#">Blog</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link js-scroll" href="#">Contact</a>
-          </li>
-        </ul>
-      </div>
-    </div>
-  </nav>
-  <!--/ Nav End /-->
+<body id="page-top">
 
-  <!--/ Intro Skew Star /-->
-  <div class="intro intro-single route bg-image" style="background-image: url(../img/work-5.3.png)">
-    <div class="overlay-mf"></div>
-    <div class="intro-content display-table">
-      <div class="table-cell">
-        <div class="container">
-          <h2 class="intro-title mb-4">Do not believe her lies</h2>
-        </div>
-      </div>
-    </div>
+<div class="progress"><i id="bar"></i></div>
+
+<!--/ Nav Start /-->
+<nav class="nav-b" id="mainNav">
+  <div class="nav-inner">
+    <a class="nav-brand" href="../index.html">Angell Bëlger</a>
+    <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" id="navToggle">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="../cv.html">CV</a></li>
+      <li><a href="#" class="active">Storytelling</a></li>
+      <li><a href="../index.html#contact">Contact</a></li>
+    </ul>
   </div>
-  <!--/ Intro Skew End /-->
+</nav>
+<!--/ Nav End /-->
 
-  <!--/ Section Blog-Single Star /-->
-  <section class="blog-wrapper sect-pt4" id="blog">
-    <div class="container">
-      <div class="row">
-        <div class="col-md-8">
-          <div class="post-box">
-            <div class="post-thumb">
-              <img src="../img/storytelling/chevening/waitress.jpg" class="img-fluid" alt="" style="margin: auto; display: block; text-align: center">
-            </div>
-            <div class="post-meta">
-              <h1 class="article-title">Do not believe her lies</h1>
-              <ul>
-                <li>
-                  <span class="ion-ios-person"></span>
-                  <a href="#">Angell Belger</a>
-                </li>
-              </ul>
-            </div>
-            <div class="article-content">
-            <h2>The First Investigation: A pink study</h2>
-              <div class="post-thumb">
-                <img src="../img/storytelling/chevening/detective.jpg" class="img-fluid" alt="" style="margin: auto; display: block; text-align: center">
-              </div>
-              <p>
-                I had just graduated from the police academy. As one of the top students throughout the entire training, my colleagues didn’t hesitate to assign me a complex first case—one that would test not only my skills but also my limits.
-              </p>
-              <p>
-                At first glance, my mission seemed simple: investigate why several small and medium-sized business owners were dying under strange circumstances. Initially, it didn’t raise many alarms. But there was something that unsettled the authorities. Every time a business owner died, their competitors seemed to thrive. And for some reason, each case got quietly swept under the rug.
-              </p>
-              <p>
-                Months went by before anyone noticed the pattern. But when they did, it became impossible to ignore. All the victims who underwent autopsies had something in common: a rare type of parasite found only in salmon. The kind that doesn’t survive heat—meaning the only way they could have been infected was through raw fish… sushi.
-              </p>
-              <p>
-                The health department carried out inspections at every sushi restaurant in the city. As expected, they found nothing significant—just minor hygiene issues, nothing that could explain such fatal outcomes. And certainly nothing that connected a very specific group of victims.
-              </p>
-              <p>
-                That’s when I stepped in.
-              </p>
-              <div class="post-thumb">
-                <img src="../img/storytelling/chevening/outside.jpg" class="img-fluid" alt="" style="margin: auto; display: block; text-align: center">
-              </div>
-              <p>
-                I started visiting different restaurants, posing as a regular customer, observing, asking subtle questions. On my seventh stop… I met her.
-              </p>
-              <p>
-                Chevening.
-              </p>
-              <p>
-                A beautiful and charming girl, with a presence that was hard to ignore. Seductive, confident, and anything but discreet.
-              </p>
-              <p>
-                It was at this exact moment that I began to apply my knowledge, according to the FBI's persuasion manual, the most efficient and effective method to approach and gain someone's trust, follows what they call the "friendship formula", which is based on proximity, frequency, duration and intensity. I spent 2 months applying this calmly and getting her attention as a result. Two months of dedicated application of these strategies not only cemented a bond of "friendship", but also revealed a hidden truth: it couldn't be anyone else. She wasn't an easy person to access (unless she was interested in you, but that's where the FBI strategy comes in). When I started to discover her interests, it became easier, because I was already behaving like a businessman, and as a consequence, behaving like prey too. Until then, any woman could be interested in a profile like that.
-              </p>
-              <div class="post-thumb">
-                <img src="../img/storytelling/chevening/meeting.jpg" class="img-fluid" alt="" style="margin: auto; display: block; text-align: center">
-              </div>
-              <p>
-                So, we naturally grew closer.
-              </p>
-              <p>
-                Eventually, I went as far as dating Chevening. I told her the truth—or at least part of it—that I was a police officer. It made her visibly nervous at first, but strangely enough… over time, her confidence seemed to grow. Almost like the danger excited her.
-              </p>
-              <p>
-                But in the end… it was all part of the strategy. Getting as close as possible. Going deeper than anyone else ever had. Until her truth—whatever it really was—had nowhere left to hide.
-              </p>
-              <div class="post-thumb">
-                <img src="../img/storytelling/chevening/Tense-Night-in-Soft-Lighting.jpg" class="img-fluid" alt="" style="margin: auto; display: block; text-align: center">
-              </div>
-              <p>
-                Despite that, she became increasingly attached. She wanted to be around me all the time. I, on the other hand, kept my distance. I never gave her full access to me—always leaving just enough room for doubt, just enough space to keep her chasing.
-              </p>
-              <p>
-                Her more human side… that was the real problem. It kept breaking through the persona she wore so well. There were moments when she slipped—moments when vulnerability showed, when emotion surfaced. And every time that happened… I had to remind myself why I was there.
-              </p>
-              <p>
-                Sometimes, it became necessary to impose limits, to control the situation. Almost like dealing with an unruly inmate who doesn’t know when to stop.
-              </p>
-              <div class="post-thumb">
-                <img src="../img/storytelling/chevening/A-Tense-Moment-in-Soft-Light.jpg" class="img-fluid" alt="" style="margin: auto; display: block; text-align: center">
-              </div>
-              <p>
-                After a few months of this crazy relationship, I had gathered a lot of information, but nothing concrete enough to incriminate her—at least not until I found the syringe hidden in her purse in her apartment. This discovery made my heart race. I couldn’t wait to hand it over to the forensics team and confirm what I already suspected: she was the one injecting the parasites into the sushi.
-              </p>
-              <p>
-                An almost perfect crime. Silent, slow, and difficult to trace—after all, these parasites could easily kill over time without raising immediate suspicion. That was her first real mistake. A rare moment of carelessness.
-              </p>
-              <p>
-                As I was heading down the stairs, the power suddenly went out. I climbed to the top of the building to check if it was a general blackout. It wasn’t.
-              </p>
-              <div class="post-thumb">
-                <img src="../img/storytelling/chevening/angellxchevening.jpg" class="img-fluid" alt="" style="margin: auto; display: block; text-align: center">
-              </div>
-              <p>
-                When I turned my back for a second… she was there. Holding my gun. Pointing it at me.
-              </p>
-              <p>
-                Her voice was cold but steady."I almost believed you," she said.
-              </p>
-              <p>
-                I kept my eyes on her, choosing my words carefully. "We’re just playing a game… It’s nothing personal. People are dying, Chevening. What you’ve done… it’s much worse than what I did."That line hit her. I could see it.
-              </p>
-              <p>
-                From the first moment I met her, even with all her talent for deception and manipulation, she was always expressive. Her body language… even when she lied, it betrayed her. But now… now I couldn’t read her at all. For the first time, I didn’t know what her expression meant. Then… she pulled the trigger. The impact hit me in the stomach. I dropped to the ground. She threw the gun beside me and ran. As my vision blurred and the darkness closed in, the last thing I saw was the stairwell light flickering… then everything went black.
-              </p>
-              <div class="post-thumb">
-                <img src="../img/storytelling/chevening/beaten.jpg" class="img-fluid" alt="" style="margin: auto; display: block; text-align: center">
-              </div>  
-              <p>
-                I woke up in the hospital. My colleagues were standing around me, their faces a mix of concern and disappointment. "Well… looks like your first failure," one of them said, trying to sound light-hearted, but the weight of the words lingered. I forced a weak smile. "But I found her," I said. "It’s her. It was always her. "Alex, my closest colleague, shook his head. "And what’s the point?" he asked. "This is Brazil. There’s not enough material evidence to convict her. At best… we could charge her with attempted murder. And that’s assuming she even has a CPF… which she doesn’t" His tone turned bitter. "Her entire history… deleted. It’s like she never existed."
-              </p>
-              <div class="post-thumb">
-                <img src="../img/storytelling/chevening/chevening-travelling.jpg" class="img-fluid" alt="" style="margin: auto; display: block; text-align: center">
-              </div>
-              <h1 class="article-title">Do not believe her lies</h1> 
-              <h3>Lies: Two faces</h3>
-              <div class="post-thumb">
-                <img src="../img/storytelling/chevening/blooding.jpg" class="img-fluid" alt="" style="margin: auto; display: block; text-align: center">
-              </div>
-              <p>
-                Although everyone lies, we distinguish two main types of lies: those used for social maintenance and dishonest conduct, which seeks to deceive, stand out and manipulate others. The first, often harmless, is used to avoid embarrassment, while the second is characterized by specific criteria.
-              </p>
-              <p>Dishonest Conduct Criteria: An In-Depth Analysis</p>
-              <h4>1.0 Deliberate Act of Deceiving Someone:</h4>
-              <p>
-                The "Deliberate Act of Deceiving Someone" refers to a lie that is purposefully designed with the intention of conveying false information. This type of lie involves prior planning on the part of the liar, who makes a conscious decision to deceive someone. Here are some additional aspects and considerations related to this criterion:
-              </p>
-              <p>
-                Precedent Intention: Before uttering the lie, the individual already has the deliberate intention to deceive. This implies a conscious choice to communicate false information, often motivated by a specific goal, such as avoiding adverse consequences, obtaining personal advantage, or manipulating the perception of others.
-              </p>
-              <p>
-                Planning and Control: The deliberate act suggests a certain degree of planning and control on the part of the liar. This is not an impulsive response, but rather a carefully thought-out strategy to achieve a desired outcome. The individual can consider in advance the possible ramifications of the lie and plan the best way to present it.
-              </p>
-              <h4>2.0 Consciousness of Falsehood:</h4>
-              <p>
-                The liar is aware of the falsity of the information he is about to communicate. This implies a clear understanding that the narrative they are constructing does not reflect the truth, thus differentiating it from incorrect information provided unintentionally.
-              </p>
-              <h4>3.0 Concealment Without Prior Notice:</h4>
-              <p>
-                "Dissimulation without prior warning" refers to a form of lying in which an individual chooses to deceive another person without warning them in advance about the falsity of the information. This criterion highlights the lack of transparency on the part of the liar, as they do not provide any indication that they are about to communicate misleading information.
-              </p>
-              <h4>4.0 Information Manipulation:</h4>
-              <p>
-                "Information Manipulation" involves different approaches, including lying by fabrication and lying by omission. Both are strategies used to distort the truth, but they operate in different ways:
-              </p>
-              <h5>Lie by Fabrication (To Falsify):</h5>
-              <p>
-                Definition: Lying by fabrication occurs when an individual actively modifies details or elements of an event or situation to create a false narrative.
-              </p>
-              <p>
-                Example: Consider a case where a person reports an incident as part of an investigation. In the falsified version, it intentionally alters certain events or introduces fictitious elements to distort the truth. This may include adding people, places or actions that did not occur in reality.
-              </p>
-              <p>
-                Objective: The main objective of lying by fabrication is to alter the perception of events, often for one's own benefit or to manipulate the interpretation of others.
-              </p>
-              <h5>Lie by Omission (To Conceal):</h5>
-              <p>Definition: Lying by omission occurs when an individual intentionally omits crucial information that, if revealed, would significantly alter the interpretation of events.</p>
-              <p>Example: It is important to highlight that lying by omission is not always recognized immediately. To many, this may seem like a harmless answer or even a partial truth. However, upon closer examination of the context and intent behind the words, it becomes apparent that omitting crucial information is, in fact, a form of lying.
-              </p>
-              <p>
-                Ultimately, lying by omission serves as a powerful reminder of the complexity of truth and the need for critical analysis of the information presented to us. By being aware of the subtleties of this type of manipulation, we can become more vigilant in seeking the complete truth and resisting the manipulation of reality.
-              </p>
-              <p>Objective: The main objective of lying by omission is to maintain control over the narrative, hiding information that could harm the liar's image or position.</p>
-              <p></p>
-              <h5>Additional Considerations:</h5>
-              <p>Both forms of information manipulation involve a conscious distortion of the truth, one through the creation of fictitious elements and the other through the selective concealment of facts.</p>
-              <p>In lying by fabrication, the individual is actively involved in constructing an alternative narrative, while in lying by omission, the focus is on cherry-picking what information to disclose.</p>
-              <p>Both strategies can have ethical and moral implications, depending on the context in which they are used and the consequences that may result from manipulating information.</p>
-              <p>Understanding these forms of information manipulation is crucial for critically analyzing reports and evaluating the reliability of information provided in different contexts.</p>
-              <h4>5.0 Punishment/Reward Context:</h4>
-              <p>Dishonest lies aim to avoid penalties or obtain benefits by creating a meaningful context.</p>
-              <h4>6.0 High Stakes:</h4>
-              <p>The concept of "High Stakes" in the context of analyzing deceptive behavior refers to the presence of situations in which there are significant consequences, whether in emotional, cognitive or social terms, associated with the detection of lies. Here are some key points related to "High Stakes":</p>
-              <h5>Definition of High Stakes:</h5>
-              <p>Critical Situations: High Stakes occur in critical situations in which decisions or actions based on the information provided can have substantial impacts on the lives of the people involved. This may include legal issues, personal relationships, reputation, among others.</p>
-              <h5>Cognitive and Emotional Pressure:</h5>
-              <p>High Cognitive and Emotional Load: In High Stakes situations, the cognitive and emotional pressure on the individual is intensified. The need to maintain a lie or hide the truth can create a significant mental burden, increasing the likelihood of nonverbal signs of incongruity.</p>
-              <h5>Unconscious Reactions:</h5>
-              <p>Signs of Incongruity: Under High Stakes, the body's unconscious reactions can manifest in ways that are difficult to control. Facial expressions, gestures, changes in body language, and other nonverbal cues may become more evident due to high emotional pressure.</p>
-              <h3>SCANS Protocol:</h3>
-              <p>Application of the SCANS Protocol: The SCANS protocol, with the 3-2-7 rule and the ABC filter, is a valuable tool for analyzing the incongruity between verbal and non-verbal communication. In High Stakes situations, strict application of this protocol can reveal patterns that indicate possible mistakes.</p>
-              <h4>Importance of Contextual Assessment:</h4>
-              <p>Specific Context: Interpreting High Stakes signals requires an in-depth understanding of the specific context in which interactions occur. The analysis must consider factors such as culture, social norms and the nature of the consequences at play.</p>
-              <h4>Pressure Adaptation:</h4>
-              <p>
-                Individual Variation: Individuals may react differently to the pressure associated with High Stakes. Some may show greater ability to mask signs of lying, while others may reveal more inconsistencies under pressure.
-            </p>
-              <p>
-                Understanding the concept of High Stakes is essential for professionals who seek to evaluate the veracity of information in critical contexts. Careful analysis of interactions during high-pressure situations can provide valuable insights into the presence of deceptive behaviors.
-            </p>
-              <p>
-                Amid the intricate fabric of human relationships, where truths and lies intertwine, the concept of High Stakes emerges as a revealing beacon. Under the intense pressures of critical situations, our minds are shaped by the urgency of decisions that will have repercussions beyond the present moment. Analysis of deceptive behavior, guided by the SCANS protocol, provides us with a penetrating lens to uncover the nuances of truth and deception.
-            </p>
-              <p>
-                In a world where lies cloak themselves in the shadows, it is crucial to understand that High Stakes not only reveals the tension in the threads of the lie, but also the resilience of the deceiver. It's not just about detecting inconsistencies, but about recognizing the complexity of the human mind under the weight of crucial choices.
-              </p>
-              <p>
-                Closing this journey of reflection, let us remember that, amid the intricate plots of life, the truth is often subtle, while lies, not always so skillfully hidden, leave their marks. In a whisper of warning, the phrase that transcends these reflections echoes: "Don't believe her lies." This is the call to vigilance, the relentless search for clarity in a world shrouded in deception.
-                May each analysis, each careful interpretation, be a flashlight to light the way through the labyrinth of dishonesty. Knowledge is the weapon, understanding the shield. May this understanding enable us to decipher the intertwined narratives of truth and discern the lies that sometimes disguise themselves in our own understanding.
-            </p>
-            <h2>Curiosity</h2>
-            <p>Think sushi!</p>
-            <div class="post-thumb">
-              <img src="../img/storytelling/chevening/chevening-sushi-lying.jpg" class="img-fluid" alt="">
-            </div>
-            </div>
-          </div>
+<!--/ Hero Start /-->
+<header class="hero" style="background-image:url(../img/work-5.3.png)">
+  <div class="hero-inner">
+    <span class="kicker">Storytelling &nbsp;·&nbsp; No. 06</span>
+    <h1 class="hero-title">Do Not Believe Her Lies</h1>
+    <p class="hero-dek">A parasite that only survives in raw fish, a woman who reads better than she can be read, and everything I learned afterwards about how people lie.</p>
+  </div>
+</header>
+<!--/ Hero End /-->
 
+<div class="sheet-wrap">
+  <div class="sheet">
+
+    <!-- ================= ARTICLE ================= -->
+    <article class="story">
+
+      <div class="byline">
+        <span class="avatar">AB</span>
+        <div>
+          <div class="who">Angell Bëlger</div>
+          <div class="when">Case notes &nbsp;·&nbsp; Part I &amp; II</div>
         </div>
-        <div class="col-md-4">
-          <div class="widget-sidebar">
-            <h5 class="sidebar-title">Warnings</h5>
-            <div class="sidebar-content">
-              <ul class="list-sidebar">
-                <li>
-                    The stories are based on real events, however, names of people and places may be changed to preserve sensitive details.
-                </li>
-              </ul>
-            </div>
-          </div>
-          <div class="widget-sidebar">
-            <h5 class="sidebar-title">Other storytelling.</h5>
-            <div class="sidebar-content">
-              <ul class="list-sidebar">
-                <li>
-                  <a href="celestial_body.html">The Woman.</a>
-                </li>
-                <li>
-                  <a href="mind_palace.html">Mind palace.</a>
-                </li>
-              </ul>
-            </div>
-          </div>
-          <div class="widget-sidebar widget-tags">
-            <h5 class="sidebar-title">Tags</h5>
-            <div class="sidebar-content">
-              <ul>
-                <li>
-                  <a href="#">Deduction.</a>
-                </li>
-                <li>
-                  <a href="#">Lying.</a>
-                </li>
-                <li>
-                  <a href="#">Chevening.</a>
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
+        <span class="spacer"></span>
+        <span class="read-time">12 min read</span>
       </div>
-    </div>
-  </section>
-  <!--/ Section Blog-Single End /-->
 
-  <!--/ Section Contact-Footer Star /-->
-  <section class="paralax-mf footer-paralax bg-image sect-mt4 route" style="background-image: url(img/overlay-bg.jpg)">
-    <div class="overlay-mf"></div>
-    <footer>
-      <div class="container">
-        <div class="row">
-          <div class="col-sm-12">
-            <div class="copyright-box">
-              <p class="copyright">
-                &copy; 2023 <strong>Belger Company LTDA</strong>. All rights related to images and texts on this website reserved.
-              </p>
-              <div class="credits">
-                <!--
-                  All the links in the footer should remain intact.
-                  You can delete the links only if you purchased the pro version.
-                  Licensing information: https://bootstrapmade.com/license/
-                  Purchase the pro version with working PHP/AJAX contact form: https://bootstrapmade.com/buy/?theme=DevFolio
-                -->
-                Designed by <a href="https://bootstrapmade.com/">BootstrapMade</a>
-              </div>
+      <div class="prose">
+
+        <h2>Part I — The First Investigation: A Pink Study</h2>
+
+        <figure class="shot wide">
+          <div class="frame" data-label="The waitress">
+            <img src="../img/storytelling/chevening/waitress.jpg" alt="The waitress" onerror="this.remove()">
+          </div>
+          <figcaption><b>Seventh stop</b> The restaurant where the case stopped being a list of names.</figcaption>
+        </figure>
+
+        <p class="lead">
+          I had just graduated from the police academy. As one of the top students throughout the entire training, my
+          colleagues didn't hesitate to hand me a complex first case — one that would test not only my skills, but my
+          limits.
+        </p>
+
+        <p>
+          At first glance the mission looked simple: find out why several small and medium business owners were dying
+          under strange circumstances. On its own it raised few alarms. But one detail unsettled the authorities. Every
+          time an owner died, their competitors began to thrive. And every case, somehow, was quietly swept under the
+          rug.
+        </p>
+
+        <p>
+          Months went by before anyone noticed the pattern. Once they did, it became impossible to ignore. Every victim
+          who had been autopsied shared one thing: a rare parasite found only in salmon — the kind that does not survive
+          heat. Which meant there was only one way in. Raw fish. Sushi.
+        </p>
+
+        <figure class="shot">
+          <div class="frame" data-label="The case">
+            <img src="../img/storytelling/chevening/detective.jpg" alt="Working the case" onerror="this.remove()">
+          </div>
+          <figcaption><b>The pattern</b> One parasite, one route of entry, and a list of deaths nobody had connected.</figcaption>
+        </figure>
+
+        <p>
+          The health department inspected every sushi restaurant in the city. As expected, they found nothing
+          significant — minor hygiene issues, nothing that could explain fatal outcomes, and certainly nothing that
+          explained why the victims formed such a specific group.
+        </p>
+
+        <p>
+          That is when I stepped in.
+        </p>
+
+        <div class="brk"><i></i><i></i><i></i></div>
+
+        <p>
+          I began visiting restaurants as an ordinary customer — watching, eating, asking the kind of question that does
+          not sound like a question. On my seventh stop, I met her.
+        </p>
+
+        <p class="pull">
+          Chevening.
+        </p>
+
+        <p>
+          Beautiful, charming, with a presence that was difficult to ignore. Seductive, confident, and anything but
+          discreet.
+        </p>
+
+        <figure class="shot">
+          <div class="frame" data-label="Outside">
+            <img src="../img/storytelling/chevening/outside.jpg" alt="Outside the restaurant" onerror="this.remove()">
+          </div>
+          <figcaption><b>Groundwork</b> Proximity first. Everything else follows from it.</figcaption>
+        </figure>
+
+        <p>
+          This was the point where I started applying what I had studied. According to the FBI's persuasion manual, the
+          most effective way to approach someone and earn their trust is what they call the <em>friendship formula</em>:
+          proximity, frequency, duration, intensity. I spent two months applying it patiently, and won her attention as
+          a result.
+        </p>
+
+        <p>
+          Those two months did more than build a bond. They confirmed what I suspected: it could not be anyone else. She
+          was not an easy person to reach — unless she happened to be interested in you, which is exactly the door the
+          formula opens. Once I understood what interested her, the rest became easier, because I had already been
+          behaving like a businessman. Which meant I had also been behaving like prey.
+        </p>
+
+        <figure class="shot wide">
+          <div class="frame" data-label="Meeting">
+            <img src="../img/storytelling/chevening/meeting.jpg" alt="Meeting" onerror="this.remove()">
+          </div>
+          <figcaption><b>Two months</b> Proximity, frequency, duration, intensity — applied slowly and on purpose.</figcaption>
+        </figure>
+
+        <p>
+          So we grew closer, naturally.
+        </p>
+
+        <p>
+          Eventually I went as far as dating Chevening. I told her the truth — or part of it — that I was a police
+          officer. It made her visibly nervous at first. Then, strangely, her confidence began to grow, almost as though
+          the danger was the attraction.
+        </p>
+
+        <p>
+          But it was all strategy. Get as close as possible. Go deeper than anyone had gone before. Until her truth,
+          whatever it turned out to be, had nowhere left to hide.
+        </p>
+
+        <figure class="shot">
+          <div class="frame" data-label="Tense night">
+            <img src="../img/storytelling/chevening/Tense-Night-in-Soft-Lighting.jpg" alt="A tense night" onerror="this.remove()">
+          </div>
+          <figcaption><b>Closer</b> She wanted access. I kept leaving a gap where certainty should have been.</figcaption>
+        </figure>
+
+        <p>
+          She became increasingly attached and wanted to be around me constantly. I kept my distance. I never gave her
+          full access — always leaving just enough room for doubt, just enough space to keep her chasing.
+        </p>
+
+        <p>
+          Her more human side was the real problem. It kept breaking through the persona she wore so well. There were
+          moments when she slipped — when vulnerability showed, when emotion surfaced. Every time it happened, I had to
+          remind myself why I was there.
+        </p>
+
+        <p>
+          Sometimes it became necessary to impose limits, to control the situation. Almost like dealing with an unruly
+          inmate who does not know when to stop.
+        </p>
+
+        <figure class="shot">
+          <div class="frame" data-label="A tense moment">
+            <img src="../img/storytelling/chevening/A-Tense-Moment-in-Soft-Light.jpg" alt="A tense moment" onerror="this.remove()">
+          </div>
+          <figcaption><b>The persona</b> The mask held. It was the moments it slipped that were hardest to work against.</figcaption>
+        </figure>
+
+        <p>
+          After a few months of that strange relationship I had gathered a great deal of information and nothing concrete
+          enough to incriminate her. Not until I found the syringe hidden in her purse, in her apartment.
+        </p>
+
+        <p>
+          My heart went. I could not wait to hand it to forensics and confirm what I already believed: she was injecting
+          the parasites into the sushi.
+        </p>
+
+        <p class="pull">
+          An almost perfect crime. Silent, slow, and hard to trace — a parasite can kill over months without raising a
+          single suspicion. The syringe was her first real mistake.
+        </p>
+
+        <div class="brk"><i></i><i></i><i></i></div>
+
+        <p>
+          On my way down the stairs, the power went out. I climbed to the top of the building to check whether it was a
+          general blackout. It was not.
+        </p>
+
+        <figure class="shot wide">
+          <div class="frame" data-label="Stairwell">
+            <img src="../img/storytelling/chevening/angellxchevening.jpg" alt="The stairwell" onerror="this.remove()">
+          </div>
+          <figcaption><b>The stairwell</b> The blackout was not a blackout.</figcaption>
+        </figure>
+
+        <p>
+          I turned my back for a second. She was there, holding my gun, pointing it at me.
+        </p>
+
+        <div class="dialogue">
+          <div class="turn">
+            <div class="speaker">Chevening</div>
+            <div class="said">I almost believed you.</div>
+          </div>
+          <div class="turn">
+            <div class="speaker">Angell</div>
+            <div class="said reply">
+              We're just playing a game. It's nothing personal. People are dying, Chevening. What you've done is much
+              worse than what I did.
             </div>
           </div>
         </div>
+
+        <p>
+          That line landed. I could see it.
+        </p>
+
+        <p>
+          From the first moment I met her, for all her talent at deception, she had always been expressive. Her body
+          betrayed her even when her words did not. But now I could not read her at all. For the first time, I had no
+          idea what her face meant.
+        </p>
+
+        <p>
+          Then she pulled the trigger. The impact took me in the stomach. I went down. She threw the gun beside me and
+          ran. My vision narrowed, and the last thing I saw was the stairwell light flickering before everything went
+          black.
+        </p>
+
+        <figure class="shot">
+          <div class="frame" data-label="After">
+            <img src="../img/storytelling/chevening/beaten.jpg" alt="After the shot" onerror="this.remove()">
+          </div>
+          <figcaption><b>Ground floor</b> She left the weapon and left the building.</figcaption>
+        </figure>
+
+        <p>
+          I woke up in hospital. My colleagues stood around the bed, their faces somewhere between concern and
+          disappointment.
+        </p>
+
+        <div class="dialogue">
+          <div class="turn">
+            <div class="speaker">Colleague</div>
+            <div class="said">Well… looks like your first failure.</div>
+          </div>
+          <div class="turn">
+            <div class="speaker">Angell</div>
+            <div class="said reply">But I found her. It's her. It was always her.</div>
+          </div>
+          <div class="turn">
+            <div class="speaker">Alex</div>
+            <div class="said">
+              And what's the point? This is Brazil. There isn't enough material evidence to convict her. At best we
+              charge her with attempted murder — assuming she even has a CPF. Which she doesn't. Her entire history is
+              deleted. It's as if she never existed.
+            </div>
+          </div>
+        </div>
+
+        <figure class="shot wide">
+          <div class="frame" data-label="Travelling">
+            <img src="../img/storytelling/chevening/chevening-travelling.jpg" alt="Chevening travelling" onerror="this.remove()">
+          </div>
+          <figcaption><b>Gone</b> No record, no history, no name that holds still long enough to be filed.</figcaption>
+        </figure>
+
+        <h2>Part II — Lies: Two Faces</h2>
+
+        <figure class="shot">
+          <div class="frame" data-label="Two faces">
+            <img src="../img/storytelling/chevening/blooding.jpg" alt="Two faces" onerror="this.remove()">
+          </div>
+          <figcaption><b>Anatomy</b> What the case taught me, set out properly.</figcaption>
+        </figure>
+
+        <p>
+          Everyone lies. But there are two distinct kinds. The first exists for social maintenance — the harmless lie
+          that spares someone embarrassment. The second is dishonest conduct: a lie built to deceive, to gain advantage,
+          to manipulate. Only the second meets the criteria below.
+        </p>
+
+        <h3>Criteria of Dishonest Conduct</h3>
+
+        <ul class="criteria">
+
+          <li>
+            <h4>Deliberate Act of Deceiving</h4>
+            <p>
+              A lie purposely designed to convey false information. It involves prior planning: the liar makes a
+              conscious decision to deceive.
+            </p>
+            <p>
+              <strong>Precedent intention.</strong> Before the lie is spoken, the intention to deceive already exists —
+              a conscious choice, usually motivated by a goal: avoiding consequences, obtaining advantage, shaping how
+              others see something.
+            </p>
+            <p>
+              <strong>Planning and control.</strong> A deliberate act implies strategy rather than impulse. The
+              individual weighs the ramifications in advance and decides how best to present the lie.
+            </p>
+          </li>
+
+          <li>
+            <h4>Consciousness of Falsehood</h4>
+            <p>
+              The liar knows the information is false. There is a clear understanding that the narrative being built does
+              not reflect the truth — which is what separates it from incorrect information given unintentionally.
+            </p>
+          </li>
+
+          <li>
+            <h4>Concealment Without Prior Notice</h4>
+            <p>
+              The deception carries no warning. The liar gives no indication that what follows is misleading. The absence
+              of that signal is itself part of the conduct.
+            </p>
+          </li>
+
+          <li>
+            <h4>Information Manipulation</h4>
+            <p>
+              Two strategies distort the truth in opposite directions — one adds, one removes.
+            </p>
+
+            <h5>Lie by fabrication — to falsify</h5>
+            <div class="def">
+              <div class="row"><div class="k">Definition</div><div class="v">The individual actively modifies details or elements of an event to create a false narrative.</div></div>
+              <div class="row"><div class="k">Example</div><div class="v">A person reporting an incident during an investigation alters events or introduces fictitious elements — people, places, actions that never occurred.</div></div>
+              <div class="row"><div class="k">Objective</div><div class="v">To alter the perception of events, for personal benefit or to steer someone else's interpretation.</div></div>
+            </div>
+
+            <h5>Lie by omission — to conceal</h5>
+            <div class="def">
+              <div class="row"><div class="k">Definition</div><div class="v">The individual intentionally omits crucial information which, if revealed, would significantly change how the events are read.</div></div>
+              <div class="row"><div class="k">Example</div><div class="v">It is rarely recognised immediately. It can look like a harmless answer, or a partial truth. Examine the context and the intent behind the words, and the omission turns out to be a lie.</div></div>
+              <div class="row"><div class="k">Objective</div><div class="v">To keep control of the narrative by hiding what would damage the liar's position.</div></div>
+            </div>
+
+            <h5>Additional considerations</h5>
+            <p>
+              Both involve a conscious distortion of truth — one by inventing, the other by selecting. In fabrication the
+              individual builds an alternative narrative; in omission, the work is choosing what to disclose. Both carry
+              ethical weight depending on the context and on what follows from them.
+            </p>
+          </li>
+
+          <li>
+            <h4>Punishment and Reward Context</h4>
+            <p>
+              Dishonest lies exist to avoid a penalty or to obtain a benefit. There is always something at stake that
+              gives the lie its meaning.
+            </p>
+          </li>
+
+          <li>
+            <h4>High Stakes</h4>
+            <p>
+              <strong>Critical situations.</strong> High stakes occur where decisions based on the information can
+              substantially affect the lives involved — legal matters, relationships, reputation.
+            </p>
+            <p>
+              <strong>Cognitive and emotional load.</strong> Pressure intensifies. Maintaining a lie under those
+              conditions carries a real mental cost, and that cost raises the chance of non-verbal incongruity.
+            </p>
+            <p>
+              <strong>Unconscious reactions.</strong> Under pressure the body reacts in ways that are hard to govern:
+              facial expressions, gestures, shifts in posture become more visible.
+            </p>
+          </li>
+
+        </ul>
+
+        <h3>The SCANS Protocol</h3>
+
+        <p>
+          The SCANS protocol — the 3-2-7 rule and the ABC filter — is a tool for analysing incongruity between verbal and
+          non-verbal communication. Applied strictly in high-stakes situations, it exposes patterns that point to
+          deception.
+        </p>
+
+        <h4>Contextual Assessment</h4>
+        <p>
+          Reading high-stakes signals demands understanding of the specific context in which the interaction happens.
+          Culture, social norms, and the nature of the consequences all bear on the interpretation.
+        </p>
+
+        <h4>Adaptation to Pressure</h4>
+        <p>
+          People respond differently to pressure. Some mask the signs of lying well; others become more inconsistent the
+          harder they are pressed. This variation is part of the analysis, not an obstacle to it.
+        </p>
+
+        <p>
+          Under the pressure of critical situations, the mind is shaped by the urgency of decisions that outlast the
+          moment. High stakes reveal the tension in the threads of a lie — and also the resilience of the person telling
+          it. The work is not only detecting inconsistency; it is recognising how a mind behaves under the weight of a
+          crucial choice.
+        </p>
+
+        <p>
+          Truth is often subtle. Lies, less skilfully hidden than their tellers believe, leave marks. Knowledge is the
+          weapon; understanding is the shield.
+        </p>
+
+        <p class="pull">
+          Do not believe her lies.
+        </p>
+
+        <h2>Curiosity</h2>
+
+        <p>
+          Think sushi.
+        </p>
+
+        <figure class="shot wide">
+          <div class="frame" data-label="Sushi">
+            <img src="../img/storytelling/chevening/chevening-sushi-lying.jpg" alt="Sushi" onerror="this.remove()">
+          </div>
+          <figcaption><b>Curiosity</b> The detail that carried the whole case.</figcaption>
+        </figure>
+
       </div>
-    </footer>
-  </section>
-  <!--/ Section Contact-footer End /-->
 
-  <a href="#" class="back-to-top"><i class="fa fa-chevron-up"></i></a>
-  <div id="preloader"></div>
+      <div class="endmark">
+        <span class="sq"></span>
+        <span class="note">Written by Angell Bëlger</span>
+      </div>
 
-  <!-- JavaScript Libraries -->
-  <script src="../lib/jquery/jquery.min.js"></script>
-  <script src="../lib/jquery/jquery-migrate.min.js"></script>
-  <script src="../lib/popper/popper.min.js"></script>
-  <script src="../lib/bootstrap/js/bootstrap.min.js"></script>
-  <script src="../lib/easing/easing.min.js"></script>
-  <script src="../lib/counterup/jquery.waypoints.min.js"></script>
-  <script src="../lib/counterup/jquery.counterup.js"></script>
-  <script src="../lib/owlcarousel/owl.carousel.min.js"></script>
-  <script src="../lib/lightbox/js/lightbox.min.js"></script>
-  <script src="../lib/typed/typed.min.js"></script>
-  <!-- Contact Form JavaScript File -->
-  <script src="../contactform/contactform.js"></script>
+    </article>
 
-  <!-- Template Main Javascript File -->
-  <script src="../js/main.js"></script>
+    <!-- ================= SIDEBAR ================= -->
+    <aside class="side">
+      <div class="side-sticky">
+
+        <div class="side-block">
+          <h3 class="side-h">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l9 16H3z"/><path d="M12 9v5M12 16.5v.5"/></svg>
+            Warning
+          </h3>
+          <div class="warn">
+            The stories are based on real events; names of people and places may be changed to preserve sensitive
+            details.
+          </div>
+        </div>
+
+        <div class="side-block">
+          <h3 class="side-h">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16M4 12h16M4 19h10"/></svg>
+            In This Story
+          </h3>
+          <ul class="toc">
+            <li><a href="#"><span class="n">Part I</span>The First Investigation: A Pink Study</a></li>
+            <li><a href="#"><span class="n">Part II</span>Lies: Two Faces</a></li>
+            <li><a href="#"><span class="n">Note</span>Curiosity</a></li>
+          </ul>
+        </div>
+
+        <div class="side-block">
+          <h3 class="side-h">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16M4 12h16M4 19h10"/></svg>
+            Other Stories
+          </h3>
+          <ul class="toc">
+            <li><a href="the_woman.html"><span class="n">No. 01</span>The Woman</a></li>
+            <li><a href="celestial_body.html"><span class="n">No. 02</span>Celestial Body</a></li>
+            <li><a href="mind_palace.html"><span class="n">No. 03</span>Mind Palace</a></li>
+            <li><a href="dark_day.html"><span class="n">No. 04</span>Dark Day</a></li>
+            <li><a href="taxi.html"><span class="n">No. 05</span>Bluff in the Taxi</a></li>
+            <li><a href="do_not_believe_her_lies.html" class="current"><span class="n">No. 06</span>Do Not Believe Her Lies</a></li>
+          </ul>
+        </div>
+
+        <div class="side-block">
+          <h3 class="side-h">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12V4h8l9 9-8 8z"/><circle cx="7.5" cy="7.5" r="1.2"/></svg>
+            Tags
+          </h3>
+          <div class="tags">
+            <a href="#">Deduction</a>
+            <a href="#">Lying</a>
+            <a href="#">Chevening</a>
+          </div>
+        </div>
+
+      </div>
+    </aside>
+
+  </div>
+</div>
+
+<!--/ Footer Start /-->
+<footer class="foot">
+  <p>&copy; 2026 <strong>Belger Company LTDA</strong>. All rights related to images and texts on this website reserved.</p>
+  <div class="credits">Designed by <a href="https://bootstrapmade.com/">BootstrapMade</a></div>
+</footer>
+<!--/ Footer End /-->
+
+<a href="#page-top" class="to-top" id="toTop" aria-label="Back to top">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 15l6-6 6 6"/></svg>
+</a>
+
+<script src="../js/article.js"></script>
 
 </body>
 </html>
