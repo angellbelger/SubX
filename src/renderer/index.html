@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'sha256-5/9hF+ns6JRp8wrDhoSHJbu2iwu2+qd8hKtUxTYRuI4='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; worker-src 'self' blob:; connect-src 'self'" />
+  <title>CubeForge</title>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "/node_modules/three/build/three.module.js",
+      "three/addons/": "/vendor/three-addons/",
+      "three/": "/node_modules/three/",
+      "cubing/alg": "/node_modules/cubing/dist/lib/cubing/alg/index.js",
+      "cubing/kpuzzle": "/node_modules/cubing/dist/lib/cubing/kpuzzle/index.js",
+      "cubing/puzzles": "/node_modules/cubing/dist/lib/cubing/puzzles/index.js",
+      "cubing/twisty": "/node_modules/cubing/dist/lib/cubing/twisty/index.js",
+      "cubing/notation": "/node_modules/cubing/dist/lib/cubing/notation/index.js",
+      "cubing/protocol": "/node_modules/cubing/dist/lib/cubing/protocol/index.js",
+      "cubing/puzzle-geometry": "/node_modules/cubing/dist/lib/cubing/puzzle-geometry/index.js",
+      "cubing/search": "/node_modules/cubing/dist/lib/cubing/search/index.js",
+      "cubing/scramble": "/node_modules/cubing/dist/lib/cubing/scramble/index.js",
+      "cubing/stream": "/node_modules/cubing/dist/lib/cubing/stream/index.js",
+      "random-uint-below": "/node_modules/random-uint-below/dist/esm/index.js"
+    }
+  }
+  </script>
+  <link rel="stylesheet" href="styles/fonts.css" />
+  <link rel="stylesheet" href="styles/base.css" />
+  <link rel="stylesheet" href="styles/components.css" />
+  <link rel="stylesheet" href="styles/views.css" />
+</head>
+<body>
+  <div class="bg-fx" aria-hidden="true"><div class="bg-grid"></div><div class="bg-orb o1"></div><div class="bg-orb o2"></div><div class="bg-orb o3"></div></div>
+  <div id="app">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark"><svg viewBox="0 0 32 32"><path d="M16 2 29 9.5v13L16 30 3 22.5v-13z" fill="none" stroke="url(#bg1)" stroke-width="2"/><path d="M16 2v28M3 9.5 29 22.5M29 9.5 3 22.5" stroke="url(#bg1)" stroke-width="1" opacity=".45"/><circle cx="16" cy="16" r="3.4" fill="url(#bg1)"/><defs><linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--accent)"/><stop offset="1" stop-color="var(--accent-2)"/></linearGradient></defs></svg></div>
+        <div class="brand-text"><b>CUBE</b><span>FORGE</span></div>
+      </div>
+      <nav class="nav" id="nav"></nav>
+      <div class="sidebar-foot">
+        <button class="nav-collapse" id="collapseBtn" title="Collapse sidebar"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+      </div>
+    </aside>
+    <main class="main">
+      <header class="topbar" id="topbar">
+        <div class="topbar-left">
+          <h1 class="view-title" id="viewTitle">Timer</h1>
+        </div>
+        <div class="topbar-center" id="topbarCenter"></div>
+        <div class="topbar-right" id="topbarRight"></div>
+      </header>
+      <section class="view" id="view"></section>
+    </main>
+  </div>
+  <div id="modal-root"></div>
+  <div id="toast-root"></div>
+  <div id="tooltip" class="chart-tooltip" hidden></div>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

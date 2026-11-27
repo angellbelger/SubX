@@ -1,0 +1,73 @@
+{
+  "name": "cubeforge",
+  "productName": "CubeForge",
+  "version": "1.0.0",
+  "description": "Next-generation speedcubing timer: WCA scrambles, premium 3D cube, solve history and advanced analytics.",
+  "main": "src/main/main.js",
+  "author": "Belger Company LTDA",
+  "license": "UNLICENSED",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev",
+    "test": "node --test test/*.test.mjs",
+    "dist": "electron-builder",
+    "dist:win": "electron-builder --win nsis portable",
+    "dist:mac": "electron-builder --mac",
+    "dist:linux": "electron-builder --linux AppImage"
+  },
+  "dependencies": {
+    "cubing": "^0.66.1",
+    "sql.js": "^1.17.0",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "cubejs": "^1.3.2",
+    "electron": "^45.5.0",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "com.belgercompany.cubeforge",
+    "productName": "CubeForge",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "src/**/*",
+      "build/icon.png",
+      "node_modules/three/build/**/*",
+      "node_modules/three/src/**/*",
+      "node_modules/three/package.json",
+      "node_modules/cubing/**/*",
+      "node_modules/random-uint-below/**/*",
+      "node_modules/sql.js/**/*",
+      "package.json"
+    ],
+    "asarUnpack": [
+      "node_modules/cubing/**/*",
+      "node_modules/sql.js/dist/*.wasm",
+      "src/main/scramble-worker.mjs"
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    },
+    "mac": {
+      "target": "dmg",
+      "icon": "build/icon.png",
+      "category": "public.app-category.sports"
+    },
+    "linux": {
+      "target": "AppImage",
+      "icon": "build/icon.png",
+      "category": "Utility"
+    }
+  }
+}
