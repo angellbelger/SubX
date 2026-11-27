@@ -5,6 +5,8 @@ const fs = require('fs');
 const { pathToFileURL } = require('url');
 const { Store } = require('./db');
 const { Scrambler } = require('./scrambler');
+const crypto = require('crypto');
+const { buildBackup, serialize, validate, summarize } = require('./backup');
 
 const ROOT = path.join(__dirname, '..', '..');
 const RENDERER = path.join(ROOT, 'src', 'renderer');
@@ -48,7 +50,7 @@ function createWindow() {
     minHeight: 700,
     backgroundColor: '#05060b',
     show: false,
-    title: 'CubeForge',
+    title: 'SubX',
     icon: path.join(ROOT, 'build', 'icon.png'),
     titleBarStyle: process.platform === 'darwin' ? 'hiddenInset' : 'hidden',
     titleBarOverlay: process.platform === 'darwin' ? undefined : { color: '#00000000', symbolColor: '#9fb3d9', height: 38 },
@@ -63,7 +65,7 @@ function createWindow() {
   });
   if (settings.windowMaximized) win.maximize();
   win.once('ready-to-show', () => win.show());
-  win.loadURL('app://cubeforge/index.html');
+  win.loadURL('app://subx/index.html');
   if (isDev) win.webContents.openDevTools({ mode: 'detach' });
   if (process.env.CF_SMOKE && !app.isPackaged) {
     win.webContents.on('console-message', (e) => console.log(`[renderer:${e.level}] ${e.message} (${e.sourceId}:${e.lineNumber})`));
@@ -110,38 +112,45 @@ function registerIpc() {
   // clipboard
   h('clipboard:write', (t) => { clipboard.writeText(String(t)); return true; });
 
-  // backup / restore
-  h('backup:export', async (kind = 'json') => {
-    const stamp = new Date().toISOString().replace(/[:T]/g, '-').slice(0, 16);
-    const isJson = kind === 'json';
+  // backup / restore — one portable .subx file, validated before anything is changed
+  const pending = new Map(); // token -> validated backup waiting for the user's confirmation
+  h('backup:export', async () => {
+    const stamp = new Date().toISOString().slice(0, 10);
     const { canceled, filePath } = await dialog.showSaveDialog(win, {
-      title: 'Export CubeForge backup',
-      defaultPath: `cubeforge-backup-${stamp}.${isJson ? 'cfbackup.json' : 'sqlite'}`,
-      filters: isJson ? [{ name: 'CubeForge backup', extensions: ['json'] }] : [{ name: 'SQLite database', extensions: ['sqlite', 'db'] }],
+      title: 'Export SubX backup', defaultPath: path.join(app.getPath('documents'), `SubX-backup-${stamp}.subx`),
+      filters: [{ name: 'SubX backup', extensions: ['subx'] }],
     });
     if (canceled || !filePath) return { ok: false };
-    if (isJson) fs.writeFileSync(filePath, JSON.stringify(store.exportJSON()));
-    else fs.writeFileSync(filePath, store.exportBinary());
-    return { ok: true, path: filePath };
+    store.saveNow();
+    const backup = buildBackup(store, app.getVersion());
+    const tmp = `${filePath}.tmp`;
+    fs.writeFileSync(tmp, serialize(backup)); fs.renameSync(tmp, filePath);
+    return { ok: true, path: filePath, summary: backup.summary, bytes: fs.statSync(filePath).size };
   });
-  h('backup:restore', async () => {
+  h('backup:inspect', async () => {
     const { canceled, filePaths } = await dialog.showOpenDialog(win, {
-      title: 'Restore CubeForge backup',
-      filters: [{ name: 'CubeForge backup', extensions: ['json', 'sqlite', 'db'] }],
-      properties: ['openFile'],
+      title: 'Import SubX backup', properties: ['openFile'],
+      filters: [{ name: 'SubX backup', extensions: ['subx', 'json'] }, { name: 'All files', extensions: ['*'] }],
     });
-    if (canceled || !filePaths[0]) return { ok: false };
-    store.autoBackup(userFile('backups'), 30); // safety copy before overwriting
-    const buf = fs.readFileSync(filePaths[0]);
-    if (buf.slice(0, 15).toString() === 'SQLite format 3') store.restoreBinary(buf);
-    else store.restoreJSON(JSON.parse(buf.toString('utf8')));
-    return { ok: true, path: filePaths[0] };
+    if (canceled || !filePaths[0]) return { ok: false, canceled: true };
+    let parsed;
+    try { parsed = JSON.parse(fs.readFileSync(filePaths[0], 'utf8')); } catch (e) { return { ok: false, file: path.basename(filePaths[0]), errors: ['The file could not be read as a SubX backup (it is not valid backup data).'] }; }
+    const v = validate(parsed);
+    if (!v.ok) return { ok: false, file: path.basename(filePaths[0]), errors: v.errors, warnings: v.warnings };
+    const token = crypto.randomUUID();
+    pending.clear(); pending.set(token, v.data);
+    const current = { sessions: store.listSessions().length, solves: store.get('SELECT count(*) AS n FROM solves').n };
+    return { ok: true, token, file: path.basename(filePaths[0]), summary: summarize(v.data), meta: v.meta, warnings: v.warnings, current };
   });
-  h('backup:openFolder', () => { const d = userFile('backups'); fs.mkdirSync(d, { recursive: true }); shell.openPath(d); return d; });
-  h('backup:now', () => { const d = userFile('backups'); const file = path.join(d, `cubeforge-manual-${Date.now()}.sqlite`); fs.mkdirSync(d, { recursive: true }); fs.writeFileSync(file, store.exportBinary()); return file; });
-  h('backup:list', () => {
-    const d = userFile('backups'); if (!fs.existsSync(d)) return [];
-    return fs.readdirSync(d).map((f) => ({ name: f, size: fs.statSync(path.join(d, f)).size, mtime: fs.statSync(path.join(d, f)).mtimeMs })).sort((a, b) => b.mtime - a.mtime);
+  h('backup:apply', async (token, { mode = 'replace', includeSettings = true } = {}) => {
+    const data = pending.get(token);
+    if (!data) throw new Error('The selected backup is no longer available. Please choose the file again.');
+    // temporary safety copy of the current database, kept until the next restore
+    const safety = userFile('safety-copy-before-restore.sqlite');
+    store.saveNow(); fs.writeFileSync(safety, store.exportBinary());
+    const result = mode === 'merge' ? store.mergeData(data, { includeSettings }) : store.restoreData(data);
+    pending.delete(token);
+    return { ok: true, mode, ...result, safetyCopy: safety };
   });
 
   // generic text file in/out (CSV export, imports)
@@ -173,8 +182,7 @@ app.whenReady().then(async () => {
     return net.fetch(pathToFileURL(file).toString());
   });
 
-  store = await new Store(userFile('cubeforge.sqlite')).open();
-  try { store.autoBackup(userFile('backups')); } catch (e) { console.error('auto-backup failed', e); }
+  store = await new Store(userFile('subx.sqlite')).open();
   scrambler = new Scrambler();
   scrambler.prefetch(['333']);
   registerIpc();

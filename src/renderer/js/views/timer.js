@@ -30,7 +30,13 @@ export function mount(root, { topbar }) {
   const lastActions = h('div', { class: 'last-actions' });
   const quickAvgs = h('div', { class: 'quick-avgs' });
   const hud = h('div', { class: 'training-hud' });
-  const timerZone = h('div', { class: 'timer-zone' }, h('div', { class: 'timer-stack' }, timerSub, timerText, manualInput, timerHint, lastActions, quickAvgs), hud);
+  // The digits sit in an absolutely-centred box; everything else hangs above/below it,
+  // so labels, buttons and penalties appearing or disappearing can never move the timer.
+  const timerZone = h('div', { class: 'timer-zone' },
+    h('div', { class: 'timer-center' }, timerText, manualInput),
+    h('div', { class: 'timer-above' }, timerSub),
+    h('div', { class: 'timer-below' }, timerHint, lastActions, quickAvgs),
+    hud);
 
   const scrText = h('div', { class: 'scramble-text mono' });
   const scrMeta = h('div', { class: 'scramble-meta' });
@@ -74,15 +80,36 @@ export function mount(root, { topbar }) {
     right.classList.toggle('hidden', !right.children.length); splitR.classList.toggle('hidden', !right.children.length);
     scrBar.classList.toggle('hidden', !L.showScramble);
     scrText.style.fontSize = `${L.scrambleSize}px`;
-    timerText.style.fontSize = `calc(${S().timer.size / 100} * clamp(64px, 11vw, 190px))`;
+    timerZone.style.setProperty('--tscale', String(S().timer.size / 100));
+    timerText.classList.toggle('liquid', S().timer.style !== 'solid');
+    timerZone.querySelector('.timer-center').classList.toggle('liquid', S().timer.style !== 'solid');
+    requestAnimationFrame(recenter);
   }
+
+  /** Put the timer on the centre of the window (where the eye expects it when the UI fades),
+   *  clamped so the digits and the controls under them always stay inside the timer area. */
+  function recenter() {
+    const z = timerZone.getBoundingClientRect(); if (!z.width) return;
+    const tsize = parseFloat(getComputedStyle(timerText).fontSize) || 120;
+    // reserve the widest realistic result for this event (e.g. 12.34 vs 1:02.34), so the position never depends on the digits shown
+    const long = ['444', '555', '666', '777', '333bf', '444bf', '555bf', '333mbf', '333fm', 'minx'].includes(store.event);
+    const digitsW = tsize * (long ? 4.3 : 3.0);
+    const maxX = Math.max(0, (z.width - digitsW) / 2 - 12);
+    const maxY = Math.max(0, (z.height - tsize) / 2 - 130);
+    const dx = Math.max(-maxX, Math.min(maxX, window.innerWidth / 2 - (z.left + z.width / 2)));
+    const dy = Math.max(-maxY, Math.min(maxY, window.innerHeight / 2 - (z.top + z.height / 2)));
+    timerZone.style.setProperty('--cx', `${Math.round(dx)}px`);
+    timerZone.style.setProperty('--cy', `${Math.round(dy)}px`);
+  }
+  const zoneRO = new ResizeObserver(() => recenter()); zoneRO.observe(timerZone);
+  window.addEventListener('resize', recenter);
 
   function bindSplitter(el, side) {
     el.addEventListener('mousedown', (e) => {
       e.preventDefault(); const startX = e.clientX; const L = S().layout;
       const key = (side === 'left') !== L.cubeOnLeft ? 'leftWidth' : 'rightWidth';
       const start = L[key];
-      const move = (ev2) => { const d = ev2.clientX - startX; const w = Math.max(220, Math.min(620, start + (side === 'left' ? d : -d))); L[key] = w; (side === 'left' ? left : right).style.width = `${w}px`; };
+      const move = (ev2) => { const d = ev2.clientX - startX; const w = Math.max(220, Math.min(620, start + (side === 'left' ? d : -d))); L[key] = w; (side === 'left' ? left : right).style.width = `${w}px`; recenter(); };
       const up = () => { window.removeEventListener('mousemove', move); window.removeEventListener('mouseup', up); store.setSetting(`layout.${key}`, L[key]); document.body.style.cursor = ''; };
       document.body.style.cursor = 'col-resize';
       window.addEventListener('mousemove', move); window.addEventListener('mouseup', up);
@@ -205,7 +232,8 @@ export function mount(root, { topbar }) {
   function setTimerColor(state) {
     const c = S().timer.colors;
     const col = { idle: c.idle, holding: c.holding, ready: c.ready, running: c.running, inspecting: c.inspection, stopped: c.idle }[state] || c.idle;
-    timerText.style.color = col;
+    timerZone.style.setProperty('--tc', col);
+    timerZone.dataset.state = state;
     timerText.dataset.state = state;
   }
 
@@ -497,7 +525,7 @@ export function mount(root, { topbar }) {
 
   // ---------------------------------------------------------------- wiring
   async function onSessionChange() {
-    configureMachine(); renderTopbar();
+    configureMachine(); renderTopbar(); recenter();
     scrBar.querySelector('.memo-btn').classList.toggle('hidden', !ev().bld);
     if (!ev().bld) memoPanel.classList.add('hidden');
     scr.list = []; scr.idx = -1;
@@ -510,8 +538,9 @@ export function mount(root, { topbar }) {
   disposers.push(store.on('solves', () => { renderTimes(); renderStats(); if (machine.state === STATE.IDLE) renderIdle(); }));
   disposers.push(store.on('sessions', () => renderTopbar()));
   disposers.push(store.on('settings', ({ path }) => {
-    if (path.startsWith('layout') || path === 'timer.size' || path === '*') applyLayout();
-    if (path.startsWith('cube') || path === 'dragTurn' || path === 'twistyViz' || path === '*') { if (display) { display.dispose(); display = null; } setupDisplay(); }
+    if (path.startsWith('layout') || path === 'timer.size' || path === 'timer.style' || path === '*') applyLayout();
+    if (path.startsWith('centerCaps')) { if (display) display.updateCaps(S().centerCaps); }
+    else if (path.startsWith('cube') || path === 'dragTurn' || path === 'twistyViz' || path === '*') { if (display) { display.dispose(); display = null; } setupDisplay(); }
     if (path.startsWith('timer')) { configureMachine(); if (machine.state === STATE.IDLE) renderIdle(); }
   }));
 
@@ -521,7 +550,7 @@ export function mount(root, { topbar }) {
 
   return {
     unmount() {
-      cancelAnimationFrame(raf); disposers.forEach((d) => d());
+      cancelAnimationFrame(raf); disposers.forEach((d) => d()); zoneRO.disconnect(); window.removeEventListener('resize', recenter);
       window.removeEventListener('keydown', onKeyDown, true); window.removeEventListener('keyup', onKeyUp, true);
       document.body.classList.remove('solving', 'focus-mode');
       if (display) display.dispose(); if (vlist) vlist.destroy();

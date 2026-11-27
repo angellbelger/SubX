@@ -254,7 +254,7 @@ class Store {
   // ---------- backup / restore ----------
   exportJSON() {
     return {
-      format: 'cubeforge-backup',
+      format: 'subx-backup',
       version: SCHEMA_VERSION,
       exported_at: Date.now(),
       sessions: this.all('SELECT * FROM sessions'),
@@ -265,8 +265,8 @@ class Store {
   }
   exportBinary() { return Buffer.from(this.db.export()); }
 
-  restoreJSON(data) {
-    if (!data || data.format !== 'cubeforge-backup') throw new Error('Not a CubeForge backup file');
+  /** Replace everything with the backup's tables */
+  restoreData(data) {
     this.transaction(() => {
       for (const t of ['solves', 'sessions', 'scrambles', 'settings']) this.db.run(`DELETE FROM ${t}`);
       const ins = (table, rows) => {
@@ -279,25 +279,46 @@ class Store {
     });
     this.ensureDefaultSession();
     this.saveNow();
-  }
-  restoreBinary(buf) {
-    const test = new this.SQL.Database(buf);
-    test.exec('SELECT count(*) FROM solves'); // validates schema
-    this.db.close();
-    this.db = test;
-    this.migrate();
-    this.ensureDefaultSession();
-    this.saveNow();
+    return { sessions: data.sessions.length, solves: data.solves.length, skipped: 0 };
   }
 
-  autoBackup(dir, keep = 10) {
-    fs.mkdirSync(dir, { recursive: true });
-    const stamp = new Date().toISOString().slice(0, 10);
-    const target = path.join(dir, `cubeforge-auto-${stamp}.sqlite`);
-    if (!fs.existsSync(target)) fs.writeFileSync(target, this.exportBinary());
-    const files = fs.readdirSync(dir).filter((f) => f.startsWith('cubeforge-auto-')).sort();
-    while (files.length > keep) fs.unlinkSync(path.join(dir, files.shift()));
-    return target;
+  /** Add the backup's data to what is already here, skipping solves that already exist */
+  mergeData(data, { includeSettings = false } = {}) {
+    const result = { sessions: 0, solves: 0, skipped: 0 };
+    this.transaction(() => {
+      const existingSessions = this.all('SELECT id, name, event, created_at FROM sessions');
+      const sessionKey = (s) => `${s.name}|${s.event}|${s.created_at}`;
+      const byKey = new Map(existingSessions.map((s) => [sessionKey(s), s.id]));
+      const idMap = new Map();
+      for (const s of data.sessions) {
+        const k = sessionKey(s);
+        if (byKey.has(k)) { idMap.set(s.id, byKey.get(k)); continue; }
+        const row = { ...s }; delete row.id;
+        const cols = Object.keys(row).filter((c) => SESSION_COLS.includes(c));
+        this.db.run(`INSERT INTO sessions(${cols.join(',')}) VALUES(${cols.map(() => '?').join(',')})`, cols.map((c) => row[c] ?? null));
+        idMap.set(s.id, this.db.exec('SELECT last_insert_rowid()')[0].values[0][0]);
+        result.sessions++;
+      }
+      const solveKey = (s) => `${s.event}|${s.created_at}|${s.time_ms}|${s.scramble || ''}`;
+      const have = new Set(this.all('SELECT event, created_at, time_ms, scramble FROM solves').map(solveKey));
+      for (const s of data.solves) {
+        if (have.has(solveKey(s))) { result.skipped++; continue; }
+        const row = { ...s, session_id: idMap.get(s.session_id) };
+        const cols = SOLVE_COLS.filter((c) => c in row);
+        this.db.run(`INSERT INTO solves(${cols.join(',')}) VALUES(${cols.map(() => '?').join(',')})`, cols.map((c) => row[c] ?? null));
+        have.add(solveKey(s)); result.solves++;
+      }
+      const scr = new Set(this.all('SELECT scramble FROM scrambles').map((r) => r.scramble));
+      for (const r of data.scrambles || []) {
+        if (scr.has(r.scramble)) continue;
+        this.db.run('INSERT INTO scrambles(event,scramble,generated_at,used_at) VALUES(?,?,?,?)', [r.event, r.scramble, r.generated_at, r.used_at ?? null]);
+      }
+      if (includeSettings) {
+        for (const r of data.settings || []) this.db.run('INSERT INTO settings(key,value) VALUES(?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value', [r.key, r.value]);
+      }
+    });
+    this.saveNow();
+    return result;
   }
 
   close() { this.saveNow(); this.db.close(); }

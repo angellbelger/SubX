@@ -37,27 +37,33 @@
 .memo-row { display: flex; gap: 12px; align-items: center; }
 .memo-row b { font-size: 17px; letter-spacing: .08em; color: var(--accent); }
 
-.timer-zone { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; min-height: 260px; touch-action: none; cursor: default; }
-.timer-stack { display: flex; flex-direction: column; align-items: center; gap: 6px; }
-.timer-digits { font-family: var(--font-timer); font-weight: 700; font-size: clamp(64px, 11vw, 190px); line-height: 1; letter-spacing: -.02em; font-variant-numeric: tabular-nums; transition: color .12s, text-shadow .2s; text-shadow: 0 0 40px rgba(var(--accent-rgb), .18); }
-.timer-digits[data-state=holding] { text-shadow: 0 0 40px rgba(255, 77, 109, .45); }
-.timer-digits[data-state=ready] { text-shadow: 0 0 50px rgba(61, 255, 168, .55); }
-.timer-digits[data-state=running] { text-shadow: 0 0 60px rgba(var(--accent-rgb), .35); }
-.timer-digits[data-state=inspecting] { text-shadow: 0 0 50px rgba(255, 194, 75, .45); }
+.timer-zone { flex: 1; position: relative; min-height: 260px; touch-action: none; cursor: default; container-type: size; --tscale: 1; --tsize: calc(var(--tscale) * clamp(56px, min(21cqw, 34cqh), 210px)); --cx: 0px; --cy: 0px; --tc: #ffffff; }
+/* --cx/--cy shift the timer so it sits on the window's centre (clamped to its own area): it never moves when side panels fade during a solve */
+.timer-center { position: absolute; left: calc(50% + var(--cx)); top: calc(50% + var(--cy)); transform: translate(-50%, -50%); display: flex; align-items: center; justify-content: center; pointer-events: none; }
+.timer-center > * { pointer-events: auto; }
+.timer-center.liquid { filter: drop-shadow(0 0 18px color-mix(in oklab, var(--tc) 30%, transparent)) drop-shadow(0 0 1px rgba(255, 255, 255, .45)); transition: filter .2s; }
+.timer-zone[data-state=holding] .timer-center.liquid, .timer-zone[data-state=ready] .timer-center.liquid { filter: drop-shadow(0 0 28px color-mix(in oklab, var(--tc) 55%, transparent)) drop-shadow(0 0 1px rgba(255, 255, 255, .45)); }
+.timer-above { position: absolute; left: 0; right: 0; transform: translateX(var(--cx)); bottom: calc(50% - var(--cy) + var(--tsize) / 2 + 14px); display: flex; justify-content: center; }
+.timer-below { position: absolute; left: 0; right: 0; transform: translateX(var(--cx)); top: calc(50% + var(--cy) + var(--tsize) / 2 + 14px); display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.timer-digits { position: relative; font-family: var(--font-timer); font-weight: 700; font-size: var(--tsize); line-height: 1; letter-spacing: -.02em; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--tc); text-align: center; text-shadow: 0 0 40px color-mix(in oklab, var(--tc) 30%, transparent); }
+/* Liquid-glass finish: white body with a bright top reflection and a cool translucent band */
+.timer-digits.liquid { color: transparent; text-shadow: none;
+  background-image: linear-gradient(180deg, #ffffff 0%, color-mix(in oklab, var(--tc) 96%, white) 34%, color-mix(in oklab, var(--tc) 64%, rgba(150, 175, 255, .6)) 58%, color-mix(in oklab, var(--tc) 85%, white) 86%, color-mix(in oklab, var(--tc) 75%, transparent) 100%);
+  -webkit-background-clip: text; background-clip: text; }
 .timer-digits.pb-flash { animation: pbFlash 1.6s var(--ease); }
-@keyframes pbFlash { 0% { text-shadow: 0 0 0 #ffd24a; color: #ffd24a; transform: scale(1); } 20% { transform: scale(1.06); text-shadow: 0 0 80px #ffd24a; color: #ffe27a; } 100% { transform: scale(1); } }
-.timer-sub { font-family: var(--font-display); letter-spacing: .3em; font-size: 12px; color: var(--warn); min-height: 16px; }
+@keyframes pbFlash { 20% { transform: scale(1.06); } 100% { transform: scale(1); } }
+.timer-sub { font-family: var(--font-display); letter-spacing: .32em; font-size: 12px; color: var(--text-2); min-height: 16px; text-transform: uppercase; }
 .timer-hint { color: var(--text-3); font-size: 13px; min-height: 18px; }
 body.solving .timer-hint { opacity: 0; }
-.manual-input { font-size: clamp(42px, 7vw, 110px); background: transparent; border: 0; border-bottom: 2px solid rgba(var(--accent-rgb), .4); text-align: center; color: var(--text); outline: none; width: min(620px, 90%); padding: 6px 0; font-family: var(--font-timer); user-select: text; }
+.manual-input { font-size: calc(var(--tsize) * .62); background: transparent; border: 0; border-bottom: 2px solid rgba(var(--accent-rgb), .4); text-align: center; color: var(--text); outline: none; width: min(620px, 90%); padding: 6px 0; font-family: var(--font-timer); user-select: text; }
 .manual-input:focus { border-bottom-color: var(--accent); box-shadow: 0 12px 30px -18px var(--accent); }
-.last-actions { display: flex; gap: 6px; margin-top: 8px; min-height: 30px; }
+.last-actions { display: flex; gap: 6px; min-height: 30px; }
 .last-actions .pa { height: 30px; min-width: 40px; padding: 0 10px; border-radius: 8px; border: 1px solid var(--border); background: rgba(140, 170, 255, .05); color: var(--text-2); cursor: pointer; font-weight: 600; font-size: 12px; display: inline-flex; align-items: center; justify-content: center; transition: .15s; }
 .last-actions .pa:hover { color: var(--text); border-color: var(--border-strong); }
 .last-actions .pa.p2.on { color: var(--plus2); border-color: var(--plus2); background: rgba(255, 181, 71, .12); }
 .last-actions .pa.dnf.on { color: var(--bad); border-color: var(--bad); background: rgba(255, 77, 109, .12); }
 .last-actions .pa.danger:hover { color: var(--bad); border-color: var(--bad); }
-.quick-avgs { display: flex; gap: 12px; margin-top: 6px; }
+.quick-avgs { display: flex; gap: 12px; }
 .quick-avgs .qa { display: flex; align-items: baseline; gap: 8px; background: none; border: 0; cursor: pointer; padding: 4px 8px; border-radius: 8px; }
 .quick-avgs .qa:hover { background: rgba(140, 170, 255, .06); }
 .quick-avgs .qa span { color: var(--text-3); font-size: 12px; text-transform: uppercase; letter-spacing: .1em; }
@@ -104,7 +110,7 @@ body.solving .last-actions, body.solving .quick-avgs, body.solving .training-hud
 twisty-player { --background: transparent; }
 
 body.focus-mode .tv-side, body.focus-mode .splitter, body.focus-mode .sidebar { display: none !important; }
-body.focus-mode .timer-digits { font-size: calc(1.25 * clamp(64px, 11vw, 190px)) !important; }
+
 
 /* ================= SOLVE DETAIL ================= */
 .sd-grid { display: grid; grid-template-columns: 300px 1fr; gap: 22px; }
@@ -331,3 +337,21 @@ body.focus-mode .timer-digits { font-size: calc(1.25 * clamp(64px, 11vw, 190px))
 .card-head h3 { white-space: nowrap; }
 .card-head .sub { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
 .manual-input::placeholder { color: var(--text-3); opacity: .5; }
+.cap-logo-block { display: flex; gap: 18px; align-items: flex-start; padding: 12px 0; border-top: 1px solid rgba(140, 170, 255, .07); }
+.cap-logo-preview { display: flex; flex-direction: column; align-items: center; gap: 6px; padding-top: 10px; }
+.cap-preview { border-radius: 50%; box-shadow: 0 0 0 6px #0b0c10, 0 0 0 7px rgba(140, 170, 255, .2), 0 8px 24px rgba(0, 0, 0, .5); background: #0b0c10; }
+.cap-faces { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 10px 0; }
+.cap-face { padding: 12px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.cap-face > .row:first-child { width: 100%; }
+.cap-face input[type=color] { width: 28px; height: 28px; border-radius: 8px; }
+.bk { gap: 14px; display: flex; flex-direction: column; }
+.bk-file { display: flex; gap: 12px; align-items: center; padding: 12px 14px; border-radius: 12px; background: rgba(61, 255, 168, .07); border: 1px solid rgba(61, 255, 168, .3); }
+.bk-file > span { color: var(--good); display: flex; }
+.bk-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.bk-row { display: flex; flex-direction: column; padding: 10px 12px; border-radius: 10px; background: rgba(140, 170, 255, .05); border: 1px solid var(--border); }
+.bk-row span { font-size: 11px; color: var(--text-3); text-transform: uppercase; letter-spacing: .08em; }
+.bk-row b { font-family: var(--font-mono); font-size: 14px; }
+.bk-mode-info p { margin: 0 0 10px; color: var(--text-2); font-size: 13px; }
+.bk-ack { font-size: 13px; cursor: pointer; }
+.bk-ack input { accent-color: var(--accent); width: 16px; height: 16px; }
+.import-error { display: flex; gap: 8px; align-items: center; color: var(--bad); padding: 6px 0; }

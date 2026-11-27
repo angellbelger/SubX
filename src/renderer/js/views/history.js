@@ -138,7 +138,7 @@ export function mount(root, { topbar, params }) {
   }
   async function exportCSV() {
     const byId = Object.fromEntries(store.sessions.map((s) => [s.id, s]));
-    const r = await window.cf.file.saveText(`cubeforge-solves-${new Date().toISOString().slice(0, 10)}.csv`, toCSV([...rows].sort((a, b) => a.created_at - b.created_at), byId));
+    const r = await window.cf.file.saveText(`subx-solves-${new Date().toISOString().slice(0, 10)}.csv`, toCSV([...rows].sort((a, b) => a.created_at - b.created_at), byId));
     if (r.ok) toast(`Exported ${rows.length} solves`);
   }
 

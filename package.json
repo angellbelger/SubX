@@ -1,8 +1,8 @@
 {
-  "name": "cubeforge",
-  "productName": "CubeForge",
+  "name": "subx",
+  "productName": "SubX",
   "version": "1.0.0",
-  "description": "Next-generation speedcubing timer: WCA scrambles, premium 3D cube, solve history and advanced analytics.",
+  "description": "SubX: next-generation speedcubing timer with WCA scrambles, premium 3D cube, solve history and advanced analytics.",
   "main": "src/main/main.js",
   "author": "Belger Company LTDA",
   "license": "UNLICENSED",
@@ -27,8 +27,8 @@
     "electron-builder": "^26.18.0"
   },
   "build": {
-    "appId": "com.belgercompany.cubeforge",
-    "productName": "CubeForge",
+    "appId": "com.belgercompany.subx",
+    "productName": "SubX",
     "directories": {
       "output": "release"
     },

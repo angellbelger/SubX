@@ -29,7 +29,7 @@ export class PuzzleDisplay {
       const s = this.settings;
       if (!webglAvailable()) { this.showFallback(); return; }
       this.view = new Cube3D(this.container, {
-        size: ev.cube, colors: s.cubeColors, appearance: s.cubeAppearance, speed: s.cubeSpeed ?? 160,
+        size: ev.cube, colors: s.cubeColors, appearance: s.cubeAppearance, caps: s.centerCaps, speed: s.cubeSpeed ?? 160,
         interactive: this.interactive, dragTurn: s.dragTurn !== false, autoRotate: !!s.autoRotate, onMove: this.onMove, onSolved: this.onSolved,
       });
       if (s.defaultView) this.view.setView(s.defaultView, false);
@@ -65,6 +65,7 @@ export class PuzzleDisplay {
     return this.view.replay(scramble, (this.settings.cubeSpeed ? 160 / this.settings.cubeSpeed : 1));
   }
 
+  updateCaps(caps) { if (this.view && this.view.updateCaps) this.view.updateCaps(caps); }
   isCube() { return this.kind === 'cube' && !!this.view && !!this.view.model; }
   setPaused(p) { this.view && this.view.setPaused && this.view.setPaused(p); }
   dispose() { this.disposeView(); }

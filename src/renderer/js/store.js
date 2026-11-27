@@ -1,6 +1,6 @@
 // Application state: settings, sessions and an in-memory mirror of all solves,
 // kept in sync with the SQLite database in the main process.
-import { DEFAULT_COLORS, DEFAULT_APPEARANCE } from './cube/cube3d.js';
+import { DEFAULT_COLORS, DEFAULT_APPEARANCE, DEFAULT_CAPS } from './cube/cube3d.js';
 import { getEvent } from './core/events.js';
 import { solveValue } from './core/format.js';
 
@@ -18,11 +18,12 @@ export const DEFAULT_SETTINGS = {
     font: 'Space Grotesk', size: 100, holdMs: 300, stopAnyKey: true, hideWhileSolving: true, showRunning: true, updateMode: 'full',
     inspection: { default: true, overrides: {} }, inspectionMs: 15000, inspectionAlerts: true, inspectionVoice: false,
     sounds: true, volume: 0.6, precision: { default: 2, overrides: {} }, manualEntry: false,
-    colors: { idle: '#e8eeff', holding: '#ff4d6d', ready: '#3dffa8', running: '#e8eeff', inspection: '#ffc24b' },
+    colors: { idle: '#ffffff', holding: '#ff4d6d', ready: '#3dffa8', running: '#ffffff', inspection: '#ffffff' }, style: 'glass',
     confirmDNF: false, mbldCubes: 2, fmcCountdown: true, celebratePB: true,
   },
   cubeColors: { ...DEFAULT_COLORS },
   cubeAppearance: { ...DEFAULT_APPEARANCE },
+  centerCaps: structuredClone(DEFAULT_CAPS),
   cubeSpeed: 160, dragTurn: true, autoRotate: false, defaultView: 'iso', twistyViz: '3D',
   layout: { showTimes: true, showStats: true, showCube: true, showScramble: true, leftWidth: 300, rightWidth: 360, cubeOnLeft: false, statsBelowCube: true, scrambleSize: 20 },
   graphs: { smooth: true, showPoints: true, rollingWindows: [5, 12, 100], glow: true },
@@ -47,6 +48,11 @@ class Store extends EventTarget {
   async load() {
     const saved = await window.cf.settings.all();
     this.settings = deepMerge(DEFAULT_SETTINGS, saved.app || {});
+    // migrate the old yellow inspection colour / off-white timer to the new white defaults
+    const c = this.settings.timer.colors;
+    if (c.inspection === '#ffc24b') c.inspection = '#ffffff';
+    if (c.idle === '#e8eeff') c.idle = '#ffffff';
+    if (c.running === '#e8eeff') c.running = '#ffffff';
     this.sessions = await window.cf.sessions.list();
     this.solves = await window.cf.solves.list({});
     const want = this.settings.currentSession ?? this.settings.defaultSession;

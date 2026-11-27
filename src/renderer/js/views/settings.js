@@ -6,7 +6,7 @@ import { EVENTS, getEvent } from '../core/events.js';
 import { formatDate } from '../core/format.js';
 import { detectAndParse, toCSV } from '../core/importers.js';
 import { comboFromEvent } from '../app.js';
-import { DEFAULT_COLORS } from '../cube/cube3d.js';
+import { DEFAULT_COLORS, DEFAULT_CAPS, capFor, paintCap } from '../cube/cube3d.js';
 import { PuzzleDisplay } from '../cube/display.js';
 import { play } from '../ui/sound.js';
 
@@ -100,6 +100,7 @@ export function mount(root, { params }) {
       group('Display',
         row('Timer font', h('div', { class: 'row' }, fontSel, preview), 'Orbitron and Rajdhani have proportional digits, so the time shifts slightly while running'),
         row('Timer size', range('timer.size', T.size, { min: 50, max: 160, fmt: (v) => `${v}%` })),
+        row('Timer finish', seg([{ value: 'glass', label: 'Liquid glass' }, { value: 'solid', label: 'Solid' }], T.style || 'glass', (v) => set('timer.style', v)), 'Glass: white with a soft reflection and glow'),
         row('Decimal precision', seg([{ value: 1, label: '0.1' }, { value: 2, label: '0.01' }, { value: 3, label: '0.001' }], T.precision.default, (v) => set('timer.precision.default', v))),
         row('Per-event precision', evOverride('precision', 'Precision', () => T.precision.default, { values: [0, 1, 2, 3], fmt: (v) => ['1 s', '0.1', '0.01', '0.001'][v], parse: (v) => +v })),
         row('Idle colour', color('timer.colors.idle', T.colors.idle)), row('Holding colour', color('timer.colors.holding', T.colors.holding)), row('Ready colour', color('timer.colors.ready', T.colors.ready)),
@@ -129,10 +130,10 @@ export function mount(root, { params }) {
           group('Appearance',
             row('Finish', seg([{ value: 'satin', label: 'Satin' }, { value: 'gloss', label: 'Gloss' }, { value: 'matte', label: 'Matte' }], A.finish, (v) => appear('finish', v))),
             row('Plastic colour', color('cubeAppearance.body', A.body, (v) => preview && preview.view.setAppearance({ body: v }))),
-            row('Circular centre caps', toggle(A.caps, (v) => appear('caps', v)), 'GAN-style raised caps on centre pieces'),
             row('Tile roundness', range('cubeAppearance.roundness', A.roundness, { min: 0.02, max: 0.3, step: 0.01, fmt: (v) => v.toFixed(2) })),
             row('Piece gap', range('cubeAppearance.gap', A.gap, { min: 0, max: 0.08, step: 0.005, fmt: (v) => v.toFixed(3) })),
             row('', h('button', { class: 'btn sm', onclick: () => preview && preview.view.setAppearance({ roundness: S().cubeAppearance.roundness, gap: S().cubeAppearance.gap }) }, 'Apply shape to preview'))),
+          capsGroup(appear),
           group('Behaviour',
             row('Animation speed', range('cubeSpeed', S().cubeSpeed, { min: 0, max: 600, step: 10, fmt: (v) => (v ? `${v} ms` : 'instant') }), 'Time per quarter turn'),
             row('Drag to turn layers', toggle(S().dragTurn, (v) => set('dragTurn', v))),
@@ -141,8 +142,103 @@ export function mount(root, { params }) {
           group('Blindfolded memo',
             row('Edge buffer', bufSel('edgeBuffer', ['C', 'A', 'B', 'D', 'U', 'K'])), row('Corner buffer', bufSel('cornerBuffer', ['C', 'A', 'B', 'D', 'V'])),
             row('Show letters on the 2D net', toggle(S().bld.showLetters, (v) => set('bld.showLetters', v))))),
-        h('div', { class: 'cube-preview-col glass' }, h('div', { class: 'section-label' }, 'Live preview'), pv, h('button', { class: 'btn sm', onclick: () => preview && preview.view.setState("R U R' U' F2 D L2 B' R2 U2") }, 'Scramble preview'))));
+        h('div', { class: 'cube-preview-col glass' }, h('div', { class: 'section-label' }, 'Live preview'), pv,
+          h('div', { class: 'row wrap' },
+            h('button', { class: 'btn sm', onclick: () => preview && preview.view.setState("R U R' U' F2 D L2 B' R2 U2") }, 'Scramble'),
+            h('button', { class: 'btn sm', onclick: () => preview && preview.view.reset() }, 'Solved'),
+            ...[['front', 'Front'], ['iso', '3D'], ['top', 'Top']].map(([v, l]) => h('button', { class: 'btn sm ghost', onclick: () => preview && preview.view.setView(v) }, l))))));
     requestAnimationFrame(() => { preview = new PuzzleDisplay(pv, { eventId: '333', settings: S() }); preview.setScramble("R U R' U' F2 D L2 B' R2 U2"); });
+  }
+
+
+  // ---------------------------------------------------------------- centre caps & logos
+  const FACE_NAMES = { U: 'Up', F: 'Front', R: 'Right', D: 'Down', B: 'Back', L: 'Left' };
+  const capPreviews = new Set();
+
+  /** Read an image file, scale it down to ≤ 512 px and keep transparency (PNG) when it has any */
+  function readLogoFile() {
+    return new Promise((resolve) => {
+      const input = h('input', { type: 'file', accept: 'image/png,image/jpeg,image/webp' });
+      input.addEventListener('change', () => {
+        const file = input.files[0]; if (!file) return resolve(null);
+        if (!/^image\/(png|jpeg|webp)$/.test(file.type)) { toast('Please choose a PNG, JPG or WebP image', { type: 'error' }); return resolve(null); }
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const k = Math.min(1, 512 / Math.max(img.width, img.height));
+            const w = Math.max(1, Math.round(img.width * k)); const hh = Math.max(1, Math.round(img.height * k));
+            const c = h('canvas', { width: w, height: hh }); const ctx = c.getContext('2d');
+            ctx.imageSmoothingQuality = 'high'; ctx.drawImage(img, 0, 0, w, hh);
+            let alpha = false;
+            if (file.type !== 'image/jpeg') { const d = ctx.getImageData(0, 0, w, hh).data; for (let i = 3; i < d.length; i += 4) if (d[i] < 250) { alpha = true; break; } }
+            resolve(alpha ? c.toDataURL('image/png') : c.toDataURL('image/jpeg', 0.92));
+          };
+          img.onerror = () => { toast('That image could not be read', { type: 'error' }); resolve(null); };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+      input.click();
+    });
+  }
+
+  function capPreview(face, size = 92) {
+    const c = h('canvas', { class: 'cap-preview', width: 256, height: 256, style: { width: `${size}px`, height: `${size}px` } });
+    const draw = () => {
+      const cap = capFor(S().centerCaps, face, S().cubeColors[face]);
+      const ctx = c.getContext('2d');
+      if (cap.logo.enabled && cap.logo.image) {
+        const img = new Image(); img.onload = () => paintCap(ctx, 256, cap, img); img.src = cap.logo.image;
+      } else paintCap(ctx, 256, cap, null);
+    };
+    c.redraw = draw; draw(); capPreviews.add(c);
+    return c;
+  }
+  const redrawCaps = () => { for (const c of capPreviews) if (c.isConnected) c.redraw(); else capPreviews.delete(c); if (preview) preview.updateCaps(S().centerCaps); };
+  const setCap = (path, v) => { set(`centerCaps.${path}`, v); redrawCaps(); };
+  const setFace = (f, patch) => { const faces = { ...S().centerCaps.faces }; faces[f] = { ...(faces[f] || {}), ...patch }; setCap('faces', faces); };
+
+  function capsGroup(appear) {
+    const A = S().cubeAppearance; const CC = S().centerCaps; const L = { ...DEFAULT_CAPS.logo, ...CC.logo };
+    const sl = (path, value, min, max, step, fmt) => { const out = h('span', { class: 'mono dim', style: { width: '54px', textAlign: 'right' } }, fmt(value)); return h('div', { class: 'row', style: { width: '260px' } }, h('input', { type: 'range', min, max, step, value, oninput: (e) => { setCap(path, +e.target.value); out.textContent = fmt(+e.target.value); } }), out); };
+    const mainPreview = capPreview('F', 120);
+    const logoBtns = h('div', { class: 'row wrap' },
+      h('button', { class: 'btn sm primary', onclick: async () => { const img = await readLogoFile(); if (img) { set('centerCaps.logo', { ...S().centerCaps.logo, image: img, enabled: true }); redrawCaps(); render(); toast('Logo applied'); } }, html: `${icon('upload', 14)} ${L.image ? 'Replace logo' : 'Upload logo'}` }),
+      L.image ? h('button', { class: 'btn sm danger', onclick: () => { set('centerCaps.logo', { ...S().centerCaps.logo, image: null, enabled: false }); redrawCaps(); render(); } , html: `${icon('trash', 14)} Remove` }) : null);
+    const faceGrid = h('div', { class: 'cap-faces' });
+    if (CC.perFace) {
+      for (const f of ['U', 'F', 'R', 'D', 'B', 'L']) {
+        const fo = CC.faces[f] || {};
+        faceGrid.append(h('div', { class: 'cap-face glass' },
+          h('div', { class: 'row', style: { justifyContent: 'space-between' } }, h('b', {}, FACE_NAMES[f]), toggle(fo.logo ?? L.enabled, (v) => setFace(f, { logo: v }))),
+          capPreview(f, 84),
+          h('div', { class: 'row wrap', style: { justifyContent: 'center', gap: '4px' } },
+            h('button', { class: 'btn sm', title: 'Use a different image on this face', onclick: async () => { const img = await readLogoFile(); if (img) { setFace(f, { image: img, logo: true }); render(); } }, html: icon('upload', 13) }),
+            h('input', { type: 'color', title: 'Cap colour for this face', value: fo.color || capFor(CC, f, S().cubeColors[f]).color, oninput: (e) => setFace(f, { color: e.target.value }) }),
+            h('button', { class: 'btn sm ghost', title: 'Restore this face to the default', onclick: () => { const faces = { ...S().centerCaps.faces }; delete faces[f]; setCap('faces', faces); render(); } }, 'Reset')),
+          h('span', { class: 'dim', style: { fontSize: '11px' } }, !(fo.logo ?? L.enabled) ? 'Logo off' : fo.image ? 'Own image' : (L.image ? 'Uses main logo' : 'No logo uploaded'))));
+      }
+    }
+    return group('Centre caps & logo',
+      row('GAN-style circular centre caps', toggle(A.caps, (v) => { appear('caps', v); render(); }), 'Raised round caps set into the black centre pieces (GAN 12 M style)'),
+      A.caps ? h('div', {},
+        row('Cap colour', h('div', { class: 'row' }, seg([{ value: 'face', label: 'Face colour' }, { value: 'custom', label: 'One colour' }], CC.colorMode, (v) => { setCap('colorMode', v); render(); }), CC.colorMode === 'custom' ? h('input', { type: 'color', value: CC.color, oninput: (e) => setCap('color', e.target.value) }) : null)),
+        row('Cap material', seg([{ value: 'gloss', label: 'Gloss' }, { value: 'satin', label: 'Satin' }, { value: 'matte', label: 'Matte' }, { value: 'metallic', label: 'Metallic' }], CC.material, (v) => setCap('material', v))),
+        h('div', { class: 'cap-logo-block' },
+          h('div', { class: 'cap-logo-preview' }, mainPreview, h('span', { class: 'dim', style: { fontSize: '11px' } }, 'Front cap')),
+          h('div', { class: 'grow' },
+            row('Custom logo', toggle(!!(L.enabled && L.image), (v) => { if (v && !S().centerCaps.logo.image) { toast('Upload a logo first'); render(); return; } setCap('logo.enabled', v); }), 'PNG keeps transparency · JPG · WebP'),
+            row('', logoBtns),
+            L.image ? h('div', {},
+              row('Logo size', sl('logo.size', L.size, 0.2, 1.3, 0.01, (v) => `${Math.round(v * 100)}%`)),
+              row('Horizontal position', sl('logo.x', L.x, -0.6, 0.6, 0.01, (v) => v.toFixed(2))),
+              row('Vertical position', sl('logo.y', L.y, -0.6, 0.6, 0.01, (v) => v.toFixed(2))),
+              row('Rotation', sl('logo.rotation', L.rotation, 0, 359, 1, (v) => `${v}°`)),
+              row('Logo background', h('div', { class: 'row' }, seg([{ value: 'cap', label: 'Cap colour' }, { value: 'custom', label: 'Custom' }], L.background, (v) => { setCap('logo.background', v); render(); }), L.background === 'custom' ? h('input', { type: 'color', value: L.bgColor, oninput: (e) => setCap('logo.bgColor', e.target.value) }) : null))) : null)),
+        row('Customise each face separately', toggle(CC.perFace, (v) => { setCap('perFace', v); render(); }), 'Different logos, colours or no logo per face'),
+        CC.perFace ? faceGrid : null,
+        row('', h('button', { class: 'btn sm', onclick: async () => { if (await confirmDialog('Restore the default centre caps? Your uploaded logos will be removed.', { ok: 'Restore defaults' })) { set('centerCaps', structuredClone(DEFAULT_CAPS)); redrawCaps(); render(); } } }, 'Restore default caps'))) : null);
   }
 
   function layout() {
@@ -190,20 +286,75 @@ export function mount(root, { params }) {
 
   async function data() {
     const info = await window.cf.app.info();
-    const backups = await window.cf.backup.list();
     pane.append(
       group('Backup & restore',
-        h('p', { class: 'dim', style: { margin: '0 0 8px' } }, 'Everything is stored offline in a local SQLite database. An automatic backup is made every day you open the app (last 10 kept), and before any restore.'),
-        row('Export full backup', h('div', { class: 'row' }, h('button', { class: 'btn sm primary', onclick: async () => { const r = await window.cf.backup.export('json'); if (r.ok) toast('Backup saved'); }, html: `${icon('download', 14)} JSON backup` }), h('button', { class: 'btn sm', onclick: async () => { const r = await window.cf.backup.export('sqlite'); if (r.ok) toast('Database copy saved'); }, html: `${icon('download', 14)} SQLite file` })), 'Solves, sessions, scrambles and settings'),
-        row('Restore from backup', h('button', { class: 'btn sm danger', onclick: async () => { if (!(await confirmDialog('Restoring replaces ALL current data with the backup. A safety copy of the current data is made first. Continue?', { danger: true, ok: 'Choose backup…' }))) return; const r = await window.cf.backup.restore(); if (r.ok) { await store.reloadAll(); toast('Backup restored'); render(); } }, html: `${icon('upload', 14)} Restore…` })),
-        row('Make a backup now', h('button', { class: 'btn sm', onclick: async () => { await window.cf.backup.now(); toast('Backup created'); render(); } }, 'Back up now')),
-        row('Backup folder', h('button', { class: 'btn sm', onclick: () => window.cf.backup.openFolder() }, 'Open folder'), backups.length ? `${backups.length} backups · latest ${formatDate(backups[0].mtime)}` : 'No backups yet')),
-      group('Import',
-        h('p', { class: 'dim', style: { margin: '0 0 8px' } }, 'Bring in history from other timers: csTimer export (.txt/.json), or any CSV / text file with a time column (optional scramble, date, penalty columns). Prisma Puzzle Timer: copy or export your times list to a text/CSV file first.'),
-        row('Import file', h('button', { class: 'btn sm primary', onclick: importFile, html: `${icon('upload', 14)} Import…` }))),
-      group('Export', row('All solves as CSV', h('button', { class: 'btn sm', onclick: async () => { const byId = Object.fromEntries(store.sessions.map((s) => [s.id, s])); const r = await window.cf.file.saveText('cubeforge-all-solves.csv', toCSV(store.solves, byId)); if (r.ok) toast('CSV exported'); }, html: `${icon('download', 14)} Export CSV` }))),
+        h('p', { class: 'dim', style: { margin: '0 0 8px' } }, 'Save your complete SubX data to one file and restore it any time, for example after reinstalling Windows. The backup contains every solve, session, scramble, penalty, note, training goal, setting and your cube customisation, including uploaded logos. Personal records are recalculated from your solves.'),
+        row('Export backup', h('button', { class: 'btn sm primary', onclick: exportBackup, html: `${icon('download', 14)} Export backup…` }), 'Saves a .subx file wherever you choose'),
+        row('Import backup', h('button', { class: 'btn sm', onclick: importBackup, html: `${icon('upload', 14)} Import backup…` }), 'Shows what is in the file before anything changes')),
+      group('Import from other timers',
+        h('p', { class: 'dim', style: { margin: '0 0 8px' } }, 'Bring in history from csTimer (.txt/.json export) or any CSV / text file with a time column (optional scramble, date, penalty columns). For Prisma Puzzle Timer, copy or export your times to a text/CSV file first.'),
+        row('Import file', h('button', { class: 'btn sm', onclick: importFile, html: `${icon('upload', 14)} Import…` }))),
+      group('Export', row('All solves as CSV', h('button', { class: 'btn sm', onclick: async () => { const byId = Object.fromEntries(store.sessions.map((s) => [s.id, s])); const r = await window.cf.file.saveText('subx-all-solves.csv', toCSV(store.solves, byId)); if (r.ok) toast('CSV exported'); }, html: `${icon('download', 14)} Export CSV` }), 'For spreadsheets. Use “Export backup” to move SubX to another computer')),
       group('Storage', row('Database file', h('span', { class: 'mono dim', style: { fontSize: '12px', userSelect: 'text' } }, info.dbFile)), row('Data folder', h('button', { class: 'btn sm', onclick: () => window.cf.app.openDataFolder() }, 'Open data folder')),
         row('Records', h('span', { class: 'mono' }, `${store.solves.length.toLocaleString()} solves · ${store.sessions.length} sessions`))));
+  }
+
+  async function exportBackup() {
+    const r = await window.cf.backup.export();
+    if (!r.ok) return;
+    toast(`Backup saved: ${r.summary.solves.toLocaleString()} solves, ${r.summary.sessions} sessions (${(r.bytes / 1024 / 1024).toFixed(2)} MB)`, { ms: 5000 });
+  }
+
+  async function importBackup() {
+    const r = await window.cf.backup.inspect();
+    if (r.canceled) return;
+    if (!r.ok) {
+      openModal({ title: 'This backup cannot be imported', body: h('div', {}, h('p', { class: 'dim', style: { marginTop: 0 } }, r.file || ''), ...r.errors.map((e) => h('div', { class: 'import-error' }, h('span', { html: icon('x', 15) }), e))) });
+      return;
+    }
+    const sm = r.summary;
+    let mode = 'replace'; let includeSettings = true; let understood = false;
+    const evList = Object.entries(sm.events).sort((a, b) => b[1] - a[1]).map(([id, n]) => `${getEvent(id).short} ${n.toLocaleString()}`).join(' · ');
+    const kv = (k, v) => h('div', { class: 'bk-row' }, h('span', {}, k), h('b', {}, v));
+    const modeInfo = h('div', { class: 'bk-mode-info' });
+    const applyBtn = h('button', { class: 'btn danger' }, 'Replace all data');
+    const ack = h('label', { class: 'row bk-ack' }, h('input', { type: 'checkbox', onchange: (e) => { understood = e.target.checked; refresh(); } }), h('span', {}, 'I understand that my current data will be replaced.'));
+    const settingsRow = h('label', { class: 'row bk-ack' }, h('input', { type: 'checkbox', checked: true, onchange: (e) => { includeSettings = e.target.checked; } }), h('span', {}, 'Also import settings and cube customisation from the backup'));
+    const refresh = () => {
+      modeInfo.innerHTML = '';
+      if (mode === 'replace') {
+        modeInfo.append(h('p', {}, h('b', {}, 'Replace: '), `your current ${r.current.solves.toLocaleString()} solves and ${r.current.sessions} sessions will be removed and replaced by the backup, including its settings. A temporary safety copy of your current data is saved first.`), ack);
+        applyBtn.className = 'btn danger'; applyBtn.textContent = 'Replace all data'; applyBtn.disabled = !understood;
+      } else {
+        modeInfo.append(h('p', {}, h('b', {}, 'Merge: '), 'the backup is added to your current data. Solves that are already here are skipped, so nothing is duplicated or deleted.'), settingsRow);
+        applyBtn.className = 'btn primary'; applyBtn.textContent = 'Merge into current data'; applyBtn.disabled = false;
+      }
+    };
+    const body = h('div', { class: 'bk' },
+      h('div', { class: 'bk-file' }, h('span', { html: icon('check', 16) }), h('div', {}, h('b', {}, r.file), h('div', { class: 'dim', style: { fontSize: '12px' } }, `Valid SubX backup${r.meta.exportedAt ? ` · exported ${formatDate(r.meta.exportedAt)}` : ''}${r.meta.appVersion ? ` · SubX ${r.meta.appVersion}` : ''} · integrity ${r.warnings.length ? 'checked record by record' : 'verified'}`))),
+      ...r.warnings.map((w) => h('div', { class: 'dim', style: { fontSize: '12px' } }, w)),
+      h('div', { class: 'bk-grid' },
+        kv('Solves', sm.solves.toLocaleString()), kv('Sessions', String(sm.sessions)), kv('Scrambles', sm.scrambles.toLocaleString()),
+        kv('DNF / +2', `${sm.dnf} / ${sm.plus2}`), kv('Solves with notes', String(sm.notes)), kv('Training goals', String(sm.goals)),
+        kv('Period', sm.firstSolve ? `${formatDate(sm.firstSolve, false)} – ${formatDate(sm.lastSolve, false)}` : '—'),
+        kv('Settings', sm.hasSettings ? 'included' : 'not included'), kv('Custom logos', String(sm.logos))),
+      evList ? h('div', { class: 'dim', style: { fontSize: '12px' } }, `Events: ${evList}`) : null,
+      h('div', { class: 'section-label' }, 'How should it be imported?'),
+      seg([{ value: 'replace', label: 'Replace current data' }, { value: 'merge', label: 'Merge with current data' }], mode, (v) => { mode = v; refresh(); }),
+      modeInfo);
+    if (r.current.solves === 0) understood = true;
+    refresh();
+    if (r.current.solves === 0) { ack.remove(); }
+    const m = openModal({ title: 'Import backup', wide: true, body, footer: [h('button', { class: 'btn', onclick: () => m.close() }, 'Cancel'), applyBtn] });
+    applyBtn.addEventListener('click', async () => {
+      applyBtn.disabled = true; applyBtn.textContent = 'Importing…';
+      try {
+        const res = await window.cf.backup.apply(r.token, { mode, includeSettings: mode === 'replace' ? true : includeSettings });
+        await store.reloadAll();
+        m.close(); render();
+        toast(res.mode === 'merge' ? `Merged: ${res.solves.toLocaleString()} solves and ${res.sessions} sessions added${res.skipped ? `, ${res.skipped} duplicates skipped` : ''}` : `Restored ${res.solves.toLocaleString()} solves and ${res.sessions} sessions`, { type: 'pb', ms: 6000 });
+      } catch (e) { toast(`Import failed: ${e.message}`, { type: 'error', ms: 7000 }); applyBtn.disabled = false; refresh(); }
+    });
   }
 
   async function importFile() {
@@ -211,7 +362,7 @@ export function mount(root, { params }) {
     if (!f) return;
     let parsed;
     try { parsed = detectAndParse(f.content, store.event); } catch (e) { toast(`Could not read file: ${e.message}`, { type: 'error' }); return; }
-    if (parsed.format === 'cubeforge') { toast('That is a CubeForge backup — use “Restore from backup” instead.'); return; }
+    if (parsed.format === 'subx') { toast('That is a SubX backup — use “Import backup” instead.'); return; }
     const total = parsed.sessions.reduce((a, s) => a + s.solves.length, 0);
     if (!total) { toast('No solves found in that file', { type: 'error' }); return; }
     const opts = parsed.sessions.map((s) => ({ ...s, include: true }));
@@ -234,8 +385,8 @@ export function mount(root, { params }) {
 
   async function about() {
     const info = await window.cf.app.info();
-    pane.append(group('CubeForge',
-      h('div', { class: 'about-hero' }, h('div', { class: 'brand-text', style: { fontSize: '28px' } }, h('b', {}, 'CUBE'), h('span', {}, 'FORGE')), h('div', { class: 'dim' }, `Version ${info.version}`)),
+    pane.append(group('SubX',
+      h('div', { class: 'about-hero' }, h('div', { class: 'brand-text', style: { fontSize: '28px' } }, h('b', {}, 'SUB'), h('span', {}, 'X')), h('div', { class: 'dim' }, `Version ${info.version}`)),
       row('Scramble engine', h('span', { class: 'mono' }, info.scrambleEngine), 'Random-state scrambles where the WCA requires them'),
       row('Electron / Chromium', h('span', { class: 'mono' }, `${info.electron} / ${info.chrome}`)),
       row('Platform', h('span', { class: 'mono' }, info.platform)),

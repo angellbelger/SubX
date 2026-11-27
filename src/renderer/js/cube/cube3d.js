@@ -11,6 +11,69 @@ import { parseAlg, parseMove, toNotation, tokenize } from './notation.js';
 
 export const DEFAULT_COLORS = { U: '#f4f6fb', D: '#ffd400', F: '#00c853', B: '#1e63ff', R: '#ff1744', L: '#ff8a00' };
 export const DEFAULT_APPEARANCE = { body: '#101218', finish: 'satin', caps: true, gap: 0.03, roundness: 0.14 };
+export const DEFAULT_CAPS = {
+  colorMode: 'face', color: '#ffffff', material: 'gloss',
+  logo: { enabled: false, image: null, size: 0.72, x: 0, y: 0, rotation: 0, background: 'cap', bgColor: '#ffffff' },
+  perFace: false, faces: {},
+};
+
+const CAP_FINISH = {
+  gloss: { roughness: 0.16, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.06 },
+  satin: { roughness: 0.38, metalness: 0, clearcoat: 0.55, clearcoatRoughness: 0.3 },
+  matte: { roughness: 0.72, metalness: 0, clearcoat: 0.05, clearcoatRoughness: 0.6 },
+  metallic: { roughness: 0.26, metalness: 0.85, clearcoat: 0.6, clearcoatRoughness: 0.12 },
+};
+
+// decoded logo images, shared between all cube views
+const imageCache = new Map();
+function loadImage(src, onLoad) {
+  if (!src) return null;
+  let entry = imageCache.get(src);
+  if (!entry) {
+    entry = { img: new Image(), ready: false, waiters: [] };
+    entry.img.onload = () => { entry.ready = true; entry.waiters.splice(0).forEach((f) => f()); };
+    entry.img.src = src;
+    imageCache.set(src, entry);
+  }
+  if (entry.ready) return entry.img;
+  entry.waiters.push(onLoad);
+  return null;
+}
+
+/** Resolved cap settings for one face (per-face overrides on top of the global ones) */
+export function capFor(caps, face, faceColor) {
+  const c = { ...DEFAULT_CAPS, ...(caps || {}) };
+  const logo = { ...DEFAULT_CAPS.logo, ...(c.logo || {}) };
+  const fo = (c.perFace && c.faces && c.faces[face]) || {};
+  const color = fo.color || (c.colorMode === 'custom' ? c.color : faceColor);
+  const image = fo.image || logo.image;
+  const showLogo = c.perFace ? (fo.logo ?? logo.enabled) : logo.enabled;
+  return { color, material: c.material, logo: { ...logo, ...(fo.size != null ? { size: fo.size } : {}), image, enabled: !!(showLogo && image) } };
+}
+
+/** Paint the printable top of a cap: background + logo clipped to the circle, aspect ratio preserved */
+export function paintCap(ctx, size, cap, img) {
+  const r = size / 2;
+  ctx.clearRect(0, 0, size, size);
+  ctx.save();
+  ctx.beginPath(); ctx.arc(r, r, r, 0, Math.PI * 2); ctx.clip();
+  ctx.fillStyle = cap.logo.enabled && cap.logo.background === 'custom' ? cap.logo.bgColor : cap.color;
+  ctx.fillRect(0, 0, size, size);
+  if (cap.logo.enabled && img) {
+    const L = cap.logo;
+    const box = size * L.size;
+    const k = box / Math.max(img.naturalWidth || img.width, img.naturalHeight || img.height);
+    const w = (img.naturalWidth || img.width) * k; const hgt = (img.naturalHeight || img.height) * k;
+    ctx.translate(r + L.x * r, r + L.y * r);
+    ctx.rotate(((L.rotation || 0) * Math.PI) / 180);
+    ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(img, -w / 2, -hgt / 2, w, hgt);
+  }
+  ctx.restore();
+}
+
+// the logo on each centre is oriented so it reads upright from the default (white top, green front) view
+const CAP_UP = { U: [0, 0, -1], D: [0, 0, 1], F: [0, 1, 0], B: [0, 1, 0], R: [0, 1, 0], L: [0, 1, 0] };
 
 const FINISH = {
   satin: { roughness: 0.42, clearcoat: 0.55, clearcoatRoughness: 0.32, metalness: 0.0 },
@@ -35,7 +98,7 @@ export class Cube3D {
   constructor(container, opts = {}) {
     this.container = container;
     this.opts = {
-      size: 3, colors: { ...DEFAULT_COLORS }, appearance: { ...DEFAULT_APPEARANCE },
+      size: 3, colors: { ...DEFAULT_COLORS }, appearance: { ...DEFAULT_APPEARANCE }, caps: DEFAULT_CAPS,
       speed: 160, interactive: true, dragTurn: true, shadow: true, autoRotate: false, zoom: true,
       onMove: null, onSolved: null, ...opts,
     };
@@ -124,13 +187,19 @@ export class Cube3D {
     const fin = FINISH[appearance.finish] || FINISH.satin;
 
     this.bodyMat = new THREE.MeshPhysicalMaterial({ color: appearance.body, roughness: 0.5, metalness: 0.05, clearcoat: 0.35, clearcoatRoughness: 0.4 });
-    this.tileMats = {}; this.capMats = {}; this.ringMats = {};
+    this.tileMats = {}; this.capRimMats = {}; this.capTopMats = {}; this.capCanvases = {};
     for (const f of Object.keys(DEFAULT_COLORS)) {
       const col = new THREE.Color(this.opts.colors[f]);
       this.tileMats[f] = new THREE.MeshPhysicalMaterial({ color: col, ...fin, envMapIntensity: 0.9 });
-      this.capMats[f] = new THREE.MeshPhysicalMaterial({ color: col.clone().offsetHSL(0, 0.02, 0.03), roughness: Math.max(0.08, fin.roughness - 0.25), clearcoat: 1, clearcoatRoughness: 0.05, envMapIntensity: 1.2, side: THREE.DoubleSide });
-      this.ringMats[f] = new THREE.MeshPhysicalMaterial({ color: col.clone().lerp(new THREE.Color(f === 'U' ? '#8d95a8' : '#0b0b10'), 0.38), roughness: 0.35, clearcoat: 0.6 });
+      this.capRimMats[f] = new THREE.MeshPhysicalMaterial({ side: THREE.DoubleSide, envMapIntensity: 1.1 });
+      const canvas = document.createElement('canvas'); canvas.width = canvas.height = 512;
+      const tex = new THREE.CanvasTexture(canvas);
+      tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = this.renderer.capabilities.getMaxAnisotropy();
+      this.capCanvases[f] = canvas;
+      this.capTopMats[f] = new THREE.MeshPhysicalMaterial({ map: tex, envMapIntensity: 1.1 });
     }
+    // the circular groove the cap sits in: darker than the body plastic
+    this.grooveMat = new THREE.MeshStandardMaterial({ color: new THREE.Color(appearance.body).multiplyScalar(0.35), roughness: 0.9 });
 
     const bodyGeo = new RoundedBoxGeometry(piece, piece, piece, 4, Math.min(0.16, piece * 0.17));
     const tileSize = piece * 0.88;
@@ -138,17 +207,16 @@ export class Cube3D {
       depth: 0.012, bevelEnabled: true, bevelThickness: 0.022, bevelSize: 0.03, bevelSegments: 4, curveSegments: 10,
     });
     tileGeo.translate(0, 0, -0.012);
-    // GAN-style centre: domed disc + engraved ring + inner dot, all lathed for smooth curvature
-    const capR = tileSize * 0.36;
-    const capPts = [new THREE.Vector2(0, 0.052), new THREE.Vector2(capR * 0.45, 0.05), new THREE.Vector2(capR * 0.8, 0.044)];
-    const er = 0.032;
-    for (let i = 0; i <= 12; i++) { const a = (i / 12) * (Math.PI / 2); capPts.push(new THREE.Vector2(capR - er + Math.sin(a) * er, 0.01 + Math.cos(a) * er)); }
-    capPts.push(new THREE.Vector2(capR, 0));
-    const capGeo = new THREE.LatheGeometry(capPts, 48);
-    capGeo.rotateX(Math.PI / 2);
-    const ringGeo = new THREE.TorusGeometry(capR * 0.66, 0.012, 10, 64);
-    const dotGeo = new THREE.CircleGeometry(capR * 0.18, 40);
-    this.geos = [bodyGeo, tileGeo, capGeo, ringGeo, dotGeo];
+    // GAN 12 M style centre: a raised circular cap (≈74 % of the face) set into a groove in the
+    // black centre piece. Rim = lathed profile with a rounded top edge; top = flat printable disc.
+    const capR = piece * 0.37; const capH = 0.05; const er = 0.024;
+    const rim = [new THREE.Vector2(capR - 0.006, -0.03), new THREE.Vector2(capR, -0.01)];
+    for (let i = 0; i <= 14; i++) { const a = (i / 14) * (Math.PI / 2); rim.push(new THREE.Vector2(capR - er + Math.cos(a) * er, capH - er + Math.sin(a) * er)); }
+    rim.push(new THREE.Vector2(capR - er - 0.002, capH));
+    const capRimGeo = new THREE.LatheGeometry(rim, 96); capRimGeo.rotateX(Math.PI / 2);
+    const capTopGeo = new THREE.CircleGeometry(capR - er + 0.001, 96);
+    const grooveGeo = new THREE.RingGeometry(capR - 0.004, capR + 0.022, 96);
+    this.geos = [bodyGeo, tileGeo, capRimGeo, capTopGeo, grooveGeo];
     const surf = piece / 2 + 0.006;
 
     this.meshes = new Map();
@@ -159,14 +227,18 @@ export class Cube3D {
         const nrm = FACE_NORMALS[f];
         const holder = new THREE.Group();
         holder.position.copy(nrm).multiplyScalar(surf);
-        holder.lookAt(nrm.clone().multiplyScalar(10));
-        const tile = new THREE.Mesh(tileGeo, this.tileMats[f]); tile.castShadow = false; tile.receiveShadow = true;
-        tile.userData = { face: f, cubie: c.id };
-        holder.add(tile);
+        holder.up.set(...CAP_UP[f]);
+        holder.lookAt(nrm.clone().multiplyScalar(10).add(holder.position));
+        const data = { face: f, cubie: c.id };
         if (c.isCenter && appearance.caps) {
-          const cap = new THREE.Mesh(capGeo, this.capMats[f]); cap.position.z = 0.02; cap.userData = tile.userData; holder.add(cap);
-          const ring = new THREE.Mesh(ringGeo, this.ringMats[f]); ring.position.z = 0.062; ring.scale.z = 0.4; holder.add(ring);
-          const dot = new THREE.Mesh(dotGeo, this.ringMats[f]); dot.position.z = 0.0715; holder.add(dot);
+          // no square sticker: black plastic shows around the cap, like the GAN 12 M
+          const groove = new THREE.Mesh(grooveGeo, this.grooveMat); groove.position.z = 0.0015; groove.userData = data; holder.add(groove);
+          const capRim = new THREE.Mesh(capRimGeo, this.capRimMats[f]); capRim.castShadow = true; capRim.userData = data; holder.add(capRim);
+          const capTop = new THREE.Mesh(capTopGeo, this.capTopMats[f]); capTop.position.z = capH; capTop.userData = data; holder.add(capTop);
+        } else {
+          const tile = new THREE.Mesh(tileGeo, this.tileMats[f]); tile.castShadow = false; tile.receiveShadow = true;
+          tile.userData = data;
+          holder.add(tile);
         }
         g.add(holder);
       }
@@ -180,7 +252,25 @@ export class Cube3D {
     this.keyLight.shadow.camera.left = -n * 1.5; this.keyLight.shadow.camera.right = n * 1.5;
     this.keyLight.shadow.camera.top = n * 1.5; this.keyLight.shadow.camera.bottom = -n * 1.5; this.keyLight.shadow.camera.updateProjectionMatrix();
     this.controls.minDistance = n * 2.2; this.controls.maxDistance = n * 8;
+    this.updateCaps();
     this.setView('iso', false);
+    this.needsRender = true;
+  }
+
+  /** Apply cap colour / material / logo settings in place (no geometry rebuild) */
+  updateCaps(caps) {
+    if (caps) this.opts.caps = caps;
+    for (const f of Object.keys(DEFAULT_COLORS)) {
+      const cap = capFor(this.opts.caps, f, this.opts.colors[f]);
+      const finish = CAP_FINISH[cap.material] || CAP_FINISH.gloss;
+      for (const m of [this.capRimMats[f], this.capTopMats[f]]) Object.assign(m, finish);
+      this.capRimMats[f].color.set(cap.color);
+      this.capTopMats[f].color.set('#ffffff'); // colour comes from the painted texture
+      const img = cap.logo.enabled ? loadImage(cap.logo.image, () => { if (!this.disposed) this.updateCaps(); }) : null;
+      paintCap(this.capCanvases[f].getContext('2d'), 512, cap, img);
+      this.capTopMats[f].map.needsUpdate = true;
+      this.capRimMats[f].needsUpdate = true; this.capTopMats[f].needsUpdate = true;
+    }
     this.needsRender = true;
   }
 
@@ -192,10 +282,8 @@ export class Cube3D {
     for (const f of Object.keys(this.tileMats)) {
       const col = new THREE.Color(this.opts.colors[f]);
       this.tileMats[f].color.copy(col);
-      this.capMats[f].color.copy(col.clone().offsetHSL(0, 0.02, 0.03));
-      this.ringMats[f].color.copy(col.clone().lerp(new THREE.Color(f === 'U' ? '#8d95a8' : '#0b0b10'), 0.38));
     }
-    this.needsRender = true;
+    this.updateCaps();
   }
   setAppearance(app) {
     const keep = this.model.cubies.map((c) => ({ pos: c.pos.clone(), quat: c.quat.clone() }));
@@ -365,6 +453,7 @@ export class Cube3D {
   dispose() {
     this.disposed = true; cancelAnimationFrame(this.raf); this.ro.disconnect(); this.io.disconnect(); this.controls.dispose();
     (this.geos || []).forEach((g) => g.dispose());
+    Object.values(this.capTopMats || {}).forEach((m) => m.map && m.map.dispose());
     this.renderer.dispose(); try { this.renderer.forceContextLoss(); } catch (_) { /* ignore */ } this.renderer.domElement.remove();
   }
 }
