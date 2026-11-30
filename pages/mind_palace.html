@@ -14,17 +14,29 @@
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/article.css">
+  <!-- Liquid visual system -->
+  <link href="../css/liquid.css" rel="stylesheet">
+  <link href="../css/liquid-pages.css" rel="stylesheet">
 </head>
 
-<body id="page-top">
+<body id="page-top" class="liquid pg">
+
+<!-- parallax background stage -->
+<div class="stage" aria-hidden="true">
+  <div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+  <div class="grid"></div>
+  <div class="dust"></div>
+  <div class="vignette"></div>
+</div>
+
 
 <div class="progress"><i id="bar"></i></div>
 
 <!--/ Nav Start /-->
 <nav class="nav-b" id="mainNav">
-  <div class="nav-inner">
+  <div class="nav-inner glass">
     <a class="nav-brand" href="../index.html">Angell Bëlger</a>
     <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" id="navToggle">
       <span></span><span></span><span></span>
@@ -40,7 +52,10 @@
 <!--/ Nav End /-->
 
 <!--/ Hero Start /-->
-<header class="hero" style="background-image:url(../img/storytelling/f75a6fa4d20074e17edbb0dd036c6d96.gif)">
+<header class="hero">
+  <div class="hero-media" aria-hidden="true">
+    <img src="../img/storytelling/f75a6fa4d20074e17edbb0dd036c6d96.gif" alt="" fetchpriority="high" decoding="async" onerror="this.parentNode.remove()">
+  </div>
   <div class="hero-inner">
     <span class="kicker">Storytelling &nbsp;·&nbsp; No. 03</span>
     <h1 class="hero-title">Mind Palace</h1>
@@ -223,9 +238,11 @@
 </footer>
 <!--/ Footer End /-->
 
-<a href="#page-top" class="to-top" id="toTop" aria-label="Back to top">
+<a href="#page-top" class="to-top glass" id="toTop" aria-label="Back to top">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 15l6-6 6 6"/></svg>
 </a>
+
+<script src="../js/liquid.js" defer></script>
 
 </body>
 </html>

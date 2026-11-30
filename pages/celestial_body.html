@@ -14,17 +14,29 @@
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/article.css">
+  <!-- Liquid visual system -->
+  <link href="../css/liquid.css" rel="stylesheet">
+  <link href="../css/liquid-pages.css" rel="stylesheet">
 </head>
 
-<body id="page-top">
+<body id="page-top" class="liquid pg">
+
+<!-- parallax background stage -->
+<div class="stage" aria-hidden="true">
+  <div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+  <div class="grid"></div>
+  <div class="dust"></div>
+  <div class="vignette"></div>
+</div>
+
 
 <div class="progress"><i id="bar"></i></div>
 
 <!--/ Nav Start /-->
 <nav class="nav-b" id="mainNav">
-  <div class="nav-inner">
+  <div class="nav-inner glass">
     <a class="nav-brand" href="../index.html">Angell Bëlger</a>
     <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" id="navToggle">
       <span></span><span></span><span></span>
@@ -40,7 +52,10 @@
 <!--/ Nav End /-->
 
 <!--/ Hero Start /-->
-<header class="hero" style="background-image:url(../img/storytelling/ally/ally.jpg)">
+<header class="hero">
+  <div class="hero-media" aria-hidden="true">
+    <img src="../img/storytelling/ally/ally.jpg" alt="" fetchpriority="high" decoding="async" onerror="this.parentNode.remove()">
+  </div>
   <div class="hero-inner">
     <span class="kicker">Storytelling &nbsp;·&nbsp; No. 01</span>
     <h1 class="hero-title">The Woman</h1>
@@ -297,40 +312,11 @@
 </footer>
 <!--/ Footer End /-->
 
-<a href="#page-top" class="to-top" id="toTop" aria-label="Back to top">
+<a href="#page-top" class="to-top glass" id="toTop" aria-label="Back to top">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 15l6-6 6 6"/></svg>
 </a>
 
-<script>
-  (function () {
-    var toggle = document.getElementById('navToggle');
-    var links  = document.getElementById('navLinks');
-    var top    = document.getElementById('toTop');
-    var bar    = document.getElementById('bar');
-    var story  = document.querySelector('.story');
-
-    toggle.addEventListener('click', function () {
-      var open = links.classList.toggle('open');
-      toggle.setAttribute('aria-expanded', open);
-    });
-    links.addEventListener('click', function (e) {
-      if (e.target.tagName === 'A') links.classList.remove('open');
-    });
-
-    function onScroll() {
-      top.classList.toggle('on', window.scrollY > 400);
-
-      // reading progress across the article body only
-      var box   = story.getBoundingClientRect();
-      var total = box.height - window.innerHeight;
-      var done  = total > 0 ? (-box.top) / total : 0;
-      bar.style.width = Math.max(0, Math.min(1, done)) * 100 + '%';
-    }
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
-    onScroll();
-  })();
-</script>
+<script src="../js/liquid.js" defer></script>
 
 </body>
 </html>

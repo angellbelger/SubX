@@ -42,7 +42,8 @@
       dust  = stage && $('.dust', stage),
       orbs  = stage ? $$('.orb', stage) : [],
       heroMedia = $('.hero-media'),
-      hero = $('.hero.home'),
+      hero = $('.hero'),
+      bar = $('#bar'),
       plx = $$('.plx > .plx-img');
 
   var visiblePlx = new Set();
@@ -70,6 +71,10 @@
     var sy = win.scrollY || win.pageYOffset;
 
     if (toTop) toTop.classList.toggle('on', sy > vh * .9);
+    if (bar) {
+      var max = doc.documentElement.scrollHeight - vh;
+      bar.style.width = (max > 0 ? Math.min(100, sy / max * 100) : 0).toFixed(2) + '%';
+    }
 
     if (reduce) return;
 

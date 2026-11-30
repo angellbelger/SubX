@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>The Imitation Game in Police Intelligence Systems — Angell Bëlger</title>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <meta content="Data-Criminis: a fullstack information management system built for a Brazilian municipal public security secretariat. Paper archives to sub-second search, and integration with the national SINESP database." name="description">
+  <meta content="Data-Criminis, SINESP, public security, fullstack, MVC, PHP, Python, MySQL, police records, Angell Belger" name="keywords">
+
+  <!-- Favicons -->
+  <link href="../img/favicon.png" rel="icon">
+  <link href="../img/apple-touch-icon.png" rel="apple-touch-icon">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+
+  <!-- Article Stylesheet -->
+  <link href="../css/article.css" rel="stylesheet">
+
+  <!-- Page-specific additions: results strip, spec rows, feature list -->
+  <style>
+  .stats{
+    display:grid;grid-template-columns:repeat(4,1fr);
+    background:var(--wash);border:1px solid var(--line-soft);margin:30px 0;
+  }
+  .stats > div{
+    padding:16px 14px;text-align:center;border-right:1px solid var(--line-soft);
+    display:flex;flex-direction:column;justify-content:center;font-family:var(--sans);
+  }
+  .stats > div:last-child{border-right:0;}
+  .stats .big{font-size:19px;font-weight:800;color:var(--ink);line-height:1.1;}
+  .stats .cap{font-size:10.5px;color:var(--muted);margin-top:6px;line-height:1.35;}
+
+  .spec{margin:24px 0;border-top:1px solid var(--line-soft);}
+  .spec .row{
+    display:grid;grid-template-columns:180px 1fr;gap:16px;
+    padding:11px 0;border-bottom:1px solid var(--line-soft);
+  }
+  .spec .k{
+    font-family:var(--sans);font-size:10.5px;font-weight:800;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--ink);padding-top:4px;
+  }
+  .spec .v{font-size:15.5px;}
+  .spec .v code{
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    font-size:13px;background:var(--wash);border:1px solid var(--line-soft);padding:1px 5px;
+  }
+
+  .feat{margin:24px 0;}
+  .feat li{position:relative;padding:10px 0 10px 26px;border-bottom:1px solid var(--line-soft);font-size:15.5px;}
+  .feat li:first-child{border-top:1px solid var(--line-soft);}
+  .feat li:before{content:"";position:absolute;left:0;top:19px;width:7px;height:7px;background:var(--ink);}
+  .feat b{font-family:var(--sans);font-size:12.5px;font-weight:800;letter-spacing:.04em;color:var(--ink);}
+
+  .side .spec .row{grid-template-columns:1fr;gap:2px;padding:9px 0;}
+  .side .spec .v{font-size:13px;font-family:var(--sans);color:var(--slate);}
+
+  @media (max-width:900px){
+    .stats{grid-template-columns:repeat(2,1fr);}
+    .stats > div:nth-child(2){border-right:0;}
+    .stats > div:nth-child(1),.stats > div:nth-child(2){border-bottom:1px solid var(--line-soft);}
+  }
+  @media (max-width:640px){
+    .spec .row{grid-template-columns:1fr;gap:3px;}
+  }
+  </style>
+</head>
+
+<body id="page-top">
+
+<div class="progress"><i id="bar"></i></div>
+
+<!--/ Nav Start /-->
+<nav class="nav-b" id="mainNav">
+  <div class="nav-inner">
+    <a class="nav-brand" href="../index.html">Angell Bëlger</a>
+    <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" id="navToggle">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="../cv.html">CV</a></li>
+      <li><a href="#" class="active">Writing</a></li>
+      <li><a href="../index.html#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+<!--/ Nav End /-->
+
+<!--/ Hero Start /-->
+<header class="hero" style="background-image:url(../img/storytelling/data-criminis/hero.jpg)">
+  <div class="hero-inner">
+    <span class="kicker">Case Study &nbsp;·&nbsp; Data-Criminis</span>
+    <h1 class="hero-title">The Imitation Game in Police Intelligence Systems</h1>
+    <p class="hero-dek">A fullstack approach to a municipal secretariat that kept its criminal records on paper — and what happened when finding one stopped taking days.</p>
+  </div>
+</header>
+<!--/ Hero End /-->
+
+<div class="sheet-wrap">
+  <div class="sheet">
+
+    <!-- ================= ARTICLE ================= -->
+    <article class="story">
+
+      <div class="byline">
+        <span class="avatar">AB</span>
+        <div>
+          <div class="who">Angell Bëlger</div>
+          <div class="when">Final thesis &nbsp;·&nbsp; Curitiba, October 2024</div>
+        </div>
+        <span class="spacer"></span>
+        <span class="read-time">8 min read</span>
+      </div>
+
+      <div class="prose">
+
+        <p class="lead">
+          In the information age, police intelligence systems are no longer support tools — they are part of how public
+          order is maintained at all. This project, named <strong>Data-Criminis</strong> and inspired by the film
+          <em>The Imitation Game</em>, set out to build an integrated information management system for a Brazilian
+          Municipal Secretariat of Public Security: a single place to register incidents, generate reports, and produce
+          the strategic analysis that decisions are actually made from.
+        </p>
+
+        <h2>The Problem</h2>
+
+        <p>
+          Under Federal Law No. 13,675/2018, which established Brazil's Unified Public Security System (SUSP), public
+          security bodies carry a duty to maintain order. Exercising that duty produces a document: the
+          <em>boletim de ocorrência</em> — the police incident report, signed by the delegate, which serves as the legal
+          record of what happened.
+        </p>
+
+        <p>
+          Brazilian law also guarantees the right to contest, to a full defence, and to not produce evidence against
+          oneself. Individuals can therefore challenge or seek to annul the conduct of security agents. The consequence
+          is routine and awkward: agents are summoned over acts they no longer remember, months or years later, and have
+          to go looking for the paper that proves what they did.
+        </p>
+
+        <p class="pull">
+          The records existed. Finding one took days. Under judicial summons, that is the whole problem.
+        </p>
+
+        <p>
+          Physical documents were slow to reach, storage was inefficient, and the institution was about to need an
+          entire new archive room it did not have space for. Data-Criminis was designed to digitise and centralise those
+          documents in an environment that is secure, accessible, and simple enough that an officer on ostensive patrol
+          will actually use it.
+        </p>
+
+        <h2>What the System Does</h2>
+
+        <p>
+          Data-Criminis was built for SEGMUC — the Municipal Secretariat of Public Security, Urban Mobility and
+          Citizenship Articulation — with its primary focus on the public security department. Its users divide into
+          three roles: superintendence, administrative, and operational, the last being the agents doing preventive and
+          ostensive policing.
+        </p>
+
+        <ul class="feat">
+          <li><b>Functional identity validation.</b> A public interface where any citizen can verify an agent's credentials.</li>
+          <li><b>Authenticated access.</b> A login area scoped to the institution each user belongs to.</li>
+          <li><b>Actor registration.</b> Agents, suspects, victims and witnesses, each registered and linkable.</li>
+          <li><b>Document attachment.</b> Data and files attached to each agent's individual record.</li>
+          <li><b>Incident report entry.</b> Registration of the <em>boletim de ocorrência</em> itself.</li>
+          <li><b>Report listing.</b> A complete, queryable list of everything registered.</li>
+          <li><b>Intelligent search.</b> Keyword retrieval by the characteristics of the reported offence, using joins across indexes.</li>
+          <li><b>Superintendence audit.</b> A persistent log of every user action inside the system.</li>
+          <li><b>Superintendence management.</b> An administration area for managing all other users.</li>
+          <li><b>Operational registry.</b> Entry of the state activities typical of the force.</li>
+          <li><b>Report generation.</b> Weekly, monthly, annual or ad-hoc reports across any specified date range.</li>
+        </ul>
+
+        <figure class="shot wide">
+          <div class="frame" data-label="Figure 01 — Entity relationship diagram">
+            <img src="../img/storytelling/data-criminis/figure-01-er-diagram.png" alt="Entity relationship diagram of the database" onerror="this.remove()">
+          </div>
+          <figcaption><b>Figure 01</b> Entity–relationship diagram of the database: tables and their interrelations, including the primary and foreign keys that define the structure and referential integrity of the system.</figcaption>
+        </figure>
+
+        <figure class="shot">
+          <div class="frame" data-label="Figure 02 — Use case diagram">
+            <img src="../img/storytelling/data-criminis/figure-02-use-case.png" alt="Use case diagram" onerror="this.remove()">
+          </div>
+          <figcaption><b>Figure 02</b> Use case diagram showing the flow of information through the incident report system, with three actors: police officer, passer-by, and database.</figcaption>
+        </figure>
+
+        <h2>Architecture and Stack</h2>
+
+        <p>
+          The system follows the <strong>MVC</strong> pattern — Model for data logic and business rules, View for the
+          interface, Controller for the interaction between them. That choice was made for maintainability and
+          scalability: modular development matters more than elegance when the codebase has exactly one developer and a
+          live institution depending on it.
+        </p>
+
+        <div class="spec">
+          <div class="row"><div class="k">Front-end</div><div class="v">HTML5, CSS3, JavaScript, Bootstrap — responsive interfaces for field use</div></div>
+          <div class="row"><div class="k">Back-end</div><div class="v">Python and PHP for business logic and data processing</div></div>
+          <div class="row"><div class="k">Database</div><div class="v">MySQL, chosen for performance and reliability at volume</div></div>
+          <div class="row"><div class="k">Server</div><div class="v">Linux, <code>x86_64</code>, kernel <code>3.10.0-1160.99.1.el7</code>, Apache <code>2.4.58</code></div></div>
+          <div class="row"><div class="k">Minimum spec</div><div class="v">4 GB RAM, 2 CPUs, storage sized for data growth</div></div>
+          <div class="row"><div class="k">Hosting</div><div class="v">Government environment, with backups distributed across servers in several regions — a deliberate borrowing from the ARPANET philosophy, for availability and integrity</div></div>
+        </div>
+
+        <figure class="shot">
+          <div class="frame" data-label="Figure 03 — Advanced search">
+            <img src="../img/storytelling/data-criminis/figure-03-search.png" alt="Source code of the advanced keyword search" onerror="this.remove()">
+          </div>
+          <figcaption><b>Figure 03</b> Advanced keyword search, using join operations across indexes to optimise data retrieval.</figcaption>
+        </figure>
+
+        <figure class="shot">
+          <div class="frame" data-label="Figure 04 — CPF string handling">
+            <img src="../img/storytelling/data-criminis/figure-04-cpf.png" alt="Source code of CPF string processing" onerror="this.remove()">
+          </div>
+          <figcaption><b>Figure 04</b> Processing and treatment of CPF strings, ensuring conformity and correct presentation on request.</figcaption>
+        </figure>
+
+        <h2>Method</h2>
+
+        <p>
+          Development followed an adapted agile approach based on Scrum principles, chosen precisely because it bends:
+          the standard ceremonies assume a team, and this project had a solo developer. Work proceeded in incremental
+          sprints, with priority features identified and built iteratively.
+        </p>
+
+        <p>
+          The part that mattered most was not the framework but the feedback loop. Progress was reviewed frequently with
+          the public security agents themselves — from the secretary down to the officer in the field — which is the only
+          way a records system ends up matching how records are actually made. Reuse-oriented programming was applied
+          throughout, drawing on open-source components from public repositories.
+        </p>
+
+        <h2>Results</h2>
+
+        <div class="stats">
+          <div><div class="big">Days → &lt; 1s</div><div class="cap">Time to locate an incident report</div></div>
+          <div><div class="big">0</div><div class="cap">New archive rooms needed after the renovation</div></div>
+          <div><div class="big">SINESP</div><div class="cap">National integration completed</div></div>
+          <div><div class="big">PRONASCI</div><div class="cap">Functional identity validated for the federal programme</div></div>
+        </div>
+
+        <p>
+          The system cut the physical storage requirement so sharply that the new archive room planned as part of the
+          institution's renovation was no longer needed at all. Locating an incident report — previously a task measured
+          in days — dropped to under a second once intelligent search was in place.
+        </p>
+
+        <p>
+          It also made it possible to validate the credentials of public security agents, which in turn enabled their
+          participation in <strong>PRONASCI</strong>, the federal programme offering financial incentives conditional on
+          proof of functional identity. Creating that identity was only practical because of what the system already
+          held; it became an essential requirement for joining the programme.
+        </p>
+
+        <p>
+          Integration with <strong>SINESP</strong> — Brazil's national system for public security, prison, weapons and
+          ammunition traceability, genetic material, fingerprint and drug information — was completed successfully,
+          allowing local incident reports to be shared with the national database.
+        </p>
+
+        <p>
+          None of this happened through software alone. The project was made possible by a formal request to the local
+          Communications Department, which supplied the data the platform needed, and was carried by the public security
+          secretary at the time, Colonel Marcos, whose backing was decisive for implementation.
+        </p>
+
+        <h2>What Comes Next</h2>
+
+        <p>
+          Data-Criminis was built as a modular component inside the SEGMUC website, developed specifically for the
+          purpose. Today it serves the public security department alone, and the obvious direction is outward —
+          integration with other secretariats, starting with Education.
+        </p>
+
+        <p class="pull">
+          Cross-referenced, the data would correlate crime rates with student performance by district. That is a
+          different class of question than a records system usually gets to answer.
+        </p>
+
+        <p>
+          The other open direction is depth rather than breadth: deeper SINESP integration, and modules applying
+          artificial intelligence to forecast criminal trends from the data already being collected. With those, a
+          municipal records tool becomes an instrument of national public security — which was the point from the
+          beginning.
+        </p>
+
+        <h2>References</h2>
+
+        <p>
+          BRASIL. <em>Lei nº 13.675, de 11 de junho de 2018</em> — establishes the Unified Public Security System (SUSP).
+          Diário Oficial da União, Brasília, DF, 11 June 2018.
+        </p>
+        <p>
+          BRASIL. <em>Decreto-Lei nº 3.689, de 3 de outubro de 1941</em> — Code of Criminal Procedure. Diário Oficial da
+          União, Rio de Janeiro, RJ, 3 October 1941.
+        </p>
+
+      </div>
+
+      <div class="endmark">
+        <span class="sq"></span>
+        <span class="note">Written by Angell Bëlger</span>
+      </div>
+
+    </article>
+
+    <!-- ================= SIDEBAR ================= -->
+    <aside class="side">
+      <div class="side-sticky">
+
+        <div class="side-block">
+          <h3 class="side-h">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h10a2 2 0 0 1 2 2v14H6a2 2 0 0 1-2-2z"/><path d="M16 8h4v12H8"/></svg>
+            About This Work
+          </h3>
+          <div class="spec">
+            <div class="row"><div class="k">Type</div><div class="v">Final-year thesis</div></div>
+            <div class="row"><div class="k">Degree</div><div class="v">Bachelor of Software Engineering</div></div>
+            <div class="row"><div class="k">Date</div><div class="v">Curitiba, October 2024</div></div>
+            <div class="row"><div class="k">Keywords</div><div class="v">Information · Police · Intelligence</div></div>
+            <div class="row"><div class="k">Repository</div><div class="v"><a href="https://github.com/angellbelger/tcc-ii/tree/master">github.com/angellbelger/tcc-ii</a></div></div>
+          </div>
+        </div>
+
+        <div class="side-block">
+          <h3 class="side-h">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l9 16H3z"/><path d="M12 9v5M12 16.5v.5"/></svg>
+            Note
+          </h3>
+          <div class="warn">
+            Translated and adapted from the original Portuguese thesis. Institutional details are described as they
+            stood at the time of implementation.
+          </div>
+        </div>
+
+        <div class="side-block">
+          <h3 class="side-h">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12V4h8l9 9-8 8z"/><circle cx="7.5" cy="7.5" r="1.2"/></svg>
+            Tags
+          </h3>
+          <div class="tags">
+            <a href="#">Public Security</a>
+            <a href="#">Fullstack</a>
+            <a href="#">SINESP</a>
+            <a href="#">MVC</a>
+          </div>
+        </div>
+
+      </div>
+    </aside>
+
+  </div>
+</div>
+
+<!--/ Footer Start /-->
+<footer class="foot">
+  <p>&copy; 2026 <strong>Belger Company LTDA</strong>. All rights related to images and texts on this website reserved.</p>
+  <div class="credits">Designed by <a href="https://bootstrapmade.com/">BootstrapMade</a></div>
+</footer>
+<!--/ Footer End /-->
+
+<a href="#page-top" class="to-top" id="toTop" aria-label="Back to top">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 15l6-6 6 6"/></svg>
+</a>
+
+<script src="../js/article.js"></script>
+
+</body>
+</html>

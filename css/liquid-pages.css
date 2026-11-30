@@ -1,0 +1,282 @@
+/* =====================================================================
+   LIQUID — subpages (articles, software projects, CV, 404)
+   Load order: article.css | cv.css  →  liquid.css  →  liquid-pages.css
+   Body gets class="liquid pg".
+   The legacy stylesheets are built on colour variables, so remapping
+   them here turns every component (and page-specific <style> blocks)
+   dark without rewriting them.
+   ===================================================================== */
+
+body.liquid.pg{
+  --paper:rgba(255,255,255,.02);
+  --wash:rgba(255,255,255,.035);
+  --ink:#f3f4f6;
+  --slate:rgba(236,239,245,.8);
+  --muted:rgba(236,239,245,.54);
+  --line:rgba(255,255,255,.16);
+  --line-soft:rgba(255,255,255,.08);
+  --sheet:1180px;
+  color:var(--slate);
+}
+body.liquid.pg a{transition:color var(--t-fast) var(--ease),border-color var(--t-fast) var(--ease);}
+
+/* reading progress */
+body.liquid .progress{height:2px;z-index:70;}
+body.liquid .progress i{background:linear-gradient(90deg,var(--accent),var(--accent-2));box-shadow:0 0 12px rgba(143,211,255,.6);}
+
+/* ---------------------------------------------------------------------
+   Article hero
+   --------------------------------------------------------------------- */
+body.liquid.pg .hero{
+  min-height:78vh;min-height:78svh;padding:150px 0 140px;
+  background:transparent !important;overflow:hidden;align-items:flex-end;
+}
+body.liquid.pg .hero:before{
+  background:linear-gradient(180deg,rgba(6,7,10,.6) 0%,rgba(6,7,10,.35) 38%,rgba(6,7,10,.88) 82%,var(--bg) 100%);
+}
+body.liquid.pg .hero-inner{text-align:left;max-width:var(--sheet);}
+body.liquid.pg .kicker{
+  border-radius:999px;padding:8px 15px;
+  font-family:var(--mono);font-weight:400;font-size:10.5px;letter-spacing:.2em;color:var(--text);
+  background:linear-gradient(135deg,rgba(255,255,255,.11),rgba(255,255,255,.03));
+  -webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);
+  border:1px solid rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.2);
+}
+body.liquid.pg .kicker:before{
+  content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent);
+}
+body.liquid.pg .hero-title{
+  margin-top:24px;max-width:18ch;
+  font-size:clamp(38px,6.2vw,80px);font-weight:600;letter-spacing:-.025em;line-height:1;
+  text-transform:none;
+  background:linear-gradient(180deg,#fff 35%,rgba(255,255,255,.66));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+body.liquid.pg .hero-dek{
+  margin-top:20px;max-width:56ch;font-size:clamp(16px,1.8vw,20px);color:rgba(236,239,245,.72);
+}
+
+/* project hero (software pages) — icon instead of photograph */
+body.liquid.pg .hero.proj{min-height:64vh;min-height:64svh;padding-bottom:130px;}
+body.liquid.pg .hero.proj:before{background:linear-gradient(180deg,transparent 60%,var(--bg) 100%);}
+.proj-icon{
+  width:96px;height:96px;border-radius:26px;display:block;margin-bottom:30px;
+  box-shadow:0 30px 60px -20px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.1);
+}
+.proj-glow{
+  position:absolute;z-index:0;width:60vmax;height:60vmax;right:-14vmax;top:-20vmax;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(143,211,255,.12),transparent);pointer-events:none;
+}
+
+/* ---------------------------------------------------------------------
+   Reading sheet — a dark glass surface over the parallax stage
+   --------------------------------------------------------------------- */
+body.liquid.pg .sheet-wrap{max-width:var(--sheet);}
+body.liquid.pg .sheet{
+  margin-top:-80px;border-radius:28px;
+  background:linear-gradient(180deg,rgba(18,20,27,.78),rgba(10,12,17,.82));
+  -webkit-backdrop-filter:blur(26px) saturate(150%);backdrop-filter:blur(26px) saturate(150%);
+  border:1px solid rgba(255,255,255,.1);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 40px 90px -40px rgba(0,0,0,.9);
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  body.liquid.pg .sheet{background:#0e1016;}
+}
+body.liquid.pg .story{padding:52px 56px 56px;}
+body.liquid.pg .side{background:transparent;border-left:1px solid var(--line-soft);padding:52px 30px 56px;}
+
+/* byline */
+body.liquid.pg .byline{border-bottom:1px solid var(--line-soft);padding-bottom:22px;margin-bottom:6px;}
+body.liquid.pg .avatar{
+  border-radius:50%;background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.04));
+  border:1px solid rgba(255,255,255,.16);color:var(--ink);font-weight:600;font-size:12px;
+}
+body.liquid.pg .byline .who{font-weight:600;}
+body.liquid.pg .byline .when,body.liquid.pg .read-time{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;}
+body.liquid.pg .read-time{border-radius:999px;border-color:var(--line-soft);padding:6px 12px;font-weight:400;}
+
+/* wordmark — same blackletter as the home page */
+body.liquid.pg .nav-brand{
+  font-family:'UnifrakturMaguntia','Old English Text MT',serif;font-weight:400;
+  font-size:22px;letter-spacing:0;text-transform:none;line-height:1;color:var(--ink);
+}
+
+/* definition-style list (project pages) */
+body.liquid.pg .prose .feat{margin:26px 0;list-style:none;padding:0;}
+body.liquid.pg .prose .feat li{
+  position:relative;padding:13px 0 13px 24px;border-bottom:1px solid var(--line-soft);font-size:16.5px;line-height:1.65;
+}
+body.liquid.pg .prose .feat li:first-child{border-top:1px solid var(--line-soft);}
+body.liquid.pg .prose .feat li:before{
+  content:"";position:absolute;left:2px;top:23px;width:6px;height:6px;border-radius:50%;background:var(--accent);
+}
+
+/* prose */
+body.liquid.pg .prose{color:rgba(236,239,245,.8);font-size:18px;line-height:1.78;}
+body.liquid.pg .prose > *:first-child{margin-top:34px;}
+body.liquid.pg .prose strong{color:#fff;}
+body.liquid.pg .prose a{color:var(--ink);border-bottom-color:rgba(143,211,255,.45);}
+body.liquid.pg .prose a:hover{border-bottom-color:var(--accent);}
+body.liquid.pg .prose h2{
+  font-family:var(--sans);font-size:clamp(22px,2.3vw,28px);font-weight:600;letter-spacing:-.015em;
+  text-transform:none;color:var(--ink);border:0;padding:0;margin:56px 0 18px;
+}
+body.liquid.pg .prose h3{font-family:var(--mono);font-weight:400;font-size:11px;letter-spacing:.18em;color:var(--muted);}
+body.liquid.pg .prose > p.lead:first-letter{font-weight:600;color:#fff;}
+body.liquid.pg .pull{
+  border-left:0;padding:6px 0 6px 26px;position:relative;
+  font-size:clamp(22px,2.4vw,28px);line-height:1.4;color:#fff;
+}
+body.liquid.pg .pull:before{
+  content:"";position:absolute;left:0;top:8px;bottom:8px;width:2px;border-radius:2px;
+  background:linear-gradient(var(--accent),var(--accent-2));
+}
+body.liquid.pg .pull cite{font-family:var(--mono);font-weight:400;font-size:10px;}
+body.liquid.pg .brk{margin:46px 0;}
+body.liquid.pg .brk i{border-radius:50%;background:var(--line);}
+body.liquid.pg .brk i:nth-child(2){background:var(--accent);}
+
+/* dialogue */
+body.liquid.pg .dialogue{border-color:var(--line-soft);}
+body.liquid.pg .dialogue .speaker{font-family:var(--mono);font-weight:400;font-size:10px;color:var(--accent);}
+
+/* figures & video */
+body.liquid.pg .shot .frame{border:0;border-radius:16px;overflow:hidden;background:var(--wash);}
+body.liquid.pg .shot img{border-radius:16px;}
+body.liquid.pg .shot.wide .frame,body.liquid.pg .shot.wide img{border-radius:0;}
+body.liquid.pg .shot figcaption,body.liquid.pg .video figcaption{font-family:var(--sans);color:var(--muted);}
+body.liquid.pg .shot figcaption b,body.liquid.pg .video figcaption b{
+  font-family:var(--mono);font-weight:400;font-size:9.5px;border-radius:999px;padding:3px 9px;color:var(--ink);
+}
+body.liquid.pg .video .frame{border:0;border-radius:16px;overflow:hidden;background:#000;box-shadow:0 30px 70px -30px rgba(0,0,0,.9);}
+
+/* end mark */
+body.liquid.pg .endmark{border-top:1px solid var(--line-soft);margin-top:48px;}
+body.liquid.pg .endmark .sq{border-radius:50%;width:8px;height:8px;background:var(--accent);box-shadow:0 0 10px var(--accent);}
+body.liquid.pg .endmark .note{font-family:var(--mono);font-size:10px;}
+
+/* sidebar */
+body.liquid.pg .side-h{
+  font-family:var(--mono);font-weight:400;font-size:10.5px;letter-spacing:.18em;color:var(--muted);
+  border-bottom:1px solid var(--line-soft);padding-bottom:12px;margin-bottom:12px;
+}
+body.liquid.pg .side-h svg{color:var(--accent);opacity:.8;}
+body.liquid.pg .side-block + .side-block{margin-top:40px;}
+body.liquid.pg .warn{border:0;border-radius:14px;background:var(--wash);border-left:0;padding:15px 16px;box-shadow:inset 0 0 0 1px var(--line-soft);}
+body.liquid.pg .toc li{border-color:var(--line-soft);}
+body.liquid.pg .toc a{color:var(--muted);padding:12px 0;}
+body.liquid.pg .toc a:hover{color:var(--ink);}
+body.liquid.pg .toc a .n{font-family:var(--mono);font-weight:400;color:var(--faint);}
+body.liquid.pg .toc a.current{color:var(--ink);font-weight:500;}
+body.liquid.pg .toc a.current .n{color:var(--accent);}
+body.liquid.pg .tags a{border-radius:999px;border-color:var(--line-soft);font-family:var(--mono);font-weight:400;font-size:10px;padding:6px 11px;}
+body.liquid.pg .tags a:hover{background:var(--ink);border-color:var(--ink);color:var(--bg);}
+body.liquid.pg .side-sticky{top:100px;}
+
+/* project-page side links */
+.links li{border-bottom:1px solid var(--line-soft);}
+.links li:last-child{border-bottom:0;}
+.links a{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;font-size:14px;color:var(--ink);}
+.links a svg{width:14px;height:14px;color:var(--muted);transition:transform var(--t-fast) var(--ease),color var(--t-fast) var(--ease);}
+.links a:hover svg{transform:translate(2px,-2px);color:var(--accent);}
+.prose .cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:40px;}
+.prose .cta-row a{border-bottom:0;}
+
+/* footer */
+body.liquid.pg .foot{padding:80px 24px 50px;color:var(--muted);}
+body.liquid.pg .foot strong{color:var(--ink);font-weight:500;}
+body.liquid.pg .foot .credits{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--faint);}
+
+/* ---------------------------------------------------------------------
+   CV
+   --------------------------------------------------------------------- */
+body.liquid.cvp .sheet-wrap{padding-top:120px;}
+body.liquid.cvp .sheet{margin-top:0;}
+body.liquid.cvp .side{border-left:0;border-right:1px solid var(--line-soft);padding:0;}
+body.liquid.cvp .mark{
+  background:none;color:var(--ink);height:190px;border-bottom:1px solid var(--line-soft);
+}
+body.liquid.cvp .mark .mono{
+  font-weight:600;letter-spacing:-.02em;font-size:52px;
+  background:linear-gradient(180deg,#fff 30%,rgba(255,255,255,.55));-webkit-background-clip:text;background-clip:text;color:transparent;
+}
+body.liquid.cvp .mark .mono-sub{font-family:var(--mono);letter-spacing:.3em;color:var(--muted);}
+body.liquid.cvp .side-body{padding:32px 28px 36px;}
+body.liquid.cvp .main{padding:46px 48px 50px;}
+body.liquid.cvp .main .name{
+  font-weight:600;letter-spacing:-.025em;text-transform:none;font-size:clamp(34px,4.4vw,54px);
+  background:linear-gradient(180deg,#fff 35%,rgba(255,255,255,.66));-webkit-background-clip:text;background-clip:text;color:transparent;
+}
+body.liquid.cvp .tagline{font-family:var(--mono);font-weight:400;font-size:11px;letter-spacing:.18em;margin-top:14px;}
+body.liquid.cvp .intro{border-top-color:var(--line-soft);font-size:15px;line-height:1.7;padding-top:20px;margin-top:20px;}
+body.liquid.cvp .facts{border-radius:18px;border-color:var(--line-soft);overflow:hidden;}
+body.liquid.cvp .fact .big{font-weight:600;color:#fff;letter-spacing:-.01em;}
+body.liquid.cvp .sec-h{font-family:var(--mono);font-weight:400;font-size:11px;letter-spacing:.2em;color:var(--muted);margin-top:44px;}
+body.liquid.cvp .sec-h svg{color:var(--accent);opacity:.85;}
+body.liquid.cvp .sec-h:after{height:1px;background:var(--line-soft);}
+body.liquid.cvp .role{font-weight:600;}
+/* institution logos are drawn for light backgrounds: sit them on soft white tiles */
+body.liquid.cvp .logo{border:0;border-radius:16px;background:rgba(255,255,255,.94);}
+body.liquid.cvp .logo img{background:transparent;}
+body.liquid.cvp .logo .fallback{color:#383D4C;}
+body.liquid.cvp .logo.sm{border-radius:9px;}
+body.liquid.cvp .bar i{border-radius:3px;}
+body.liquid.cvp .bar i.on{background:linear-gradient(90deg,var(--accent),var(--accent-2));}
+body.liquid.cvp .bullets li:before{border-radius:50%;width:5px;height:5px;top:9px;}
+body.liquid.cvp .bullets li.key:before{background:var(--accent);}
+body.liquid.cvp .tag{background:var(--ink);color:var(--bg);border-radius:999px;padding:2px 8px;font-weight:600;}
+body.liquid.cvp .flag{border-color:transparent;border-radius:2px;}
+body.liquid.cvp .refs{font-family:var(--mono);font-size:10px;border-top-color:var(--line-soft);}
+
+/* ---------------------------------------------------------------------
+   404
+   --------------------------------------------------------------------- */
+.lost{min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:140px 24px 80px;}
+.lost .in{max-width:var(--sheet);margin:0 auto;width:100%;}
+.lost .code{font-family:var(--mono);font-size:11px;letter-spacing:.22em;color:var(--muted);}
+.lost h1{
+  margin-top:22px;font-size:clamp(40px,7vw,92px);font-weight:600;letter-spacing:-.03em;line-height:1;max-width:14ch;
+  background:linear-gradient(180deg,#fff 35%,rgba(255,255,255,.55));-webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.lost p{margin-top:22px;color:var(--muted);max-width:48ch;font-size:16px;}
+.lost .cta-row{margin-top:40px;display:flex;gap:12px;flex-wrap:wrap;}
+
+/* ---------------------------------------------------------------------
+   Responsive
+   --------------------------------------------------------------------- */
+@media (max-width:900px){
+  body.liquid.pg .story{padding:40px 30px 44px;}
+  body.liquid.pg .side{border-left:0;border-top:1px solid var(--line-soft);padding:36px 30px 44px;}
+  body.liquid.cvp .side{border-right:0;border-bottom:1px solid var(--line-soft);}
+  body.liquid.cvp .main{padding:34px 28px 40px;}
+}
+@media (max-width:640px){
+  body.liquid.pg .hero{min-height:70vh;padding:130px 0 110px;}
+  body.liquid.pg .sheet{margin-top:-60px;border-radius:22px;}
+  body.liquid.pg .sheet-wrap{padding:0 10px;}
+  body.liquid.pg .story{padding:30px 20px 34px;}
+  body.liquid.pg .side{padding:30px 20px 36px;}
+  body.liquid.pg .prose{font-size:16.5px;}
+  body.liquid.cvp .sheet-wrap{padding-top:96px;}
+  body.liquid.cvp .main{padding:28px 20px 32px;}
+  .proj-icon{width:76px;height:76px;border-radius:20px;}
+}
+
+/* ---------------------------------------------------------------------
+   Print — back to ink on paper
+   --------------------------------------------------------------------- */
+@media print{
+  body.liquid.pg{
+    --paper:#fff;--wash:#F5F5F6;--ink:#000;--slate:#383D4C;--muted:#6A6775;--line:#C1C1C1;--line-soft:#E3E3E5;
+    background:#fff !important;color:#383D4C;
+  }
+  html{background:#fff;}
+  .stage,.progress,.hero-media,.proj-glow{display:none !important;}
+  body.liquid.pg .sheet{background:#fff;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;border-radius:0;margin-top:0;}
+  body.liquid.pg .hero-title,body.liquid.cvp .main .name,body.liquid.cvp .mark .mono{background:none;color:#000;-webkit-text-fill-color:#000;}
+  body.liquid.pg .hero-dek{color:#333;}
+  body.liquid.cvp .mark{background:#000;}
+  body.liquid.cvp .mark .mono{color:#fff;-webkit-text-fill-color:#fff;}
+  body.liquid.cvp .fact .big{color:#000;}
+  body.liquid.cvp .tag{background:#000;color:#fff;}
+}
