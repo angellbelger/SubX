@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://angellbelger.github.io/Angell-Belger/sitemap.xml

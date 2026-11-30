@@ -14,10 +14,13 @@
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
 
   <!-- Shared Stylesheet (tokens, nav, hero, footer, to-top) -->
   <link href="css/article.css" rel="stylesheet">
+
+  <link rel="preload" as="image" href="img/hero/intro-ab-1536.webp" imagesrcset="img/hero/intro-ab-960.webp 960w, img/hero/intro-ab-1536.webp 1536w" imagesizes="100vw">
+  <link rel="preconnect" href="https://www.youtube-nocookie.com">
 
   <!-- Page-specific: home sections -->
   <style>
@@ -139,35 +142,6 @@
     text-transform:uppercase;color:var(--ink);display:block;margin-bottom:4px;
   }
 
-  /* ---------- software cards ---------- */
-  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
-  .soft{
-    background:var(--paper);border:1px solid var(--line-soft);padding:26px 22px 22px;
-    display:flex;flex-direction:column;text-align:center;transition:border-color .2s ease,transform .2s ease;
-  }
-  .soft:hover{border-color:var(--ink);transform:translateY(-2px);}
-  .soft .ico{
-    width:76px;height:76px;margin:0 auto 16px;border:1px solid var(--line-soft);
-    overflow:hidden;position:relative;background:var(--paper);
-  }
-  .soft .ico .fb{
-    position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
-    font-size:10px;font-weight:800;letter-spacing:.1em;color:var(--line);text-align:center;padding:4px;
-  }
-  .soft .ico img{
-    position:absolute;inset:0;width:100%;height:100%;
-    object-fit:contain;background:var(--paper);
-  }
-  .soft h3{font-size:14px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);}
-  .soft p{
-    margin-top:11px;font-family:var(--serif);font-size:14.5px;line-height:1.6;color:var(--muted);flex:1;
-  }
-  .soft .more{
-    margin-top:18px;padding-top:14px;border-top:1px solid var(--line-soft);
-    font-size:10.5px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--ink);
-  }
-  .soft .more.soon{color:var(--line);}
-
   /* ---------- counters ---------- */
   .counters{
     position:relative;margin-top:72px;background:var(--slate) center/cover no-repeat;
@@ -185,19 +159,6 @@
     margin-top:9px;font-size:10px;font-weight:700;letter-spacing:.2em;
     text-transform:uppercase;color:rgba(255,255,255,.72);
   }
-
-  /* ---------- gallery ---------- */
-  .gal{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
-  .gal figure{margin:0;cursor:zoom-in;border:1px solid var(--line-soft);background:var(--paper);}
-  .gal .ph{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--wash);}
-  .gal .ph img{
-    width:100%;height:100%;object-fit:cover;display:block;
-    filter:grayscale(100%);transition:filter .35s ease,transform .5s ease;
-  }
-  .gal figure:hover .ph img{filter:grayscale(0);transform:scale(1.03);}
-  .gal figcaption{padding:13px 15px;display:flex;justify-content:space-between;gap:12px;align-items:baseline;}
-  .gal .w{font-size:13px;font-weight:700;color:var(--ink);}
-  .gal .d{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);white-space:nowrap;}
 
   .lb{
     position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.92);
@@ -294,7 +255,7 @@
 
   /* ---------- responsive ---------- */
   @media (max-width:900px){
-    .grid3,.gal,.posts{grid-template-columns:repeat(2,1fr);}
+    .posts{grid-template-columns:repeat(2,1fr);}
     .about{grid-template-columns:1fr;}
     .about .photo{border-right:0;border-bottom:1px solid var(--line);flex-direction:row;gap:22px;}
     .about .photo .shotbox{width:130px;flex:0 0 130px;aspect-ratio:3/4;}
@@ -307,7 +268,7 @@
     .contact .side-pad + .side-pad{border-left:0;border-top:1px solid var(--line);}
   }
   @media (max-width:640px){
-    .grid3,.gal,.posts,.sdg{grid-template-columns:1fr;}
+    .posts,.sdg{grid-template-columns:1fr;}
     .band{padding:52px 16px 0;}
     .hero.home{min-height:76vh;padding:120px 0 70px;}
     .about .photo{flex-direction:column;}
@@ -319,13 +280,24 @@
     .hero.home .hero-dek{min-height:9em;}
   }
   </style>
+
+  <!-- Liquid visual system (dark, glass, parallax) -->
+  <link href="css/liquid.css" rel="stylesheet">
 </head>
 
-<body id="page-top">
+<body id="page-top" class="liquid">
+
+<!-- parallax background stage -->
+<div class="stage" aria-hidden="true">
+  <div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+  <div class="grid"></div>
+  <div class="dust"></div>
+  <div class="vignette"></div>
+</div>
 
 <!--/ Nav Start /-->
 <nav class="nav-b" id="mainNav">
-  <div class="nav-inner">
+  <div class="nav-inner glass">
     <a class="nav-brand of" href="#page-top">Angell Belger</a>
     <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" id="navToggle">
       <span></span><span></span><span></span>
@@ -343,21 +315,25 @@
 <!--/ Nav End /-->
 
 <!--/ Hero Start /-->
-<header id="home" class="hero home" style="background-image:url(img/intro-ab.png)">
+<header id="home" class="hero home">
+  <div class="hero-media" aria-hidden="true">
+    <img src="img/hero/intro-ab-1536.webp" srcset="img/hero/intro-ab-960.webp 960w, img/hero/intro-ab-1536.webp 1536w" sizes="100vw" alt="" fetchpriority="high" decoding="async" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='img/intro-ab.png'">
+  </div>
   <div class="hero-inner">
+    <span class="hero-kicker glass"><i></i>Software Engineering &middot; Public Security</span>
     <h1 class="hero-title">The Legend of the Hero</h1>
     <p class="hero-dek" id="dek"><span id="typed">This project summarises my journey as a Software Engineer, Law Enforcement Officer, and member of the Intelligence Department. The visuals are AI-generated to preserve privacy and avoid copyright restrictions, while remaining faithful to the events described. Everything presented here is canon.</span><span class="caret" id="caret" hidden></span></p>
-    <div class="hero-rule"></div>
   </div>
+  <span class="scroll-cue" aria-hidden="true"></span>
 </header>
 <!--/ Hero End /-->
 
 <!--/ About Start /-->
 <section id="about" class="band">
-  <div class="panel about">
+  <div class="panel about rv">
     <div class="photo">
       <div class="shotbox">
-        <img src="img/angell.jpg" alt="Angell Bëlger" onerror="this.remove()">
+        <img src="img/angell.jpg" alt="Angell Bëlger" loading="lazy" decoding="async" onerror="this.remove()">
       </div>
       <div class="facts">
         <p><span>Name</span>Angell Bëlger</p>
@@ -384,53 +360,74 @@
 
 <!--/ Softwares Start /-->
 <section id="service" class="band">
-  <div class="band-h">
-    <h2>Softwares</h2>
-    <p>Some software developed</p>
-    <i></i>
+  <div class="band-h rv">
+    <div><span class="idx">01 — Softwares</span><h2>Softwares</h2></div>
+    <p>Some software developed.<span class="hover-hint"> Hover a project to preview it.</span></p>
   </div>
 
-  <div class="grid3">
+  <!-- Hover previews: add data-video="video/name.webm, video/name.mp4" to any tile
+       (muted, looping, ~6–10 s, ≤ 2 MB) — it takes priority over data-yt / data-frames. -->
+  <div class="sw">
 
-    <a class="soft" href="softwares/daria.html">
-      <span class="ico"><span class="fb">DARIA</span><img src="img/logos/daria.png" alt="D.A.R.I.A" onerror="this.remove()"></span>
-      <h3>D.A.R.I.A</h3>
-      <p><strong>D</strong>igital <strong>A</strong>ssistant for <strong>R</strong>apid <strong>I</strong>nvestigation &amp;
-        <strong>A</strong>nalysis — software developed to assist in the analysis of police reports with artificial
-        intelligence.</p>
-      <span class="more soon">Coming soon</span>
+    <a class="tile lg rv" href="softwares/data-criminis.html" data-yt="rKOQ99Mgm-U">
+      <div class="media">
+        <div class="mark"><img src="img/logos/dc.png" alt="Data-Criminis" loading="lazy" decoding="async" onerror="this.remove()"></div>
+      </div>
+      <span class="shade"></span><span class="shade-h"></span>
+      <span class="live" aria-hidden="true"><i></i>Preview</span>
+      <div class="cap">
+        <div><h3>Data-Criminis</h3><span class="desc">Intranet developed to help our agents who, supported by police powers, register the <strong>Police Report</strong> in our system, where reports are linked to other databases.</span></div>
+        <span class="go glass" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+      </div>
     </a>
 
-    <a class="soft" href="softwares/data-criminis.html">
-      <span class="ico"><span class="fb">DC</span><img src="img/logos/dc.png" alt="Data-Criminis" onerror="this.remove()"></span>
-      <h3>Data-Criminis</h3>
-      <p>Intranet developed to help our agents who, supported by police powers, register the <strong>Police Report</strong>
-        in our system, where reports are linked to other databases.</p>
-      <span class="more">See more</span>
+    <a class="tile lg rv" href="softwares/government.html" data-frames="img/screen/aa.webp, img/screen/ab.webp, img/screen/ac.webp">
+      <div class="media">
+        <img class="thumb" src="img/screen/aa.webp" alt="SEGMUC — official website" loading="lazy" decoding="async">
+      </div>
+      <span class="shade"></span><span class="shade-h"></span>
+      <span class="live" aria-hidden="true"><i></i>Preview</span>
+      <div class="cap">
+        <div><h3>Government</h3><span class="desc">Official website of the municipal public security department, centralising information for the population and for the agents who serve it.</span></div>
+        <span class="go glass" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+      </div>
     </a>
 
-    <a class="soft" href="softwares/government.html">
-      <span class="ico"><span class="fb">SEGMUC</span><img src="img/logos/segmuc.png" alt="SEGMUC" onerror="this.remove()"></span>
-      <h3>Government</h3>
-      <p>Official website of the municipal public security department, centralising information for the population and
-        for the agents who serve it.</p>
-      <span class="more">See more</span>
+    <a class="tile  rv" href="softwares/gpa_calculator.html" data-frames="img/screen/ba.webp, img/screen/bb.webp">
+      <div class="media">
+        <img class="thumb" src="img/screen/ba.webp" alt="GPA Calculator" loading="lazy" decoding="async">
+      </div>
+      <span class="shade"></span><span class="shade-h"></span>
+      <span class="live" aria-hidden="true"><i></i>Preview</span>
+      <div class="cap">
+        <div><h3>GPA Calculator</h3><span class="desc">Converts grades from the Brazilian 0–10 scale to the international 0–4 format, giving students a reliable reading of their GPA.</span></div>
+        <span class="go glass" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+      </div>
     </a>
 
-    <a class="soft" href="softwares/gpa_calculator.html">
-      <span class="ico"><span class="fb">GPA</span><img src="img/logos/gpa.png" alt="GPA Calculator" onerror="this.remove()"></span>
-      <h3>GPA Calculator</h3>
-      <p>Converts grades from the Brazilian 0–10 scale to the international 0–4 format, giving students a reliable
-        reading of their GPA.</p>
-      <span class="more">See more</span>
+    <a class="tile  rv" href="softwares/code_generator.html">
+      <div class="media">
+        <div class="mark"><img src="img/logos/code_generator_02.png" alt="Code Generator" loading="lazy" decoding="async" onerror="this.remove()"></div>
+      </div>
+      <span class="shade"></span><span class="shade-h"></span>
+      <span class="live" aria-hidden="true"><i></i>Preview</span>
+      <div class="cap">
+        <div><h3>Code Generator</h3><span class="desc">Written in Python to generate QR codes — used to construct the functional identities of members of the SUSP, Brazil's Unified Public Security System.</span></div>
+        <span class="go glass" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+      </div>
     </a>
 
-    <a class="soft" href="softwares/code_generator.html">
-      <span class="ico"><span class="fb">QR</span><img src="img/logos/code_generator_02.png" alt="Code Generator" onerror="this.remove()"></span>
-      <h3>Code Generator</h3>
-      <p>Written in Python to generate QR codes — used to construct the functional identities of members of the SUSP,
-        Brazil's Unified Public Security System.</p>
-      <span class="more">See more</span>
+    <a class="tile  rv" href="softwares/daria.html">
+      <div class="media">
+        <div class="mark"><img src="img/logos/daria.png" alt="D.A.R.I.A" loading="lazy" decoding="async" onerror="this.remove()"></div>
+      </div>
+      <span class="shade"></span><span class="shade-h"></span>
+      <span class="tag glass">Coming soon</span>
+      <span class="live" aria-hidden="true"><i></i>Preview</span>
+      <div class="cap">
+        <div><h3>D.A.R.I.A</h3><span class="desc"><strong>D</strong>igital <strong>A</strong>ssistant for <strong>R</strong>apid <strong>I</strong>nvestigation &amp; <strong>A</strong>nalysis — software developed to assist in the analysis of police reports with artificial intelligence.</span></div>
+        <span class="go glass" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+      </div>
     </a>
 
   </div>
@@ -438,8 +435,9 @@
 <!--/ Softwares End /-->
 
 <!--/ Counters Start /-->
-<div class="counters" style="background-image:url(img/ab2.jpg)">
-  <div class="in">
+<div class="counters plx">
+  <div class="plx-img" aria-hidden="true"><img src="img/ab2.jpg" alt="" loading="lazy" decoding="async"></div>
+  <div class="in glass rv">
     <div class="c"><div class="n" data-to="6">6</div><div class="t">Works completed</div></div>
     <div class="c"><div class="n" data-to="5">5</div><div class="t">Years of experience</div></div>
     <div class="c"><div class="n" data-to="55">55</div><div class="t">Total clients</div></div>
@@ -450,44 +448,44 @@
 
 <!--/ Portfolio Start /-->
 <section id="work" class="band">
-  <div class="band-h">
-    <h2>Portfolio</h2>
+  <div class="band-h rv">
+    <div><span class="idx">02 — Portfolio</span><h2>Portfolio</h2></div>
     <p>Photographs from moments during work</p>
-    <i></i>
   </div>
 
   <div class="gal" id="gal">
     <figure data-src="img/sd-01.jpg" data-cap="Big Operation — 9 June 2022">
-      <div class="ph"><img src="img/sd-01.jpg" alt="Big Operation" onerror="this.remove()"></div>
-      <figcaption><span class="w">Big Operation</span><span class="d">9 Jun 2022</span></figcaption>
+      <div class="ph"><img src="img/sd-01.jpg" alt="Big Operation" loading="lazy" decoding="async" onerror="this.remove()"></div>
+      <figcaption><span class="glass-cap glass"><span class="w">Big Operation</span><span class="d">9 Jun 2022</span></span></figcaption>
     </figure>
     <figure data-src="img/sd-02.jpg" data-cap="Police Report — 10 April 2023">
-      <div class="ph"><img src="img/sd-02.jpg" alt="Police Report" onerror="this.remove()"></div>
-      <figcaption><span class="w">Police Report</span><span class="d">10 Apr 2023</span></figcaption>
+      <div class="ph"><img src="img/sd-02.jpg" alt="Police Report" loading="lazy" decoding="async" onerror="this.remove()"></div>
+      <figcaption><span class="glass-cap glass"><span class="w">Police Report</span><span class="d">10 Apr 2023</span></span></figcaption>
     </figure>
     <figure data-src="img/sd-03.jpg" data-cap="Far from Home — 28 July 2022">
-      <div class="ph"><img src="img/sd-03.jpg" alt="Far from home" onerror="this.remove()"></div>
-      <figcaption><span class="w">Far from Home</span><span class="d">28 Jul 2022</span></figcaption>
+      <div class="ph"><img src="img/sd-03.jpg" alt="Far from home" loading="lazy" decoding="async" onerror="this.remove()"></div>
+      <figcaption><span class="glass-cap glass"><span class="w">Far from Home</span><span class="d">28 Jul 2022</span></span></figcaption>
     </figure>
     <figure data-src="img/sd-04.jpg" data-cap="Division of Intelligence — 28 July 2023">
-      <div class="ph"><img src="img/sd-04.jpg" alt="Division of Intelligence" onerror="this.remove()"></div>
-      <figcaption><span class="w">Division of Intelligence</span><span class="d">28 Jul 2023</span></figcaption>
+      <div class="ph"><img src="img/sd-04.jpg" alt="Division of Intelligence" loading="lazy" decoding="async" onerror="this.remove()"></div>
+      <figcaption><span class="glass-cap glass"><span class="w">Division of Intelligence</span><span class="d">28 Jul 2023</span></span></figcaption>
     </figure>
     <figure data-src="img/sd-05.jpg" data-cap="Police Dog — 23 March 2023">
-      <div class="ph"><img src="img/sd-05.jpg" alt="Police Dog" onerror="this.remove()"></div>
-      <figcaption><span class="w">Police Dog</span><span class="d">23 Mar 2023</span></figcaption>
+      <div class="ph"><img src="img/sd-05.jpg" alt="Police Dog" loading="lazy" decoding="async" onerror="this.remove()"></div>
+      <figcaption><span class="glass-cap glass"><span class="w">Police Dog</span><span class="d">23 Mar 2023</span></span></figcaption>
     </figure>
     <figure data-src="img/sd-06.jpg" data-cap="Artifacts — 10 April 2023">
-      <div class="ph"><img src="img/sd-06.jpg" alt="Artifacts" onerror="this.remove()"></div>
-      <figcaption><span class="w">Artifacts</span><span class="d">10 Apr 2023</span></figcaption>
+      <div class="ph"><img src="img/sd-06.jpg" alt="Artifacts" loading="lazy" decoding="async" onerror="this.remove()"></div>
+      <figcaption><span class="glass-cap glass"><span class="w">Artifacts</span><span class="d">10 Apr 2023</span></span></figcaption>
     </figure>
   </div>
 </section>
 <!--/ Portfolio End /-->
 
 <!--/ Quotes Start /-->
-<div class="quotes" style="background-image:url(img/bg-cwb.jpg)">
-  <div class="in">
+<div class="quotes plx">
+  <div class="plx-img" aria-hidden="true"><img src="img/bg-cwb.jpg" alt="" loading="lazy" decoding="async"></div>
+  <div class="in rv">
     <div class="q">
       <p>“When people ask me what he does, I just say: what you and I cannot do.”</p>
       <div class="who">
@@ -508,17 +506,16 @@
 
 <!--/ Deduction Start /-->
 <section id="blog" class="band">
-  <div class="band-h">
-    <h2>Investigations &amp; Articles</h2>
+  <div class="band-h rv">
+    <div><span class="idx">03 — Deduction</span><h2>Investigations &amp; Articles</h2></div>
     <p>Storytelling of moments that describe a little about me in a different context — real events, told with images
       generated by artificial intelligence.</p>
-    <i></i>
   </div>
 
   <div class="posts">
 
-    <a class="post" href="pages/imitation_game.html">
-      <div class="ph"><img src="img/work-7.jpg" alt="" onerror="this.remove()"></div>
+    <a class="post rv" href="pages/imitation_game.html">
+      <div class="ph"><img src="img/work-7.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></div>
       <div class="bd">
         <span class="cat">Article</span>
         <h3>The Imitation Game in Police Intelligence Systems</h3>
@@ -530,8 +527,8 @@
       </div>
     </a>
 
-    <a class="post" href="pages/dark_day.html">
-      <div class="ph"><img src="img/work-1.2.png" alt="" onerror="this.remove()"></div>
+    <a class="post rv" href="pages/dark_day.html">
+      <div class="ph"><img src="img/work-1.2.png" alt="" loading="lazy" decoding="async" onerror="this.remove()"></div>
       <div class="bd">
         <span class="cat">Law Enforcement</span>
         <h3>Dark Day</h3>
@@ -543,8 +540,8 @@
       </div>
     </a>
 
-    <a class="post" href="pages/mind_palace.html">
-      <div class="ph"><img src="img/work-2.2.png" alt="" onerror="this.remove()"></div>
+    <a class="post rv" href="pages/mind_palace.html">
+      <div class="ph"><img src="img/work-2.2.png" alt="" loading="lazy" decoding="async" onerror="this.remove()"></div>
       <div class="bd">
         <span class="cat">Science of Deduction</span>
         <h3>Mind Palace</h3>
@@ -556,8 +553,8 @@
       </div>
     </a>
 
-    <a class="post" href="pages/celestial_body.html">
-      <div class="ph"><img src="img/work-3.2.png" alt="" onerror="this.remove()"></div>
+    <a class="post rv" href="pages/celestial_body.html">
+      <div class="ph"><img src="img/work-3.2.png" alt="" loading="lazy" decoding="async" onerror="this.remove()"></div>
       <div class="bd">
         <span class="cat">Science of Deduction</span>
         <h3>The Woman</h3>
@@ -569,8 +566,8 @@
       </div>
     </a>
 
-    <a class="post" href="pages/taxi.html">
-      <div class="ph"><img src="img/work-4.2.jpg" alt="" onerror="this.remove()"></div>
+    <a class="post rv" href="pages/taxi.html">
+      <div class="ph"><img src="img/work-4.2.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></div>
       <div class="bd">
         <span class="cat">Science of Deduction</span>
         <h3>Bluff in the Taxi</h3>
@@ -582,8 +579,8 @@
       </div>
     </a>
 
-    <a class="post" href="pages/lies.html">
-      <div class="ph"><img src="img/work-5.3.png" alt="" onerror="this.remove()"></div>
+    <a class="post rv" href="pages/lies.html">
+      <div class="ph"><img src="img/work-5.3.png" alt="" loading="lazy" decoding="async" onerror="this.remove()"></div>
       <div class="bd">
         <span class="cat">Science of Deduction</span>
         <h3>Do Not Believe Her Lies</h3>
@@ -595,8 +592,8 @@
       </div>
     </a>
 
-    <a class="post" href="pages/daddy.html">
-      <div class="ph"><img src="img/work-4.2.jpg" alt="" onerror="this.remove()"></div>
+    <a class="post rv" href="pages/daddy.html">
+      <div class="ph"><img src="img/work-4.2.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></div>
       <div class="bd">
         <span class="cat">Personal Story</span>
         <h3>Daddy's Little Angel</h3>
@@ -608,8 +605,8 @@
       </div>
     </a>
 
-    <a class="post soon" href="pages/the_eye.html">
-      <div class="ph"><img src="img/work-6.0.png" alt="" onerror="this.remove()"></div>
+    <a class="post soon rv" href="pages/the_eye.html">
+      <div class="ph"><img src="img/work-6.0.png" alt="" loading="lazy" decoding="async" onerror="this.remove()"></div>
       <div class="bd">
         <span class="cat">Science of Deduction</span>
         <h3>The Eye</h3>
@@ -627,9 +624,8 @@
 
 <!--/ SDGs Start /-->
 <section id="sdg" class="band">
-  <div class="band-h">
-    <h2>Expertise Related to UN Sustainable Development Goals</h2>
-    <i></i>
+  <div class="band-h rv">
+    <div><span class="idx">04 — Impact</span><h2>Expertise Related to UN Sustainable Development Goals</h2></div>
   </div>
 
   <p class="sdg-lead">
@@ -638,7 +634,7 @@
     to end poverty, protect the planet and ensure prosperity for all. My work relates to the following goals:
   </p>
 
-  <div class="sdg">
+  <div class="sdg rv">
 
     <div class="g" style="--c:#E5243B">
       <span class="sq"><span class="num">1</span><img src="img/sdg/sdg-01.png" alt="" onerror="this.remove()"></span>
@@ -681,9 +677,10 @@
 <!--/ SDGs End /-->
 
 <!--/ Contact + Footer Start /-->
-<div class="contact-band" style="background-image:url(img/cambridge-university.jpeg)">
+<div class="contact-band plx">
+  <div class="plx-img" aria-hidden="true"><img src="img/bg/cambridge-1920.webp" srcset="img/bg/cambridge-1280.webp 1280w, img/bg/cambridge-1920.webp 1920w" sizes="100vw" alt="" loading="lazy" decoding="async"></div>
   <div class="in">
-    <div id="contact" class="panel contact">
+    <div id="contact" class="panel contact glass rv">
 
       <div class="side-pad">
         <h3>Send Me a Message</h3>
@@ -719,17 +716,17 @@
 <!--/ Contact + Footer End /-->
 
 <div class="lb" id="lb">
-  <span class="x" id="lbx">&times;</span>
+  <span class="x glass" id="lbx" role="button" aria-label="Close">&times;</span>
   <img id="lbimg" src="" alt="">
   <div class="cap" id="lbcap"></div>
 </div>
 
-<a href="#page-top" class="to-top" id="toTop" aria-label="Back to top">
+<a href="#page-top" class="to-top glass" id="toTop" aria-label="Back to top">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 15l6-6 6 6"/></svg>
 </a>
 
-<!-- shared: nav toggle + back to top -->
-<script src="js/article.js"></script>
+<!-- liquid: parallax, glass, software previews, nav toggle, back to top -->
+<script src="js/liquid.js" defer></script>
 
 <!-- page-specific: lightbox, counters, scroll-spy -->
 <script>
