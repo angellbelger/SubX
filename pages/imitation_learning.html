@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Imitation Learning — Angell Bëlger</title>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <meta content="Teaching machines to understand the world through human observation — upcoming research at the University of Galway with Project Aria Gen 2 glasses, imitation learning and autonomous drones." name="description">
+  <meta content="imitation learning, Project Aria, Aria Gen 2, egocentric data, autonomous drones, University of Galway, Angell Belger" name="keywords">
+
+  <!-- Favicons -->
+  <link href="../img/favicon.ico" rel="icon">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+
+  <!-- Base + Liquid visual system -->
+  <link href="../css/article.css" rel="stylesheet">
+  <link href="../css/liquid.css" rel="stylesheet">
+  <link href="../css/liquid-pages.css" rel="stylesheet">
+  <link href="../css/imitation.css" rel="stylesheet">
+
+  <link rel="modulepreload" href="../lib/three/three.module.min.js">
+  <script type="importmap">
+    { "imports": { "three": "../lib/three/three.module.min.js" } }
+  </script>
+</head>
+
+<body id="page-top" class="liquid pg il">
+
+<!-- parallax background stage -->
+<div class="stage" aria-hidden="true">
+  <div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+  <div class="grid"></div>
+  <div class="dust"></div>
+  <div class="vignette"></div>
+</div>
+
+<!-- 3D scene: one fixed canvas, driven by scroll -->
+<canvas id="aria-canvas" aria-hidden="true"></canvas>
+<svg id="callout-lines" aria-hidden="true"></svg>
+<div id="callout-labels" aria-hidden="true"></div>
+
+<div class="progress"><i id="bar"></i></div>
+
+<!--/ Nav Start /-->
+<nav class="nav-b" id="mainNav">
+  <div class="nav-inner glass">
+    <a class="nav-brand" href="../index.html">Angell Bëlger</a>
+    <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" id="navToggle">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="../cv.html">CV</a></li>
+      <li><a href="#intro" class="active">Research</a></li>
+      <li><a href="../index.html#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+<!--/ Nav End /-->
+
+<main class="il-main">
+
+  <!-- ============ 1 · INTRODUCTION ============ -->
+  <section id="intro" class="il-intro">
+    <div class="il-wrap">
+      <span class="kicker">Upcoming research &nbsp;·&nbsp; University of Galway</span>
+      <h1 class="il-title">Imitation<br>Learning</h1>
+      <p class="il-sub">Teaching machines to understand the world through human observation.</p>
+      <p class="il-meta"><span>Project Aria Gen 2</span><span>Egocentric data</span><span>Autonomous drones</span></p>
+    </div>
+    <span class="il-cue" aria-hidden="true"><i></i>Scroll to assemble</span>
+  </section>
+
+  <!-- ============ 2 · THE HARDWARE (exploded view) ============ -->
+  <section id="hardware" class="scrolly" aria-labelledby="hw-h">
+    <div class="sticky">
+      <div class="il-col left">
+        <span class="il-idx">01 — The hardware</span>
+        <h2 id="hw-h">A research instrument you wear.</h2>
+        <p class="il-lead">
+          Project Aria is Meta’s research programme for egocentric — first-person — AI. Its glasses carry no display: they are a sensor platform that records what the wearer sees, hears and does, so researchers can study how people move through and act on the world.
+        </p>
+
+        <div class="hw-steps" aria-live="polite">
+          <div class="hw-step" data-hw-step="0"><b>Frame &amp; lenses</b><p>About 75 g, eight size variants and foldable arms — built to be worn for real, all-day activity.</p></div>
+          <div class="hw-step" data-hw-step="1"><b>Four computer-vision cameras</b><p>Global-shutter, 119° × 119° each. The front pair forms a stereo rig whose overlap allows depth reconstruction and 6DoF tracking.</p></div>
+          <div class="hw-step" data-hw-step="2"><b>RGB camera</b><p>12 MP, 133° × 99°: the wearer’s point of view, the closest thing to “what I saw”.</p></div>
+          <div class="hw-step" data-hw-step="3"><b>Eye tracking</b><p>Two infrared cameras, one per eye, lit by 8 IR LEDs each. Gaze can be estimated on the device at up to 90 Hz.</p></div>
+          <div class="hw-step" data-hw-step="4"><b>Nosepad sensors</b><p>A PPG sensor for heart rate and a contact microphone, both integrated in the nosepad.</p></div>
+          <div class="hw-step" data-hw-step="5"><b>Seven spatial microphones</b><p>Audio up to 48 kHz per channel, for sound in its spatial context.</p></div>
+          <div class="hw-step" data-hw-step="6"><b>Electronics</b><p>A custom low-power coprocessor runs hand tracking, eye tracking and 6DoF localisation on the device, with two IMUs, barometer, magnetometer, GNSS, Wi-Fi 6E and Bluetooth 5.3.</p></div>
+          <div class="hw-step" data-hw-step="7"><b>Power &amp; audio</b><p>A lithium-ion battery for 6–8 hours of continuous recording, and two force-cancelling speakers.</p></div>
+          <div class="hw-step" data-hw-step="8"><b>Closing the arms</b><p>Every stream is time-aligned on one device — the foundation for learning from what a person actually did.</p></div>
+          <div class="hw-step" data-hw-step="9"><b>Aria Gen 2</b><p>Cameras, eye tracking, audio, motion and location sensing in the shape of ordinary glasses.</p></div>
+        </div>
+
+        <div class="hw-meter" aria-hidden="true"><i id="hw-meter"></i></div>
+        <p class="il-note">Schematic 3D model built from Meta’s published specifications. Component counts and specs are documented; positions on the frame are approximate.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 3 · FROM HUMAN OBSERVATION TO DATA ============ -->
+  <section id="capture" class="scrolly" aria-labelledby="cap-h">
+    <div class="sticky">
+      <div class="il-col right">
+        <span class="il-idx">02 — From observation to data</span>
+        <h2 id="cap-h">What a person does becomes something a machine can read.</h2>
+
+        <ol class="pipe" aria-label="Pipeline">
+          <li data-cap-step><span>Human action</span></li>
+          <li data-cap-step><span>Data capture</span></li>
+          <li data-cap-step><span>Observation</span></li>
+          <li data-cap-step><span>Dataset</span></li>
+          <li data-cap-step><span>AI training</span></li>
+        </ol>
+
+        <div class="cap-panels">
+          <div class="cap-p"><p>A person performs a real task — an inspection, a repair, a route through a building — the way they normally would. Nothing is staged for the camera.</p></div>
+          <div class="cap-p"><p>The glasses record synchronised streams: first-person video, stereo images, eye gaze, audio, head motion and location — all on one clock.</p></div>
+          <div class="cap-p">
+            <p>From the wearer’s point of view, a recording can reveal:</p>
+            <ul class="obs">
+              <li><b>Movement</b>head and body trajectory in 3D</li>
+              <li><b>Object interactions</b>what is touched, picked up, used</li>
+              <li><b>Environment</b>the context around the task</li>
+              <li><b>Task execution</b>how the work is actually done</li>
+              <li><b>Sequences</b>the order of actions and decisions</li>
+              <li><b>Spatial understanding</b>where things are, and where attention goes</li>
+            </ul>
+          </div>
+          <div class="cap-p"><p>Raw recordings are not yet training data. They must be time-aligned, processed — trajectories, hand and eye tracking — segmented, annotated with what is happening, cleaned and reviewed for privacy.</p></div>
+          <div class="cap-p"><p>Only then do they become a dataset a model can learn from: examples that pair <em>what was observed</em> with <em>what was done next</em>.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 4 · IMITATION LEARNING ============ -->
+  <section id="imitation" class="il-flow" aria-labelledby="imi-h">
+    <div class="il-wrap narrow">
+      <span class="il-idx rv">03 — Imitation learning</span>
+      <h2 id="imi-h" class="rv">Learning a task by watching it done.</h2>
+      <p class="il-lead rv">
+        Imitation learning trains a system from demonstrations: instead of writing every rule by hand, or letting an agent discover a task through long trial and error, we show it how an expert performs the task. The model learns a <em>policy</em> — a mapping from what it observes to what it should do next.
+      </p>
+    </div>
+
+    <figure class="loop rv" aria-label="Demonstration, data, learning, prediction, action">
+      <svg viewBox="0 0 1000 240" role="img">
+        <defs>
+          <linearGradient id="lg" x1="0" x2="1"><stop offset="0" stop-color="#8fd3ff"/><stop offset="1" stop-color="#a59bff"/></linearGradient>
+          <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8fd3ff"/></marker>
+        </defs>
+        <path class="flow" d="M150 92 H850" stroke="url(#lg)"/>
+        <path class="back" d="M850 128 C 850 210, 150 210, 150 128" marker-end="url(#ah)"/>
+        <g class="nodes">
+          <g transform="translate(100,92)"><circle r="44"/><text y="5">Demonstration</text></g>
+          <g transform="translate(300,92)"><circle r="44"/><text y="5">Data</text></g>
+          <g transform="translate(500,92)"><circle r="44" class="hot"/><text y="5">Learning</text></g>
+          <g transform="translate(700,92)"><circle r="44"/><text y="5">Prediction</text></g>
+          <g transform="translate(900,92)"><circle r="44"/><text y="5">Action</text></g>
+        </g>
+        <text class="lbl" x="500" y="226">new observations → the loop continues</text>
+      </svg>
+      <ol class="loop-list">
+        <li>Demonstration</li><li>Data</li><li>Learning</li><li>Prediction</li><li>Action</li><li class="lp">↺ new observations</li>
+      </ol>
+    </figure>
+
+    <div class="il-wrap">
+      <div class="cards">
+        <article class="card glass rv">
+          <span class="il-idx">Behavioural cloning</span>
+          <p>Supervised learning on observation–action pairs: given this situation, the expert did this. Simple and data-efficient, but small errors can compound when the agent drifts into situations the expert never showed.</p>
+        </article>
+        <article class="card glass rv">
+          <span class="il-idx">Inverse reinforcement learning</span>
+          <p>Instead of copying actions, infer the goal — the reward — that best explains the expert’s behaviour, then learn a policy that pursues it.</p>
+        </article>
+        <article class="card glass rv">
+          <span class="il-idx">Interactive correction</span>
+          <p>Methods such as DAgger let the learner act, then ask the expert what they would have done, gathering data exactly where the policy is weakest.</p>
+        </article>
+      </div>
+      <p class="gap rv"><b>The embodiment gap.</b> A person’s hands and eyes are not a drone’s rotors and camera. First-person human data does not hand a drone its controls; it tells a model <em>what matters, where to look and in what order</em> — knowledge that must be translated into a robot’s own actions.</p>
+    </div>
+  </section>
+
+  <!-- ============ 5 · AUTONOMOUS DRONES ============ -->
+  <section id="drones" class="scrolly" aria-labelledby="dr-h">
+    <div class="sticky">
+      <div class="il-col bottom">
+        <span class="il-idx">04 — Autonomous drones</span>
+        <h2 id="dr-h">From a human demonstration to an autonomous behaviour.</h2>
+        <div class="dr-steps" aria-live="polite">
+          <div class="dr-step" data-dr-step><span class="tag2 cap">Data collection</span><p><b>A human performs a task.</b> An experienced inspector examines a structure, deciding where to look and what to check.</p></div>
+          <div class="dr-step" data-dr-step><span class="tag2 cap">Data collection</span><p><b>The glasses capture the experience.</b> Video, gaze and motion record not only what was seen, but where attention went and in what order.</p></div>
+          <div class="dr-step" data-dr-step><span class="tag2 res">Research concept</span><p><b>AI learns from the demonstration.</b> Models trained on these recordings learn inspection priorities, routes and sequences — the parts of expertise that are hard to write down as rules.</p></div>
+          <div class="dr-step" data-dr-step><span class="tag2 fut">Potential application</span>
+            <p><b>An autonomous drone applies the learned behaviour</b> — in time, and after careful validation:</p>
+            <ul class="apps">
+              <li>Navigation through complex environments</li>
+              <li>Recognising objects and surroundings</li>
+              <li>Understanding sequences of actions</li>
+              <li>Learning inspection procedures</li>
+              <li>Assisting infrastructure inspections</li>
+              <li>Adapting where hand-written rules fall short</li>
+            </ul>
+          </div>
+        </div>
+        <p class="il-note">Project Aria does not control drones. The glasses are used to collect human data; drone autonomy is the long-term application this research explores.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 6 · THE RESEARCH VISION ============ -->
+  <section id="vision" class="il-vision" aria-labelledby="vis-h">
+    <div class="il-wrap">
+      <span class="il-idx rv">05 — The research vision</span>
+      <h2 id="vis-h" class="vis-title rv">Observe.<br>Learn.<br>Replicate.</h2>
+      <p class="vis-sub rv">From human experience to machine intelligence.</p>
+    </div>
+  </section>
+
+  <section class="il-about" aria-labelledby="ab-h">
+    <div class="il-wrap narrow">
+      <div class="about-card glass rv">
+        <h3 id="ab-h" class="il-idx">The research</h3>
+        <p>
+          At the University of Galway, Angell Bëlger will study how expert human attention can inform autonomous inspection: capturing egocentric gaze and attention data from human inspectors with Aria Gen 2 glasses, and investigating how imitation learning can turn those demonstrations into inspection priorities and routes for autonomous drones.
+        </p>
+        <p class="small">The work is upcoming. This page describes its concept and methods, not results.</p>
+        <div class="cta-row">
+          <a class="btn-ink" href="../cv.html">Curriculum vitae</a>
+          <a class="btn-line" href="../index.html#contact">Get in touch</a>
+        </div>
+      </div>
+
+      <div class="sources rv">
+        <h3 class="il-idx">Sources</h3>
+        <ul>
+          <li><a href="https://www.projectaria.com/" target="_blank" rel="noopener">Project Aria — Meta</a></li>
+          <li><a href="https://www.projectaria.com/glasses/" target="_blank" rel="noopener">Aria glasses — Gen 1 and Gen 2</a></li>
+          <li><a href="https://facebookresearch.github.io/projectaria_tools/gen2/technical-specs/device/hardware" target="_blank" rel="noopener">Aria Gen 2 hardware specification — Project Aria Tools</a></li>
+          <li><a href="https://www.meta.com/blog/aria-gen-2-research-glasses-under-the-hood-reality-labs/" target="_blank" rel="noopener">Inside Aria Gen 2 — Meta</a></li>
+        </ul>
+        <p class="small">Project Aria and Aria are Meta research products. This page is an independent academic visualisation; the 3D model is a schematic, not official design data.</p>
+      </div>
+    </div>
+  </section>
+
+  <noscript><p class="il-note center">The interactive 3D view needs JavaScript. The text above describes every stage.</p></noscript>
+</main>
+
+<!--/ Footer Start /-->
+<footer class="foot">
+  <p>&copy; 2026 <strong>Belger Company LTDA</strong>. All rights related to images and texts on this website reserved.</p>
+  <div class="credits">Designed by Angell Bëlger</div>
+</footer>
+<!--/ Footer End /-->
+
+<a href="#page-top" class="to-top glass" id="toTop" aria-label="Back to top">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 15l6-6 6 6"/></svg>
+</a>
+
+<script src="../js/liquid.js" defer></script>
+<script type="module" src="../js/imitation.js"></script>
+
+</body>
+</html>

@@ -97,7 +97,7 @@ body.liquid.pg .read-time{border-radius:999px;border-color:var(--line-soft);padd
 
 /* wordmark — same blackletter as the home page */
 body.liquid.pg .nav-brand{
-  font-family:'UnifrakturMaguntia','Old English Text MT',serif;font-weight:400;
+  font-family:'tesla',serif;font-weight:400;
   font-size:22px;letter-spacing:0;text-transform:none;line-height:1;color:var(--ink);
 }
 
@@ -280,3 +280,8 @@ body.liquid.cvp .refs{font-family:var(--mono);font-size:10px;border-top-color:va
   body.liquid.cvp .fact .big{color:#000;}
   body.liquid.cvp .tag{background:#000;color:#fff;}
 }
+
+/* buttons inside prose keep their own colours (prose links are white) */
+body.liquid.pg .prose a.btn-ink{color:#07080b;border-bottom:1px solid var(--ink);}
+body.liquid.pg .prose a.btn-ink:hover{color:var(--ink);background:transparent;}
+body.liquid.pg .prose a.btn-line{color:var(--ink);}

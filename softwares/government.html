@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <title>Government — Angell Bëlger</title>
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
-  <meta content="Official website of the municipal public security department, centralising information for the population and for the agents who serve it." name="description">
+  <meta content="The official website of Altamira’s Municipal Secretariat of Public Security — its institutions, services, legislation and systems, in one place." name="description">
 
   <!-- Favicons -->
   <link href="../img/favicon.png" rel="icon">
@@ -20,6 +20,78 @@
   <!-- Liquid visual system -->
   <link href="../css/liquid.css" rel="stylesheet">
   <link href="../css/liquid-pages.css" rel="stylesheet">
+  <!-- Page-specific: editorial photo compositions -->
+  <style>
+    body.liquid.pg .hero.proj{min-height:0;padding-bottom:56px;}
+    /* full-bleed opening photograph; the reading sheet overlaps its lower edge */
+    .gv-band{position:relative;margin:0;height:clamp(340px,62vh,680px);overflow:hidden;background:#000;}
+    .gv-band img{width:100%;height:100%;object-fit:cover;object-position:50% 45%;display:block;filter:saturate(.95);transform:scale(1.02);transition:transform 1.6s var(--ease-out);}
+    .gv-band.in img{transform:none;}
+    .gv-band::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--bg) 0%,rgba(6,7,10,0) 16%,rgba(6,7,10,0) 62%,rgba(6,7,10,.75) 88%,var(--bg) 100%);pointer-events:none;}
+    .gv-band figcaption{position:absolute;z-index:1;left:max(24px,calc((100vw - var(--sheet)) / 2 + 24px));bottom:118px;}
+
+    /* caption chips integrated into photographs */
+    .gv-cap{display:inline-flex;flex-direction:column;gap:3px;border-radius:12px;padding:9px 13px;max-width:min(360px,78%);}
+    .gv-cap.glass{background:linear-gradient(135deg,rgba(14,16,22,.82),rgba(8,10,14,.7));border-color:rgba(255,255,255,.14);}
+    .gv-cap .i{font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);}
+    .gv-cap .t{font-family:var(--sans);font-size:12.5px;line-height:1.4;color:#fff;font-weight:500;}
+    .gv-fig.small .gv-cap,.gv-fig.crop .gv-cap{max-width:86%;}
+    .gv-fig{position:relative;margin:0;}
+    .gv-fig .ph{position:relative;overflow:hidden;border-radius:16px;background:var(--wash);box-shadow:0 0 0 1px var(--line-soft);}
+    .gv-fig .ph img{display:block;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease-out),filter .6s var(--ease);}
+    .gv-fig figcaption{position:absolute;left:14px;bottom:14px;z-index:2;pointer-events:none;}
+    @media (hover:hover) and (pointer:fine){
+      .gv-fig:hover .ph img{transform:scale(1.03);}
+    }
+
+    /* compositions reach into the sheet's padding on wide screens */
+    @media (min-width:901px){.gv-stack,.gv-detail,.gv-wide{margin-left:-28px !important;margin-right:-28px !important;}}
+
+    /* A — large image with a smaller one overlapping, for depth */
+    .gv-stack{position:relative;margin:46px 0 110px;}
+    .gv-stack .big{width:88%;}
+    .gv-stack .big .ph{aspect-ratio:1520/570;}
+    .gv-stack .small{position:absolute;right:0;bottom:-78px;width:50%;z-index:2;}
+    .gv-stack .small .ph{aspect-ratio:1520/572;box-shadow:0 0 0 1px rgba(255,255,255,.14),0 30px 70px -24px rgba(0,0,0,.95);}
+
+    /* B — featured image with a cropped detail beside it */
+    .gv-detail{display:grid;grid-template-columns:1.7fr 1fr;gap:14px;align-items:end;margin:40px 0;}
+    .gv-detail .main .ph{aspect-ratio:1520/569;}
+    .gv-detail .crop .ph{aspect-ratio:4/5;}
+    .gv-detail .crop .ph img{object-position:86% 30%;}
+    .gv-detail .crop{transform:translateY(-34px);}
+
+    /* C — wide panel, caption on the image */
+    .gv-wide{margin:40px 0;}
+    .gv-wide .ph{aspect-ratio:1520/478;}
+
+    .gv-list{list-style:none;padding:0;margin:22px 0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px 24px;}
+    .gv-list li{border-top:1px solid var(--line-soft);padding-top:10px;font-size:15px;line-height:1.55;color:var(--slate);}
+    .gv-list b{display:block;font-family:var(--mono);font-weight:400;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:2px;}
+
+    @media (max-width:640px){
+      .gv-band{height:46vh;}
+      .gv-band img{object-position:50% 40%;}
+      .gv-band figcaption{bottom:84px;left:16px;right:16px;}
+      .gv-stack{margin:34px 0 60px;}
+      .gv-stack .big{width:100%;}
+      .gv-stack .small{position:relative;right:auto;bottom:auto;width:78%;margin:-14% 0 0 auto;}
+      .gv-detail{grid-template-columns:1fr;}
+      .gv-detail .crop{transform:none;width:70%;margin-left:auto;margin-top:-18%;position:relative;z-index:2;}
+      .gv-detail .crop .ph{box-shadow:0 0 0 1px rgba(255,255,255,.14),0 24px 50px -20px rgba(0,0,0,.95);}
+      .gv-fig figcaption{left:10px;bottom:10px;}
+      .gv-cap{padding:8px 11px;}
+      .gv-cap .t{font-size:12px;}
+      .gv-list{grid-template-columns:1fr;}
+      .gv-fig .gv-cap .t{display:none;}
+      .gv-fig .gv-cap{max-width:none;padding:6px 10px;}
+      .gv-fig .gv-cap .i{white-space:nowrap;}
+      .gv-fig.big figcaption,.gv-detail .main figcaption{top:10px;bottom:auto;}
+    }
+    @media (prefers-reduced-motion:reduce){
+      .gv-band img,.gv-fig .ph img{transition:none;transform:none;}
+    }
+  </style>
 </head>
 
 <body id="page-top" class="liquid pg">
@@ -58,10 +130,16 @@
     <img class="proj-icon" src="../img/logos/segmuc.png" alt="Government logo" onerror="this.remove()">
     <span class="kicker">Software &nbsp;·&nbsp; Official website</span>
     <h1 class="hero-title">Government</h1>
-    <p class="hero-dek">Official website of the municipal public security department, centralising information for the population and for the agents who serve it.</p>
+    <p class="hero-dek">The official website of Altamira’s Municipal Secretariat of Public Security — its institutions, services, legislation and systems, in one place.</p>
   </div>
 </header>
 <!--/ Hero End /-->
+
+<!-- opening photograph -->
+<figure class="gv-band rv">
+  <img src="../img/screen/segmuc/01-home.webp" width="1520" height="527" alt="SEGMUC homepage: night aerial video of Municipal Police and Military Police vehicles assembled in formation" fetchpriority="high" decoding="async">
+  <figcaption><span class="gv-cap glass"><span class="i">01 · Home</span><span class="t">The site opens on a video of the city’s security forces — the people the Secretariat represents.</span></span></figcaption>
+</figure>
 
 <div class="sheet-wrap">
   <div class="sheet">
@@ -82,20 +160,67 @@
       <div class="prose">
 
         <p class="lead">
-          The Segmuc website was meticulously designed to streamline information access for the public, functioning as a cornerstone for the Data-Criminis intranet. Visitors to the website can conveniently explore the array of services offered by the Public Security Secretariat, a pivotal participant in the Unified Public Security System, contributing strategically to enhance public safety.
+          SEGMUC is the public face of Altamira’s Municipal Secretariat of Public Security, Urban Mobility and Citizenship Articulation. Designed and developed by Mr. Bëlger, the website brings together, in one place, the institutions, services, legislation and digital systems of municipal public security — for the citizens it serves and for the agents who serve them.
         </p>
 
-        <figure class="shot">
-          <div class="frame"><img src="../img/screen/aa-full.webp" alt="Government — screen 1" loading="lazy" decoding="async"></div>
-        </figure>
+        <h2>The institutions</h2>
 
-        <figure class="shot">
-          <div class="frame"><img src="../img/screen/ab-full.webp" alt="Government — screen 2" loading="lazy" decoding="async"></div>
-        </figure>
+        <p>
+          Four bodies carry out the Secretariat’s work, and each has its own space on the site: the <strong>Municipal Police (GCM)</strong>, <strong>Civil Defense</strong>, the <strong>Municipal Department of Transit (DEMUTRAN)</strong> and the <strong>Altamira Integrated Monitoring Center (CIMA)</strong>. Alongside them, an institutional-memory section keeps the history of those who commanded the Municipal Guard.
+        </p>
 
-        <figure class="shot">
-          <div class="frame"><img src="../img/screen/ac-full.webp" alt="Government — screen 3" loading="lazy" decoding="async"></div>
-        </figure>
+        <div class="gv-stack">
+          <figure class="gv-fig big">
+            <div class="ph"><img src="../img/screen/segmuc/02-organs.webp" width="1520" height="570" alt="SEGMUC organs and departments: Municipal Police, Civil Defense, Department of Transit and the Integrated Monitoring Center" loading="lazy" decoding="async"></div>
+            <figcaption><span class="gv-cap glass"><span class="i">02 · Organs</span><span class="t">Security, civil defense, traffic and monitoring — one secretariat.</span></span></figcaption>
+          </figure>
+          <figure class="gv-fig small">
+            <div class="ph"><img src="../img/screen/segmuc/03-memory.webp" width="1520" height="572" alt="Superintendency Gallery with portraits of former commanders of the Municipal Guard" loading="lazy" decoding="async"></div>
+            <figcaption><span class="gv-cap glass"><span class="i">03 · Institutional memory</span><span class="t">The Superintendency Gallery.</span></span></figcaption>
+          </figure>
+        </div>
+
+        <h2>Trust you can verify</h2>
+
+        <p>
+          The legal framework behind municipal public security is published openly — Federal Law No. 13.675/2018, which establishes the SUSP; Law No. 13.022/2014, the General Statute of Municipal Guards; and Municipal Decree No. 1263, which created CIMA. Beside it sits an authenticity service: anyone can validate a correctional certificate or an employee ID card directly against the Secretariat’s official database.
+        </p>
+
+        <div class="gv-detail">
+          <figure class="gv-fig main">
+            <div class="ph"><img src="../img/screen/segmuc/04-authenticity.webp" width="1520" height="569" alt="SEGMUC competencies and legislation list beside the document authenticity panel" loading="lazy" decoding="async"></div>
+            <figcaption><span class="gv-cap glass"><span class="i">04 · Legislation</span><span class="t">The laws and decrees that frame the Secretariat’s work.</span></span></figcaption>
+          </figure>
+          <figure class="gv-fig crop">
+            <div class="ph"><img src="../img/screen/segmuc/04-authenticity.webp" width="1520" height="569" alt="Detail of the authenticity panel with buttons to validate a certificate or an employee ID card" loading="lazy" decoding="async"></div>
+            <figcaption><span class="gv-cap glass"><span class="i">Detail</span><span class="t">Validate a certificate or an ID card.</span></span></figcaption>
+          </figure>
+        </div>
+
+        <h2>One door to every system</h2>
+
+        <p>
+          For staff, the <strong>Systems</strong> portal gathers the Secretariat’s digital platforms behind a single searchable page:
+        </p>
+
+        <ul class="gv-list">
+          <li><b>Intranet</b><a href="data-criminis.html">Data-Criminis v7</a></li>
+          <li><b>Artificial intelligence</b><a href="daria.html">D.A.R.I.A</a></li>
+          <li><b>National system</b>SINESP</li>
+          <li><b>Alerts</b>Alert Brazil</li>
+          <li><b>Hosting</b>cPanel</li>
+        </ul>
+
+        <div class="gv-wide">
+          <figure class="gv-fig ">
+            <div class="ph"><img src="../img/screen/segmuc/05-systems.webp" width="1520" height="478" alt="SEGMUC Systems portal listing Alert Brazil, cPanel, DARIA, Data-Criminis v7 and SINESP" loading="lazy" decoding="async"></div>
+            <figcaption><span class="gv-cap glass"><span class="i">05 · Systems</span><span class="t">Five platforms, one entry point.</span></span></figcaption>
+          </figure>
+        </div>
+
+        <p>
+          The website is where the Secretariat meets the public; Data-Criminis is where its work is done. Together they form one ecosystem: the functional identities issued inside the intranet are the same ones the public can verify on the website.
+        </p>
 
         <div class="cta-row">
           <a class="btn-ink" href="https://segmuc.altamira.pa.gov.br/" target="_blank" rel="noopener">Visit the official website</a>
@@ -135,7 +260,7 @@
             <li><a href="gpa_calculator.html"><span class="n">No. 03</span>GPA Calculator</a></li>
             <li><a href="code_generator.html"><span class="n">No. 04</span>Code Generator</a></li>
             <li><a href="daria.html"><span class="n">No. 05</span>D.A.R.I.A</a></li>
-            <li><a href="binary_tree.html"><span class="n">No. 06</span>Binary Tree</a></li>
+            <li><a href="neon_focus.html"><span class="n">No. 06</span>Neon Focus</a></li>
             <li><a href="coronscript.html"><span class="n">No. 07</span>Coronscript</a></li>
           </ul>
         </div>
