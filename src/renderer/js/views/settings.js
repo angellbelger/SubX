@@ -16,6 +16,7 @@ const SECTIONS = [
 ];
 const THEMES = [
   { name: 'Cyber Cyan', accent: '#00e5ff', accent2: '#a66bff', accent3: '#3dffa8', bg: '#05060b' },
+  { name: 'Quantum Pink', accent: '#ff2bd6', accent2: '#8b3dff', accent3: '#ff8ae8', bg: '#08030a' },
   { name: 'Synthwave', accent: '#ff3df2', accent2: '#7c4dff', accent3: '#ffd23d', bg: '#08040f' },
   { name: 'Matrix', accent: '#3dff8b', accent2: '#00c2a8', accent3: '#c6ff3d', bg: '#030805' },
   { name: 'Ice', accent: '#7fd8ff', accent2: '#4d7cff', accent3: '#c4f1ff', bg: '#050810' },
@@ -85,18 +86,28 @@ export function mount(root, { params }) {
     const fontSel = select(FONTS.map((f) => ({ value: f, label: f })), T.font, (v) => { set('timer.font', v); render(); });
     const preview = h('div', { class: 'timer-font-preview', style: { fontFamily: `'${T.font}'` } }, '12.34');
     pane.append(
+      group('Inspection time',
+        h('div', { class: 'insp-hero' },
+          h('div', { class: 'grow' },
+            h('b', {}, 'Inspection time'),
+            h('span', {}, T.inspection.default
+              ? 'On: press Space to start the 15-second inspection, hold Space until the timer turns green, release to start solving. Penalties apply (+2 / DNF).'
+              : 'Off: press Space and the timer starts immediately. Press Space again to stop. No countdown, prompts or penalties.')),
+          toggle(T.inspection.default, (v) => { set('timer.inspection.default', v); render(); })),
+        T.inspection.default ? h('div', {},
+          row('Inspection length', num('timer.inspectionMs', T.inspectionMs, { min: 1, max: 60, scale: 1000, suffix: 'seconds' }), 'Over the limit = +2, over limit + 2 s = DNF'),
+          row('Hold time before ready', range('timer.holdMs', T.holdMs, { min: 0, max: 1000, step: 50, fmt: (v) => `${v} ms` }), 'How long to hold Space before the timer turns green (stackmat ≈ 550 ms)'),
+          row('8 s / 12 s alerts', toggle(T.inspectionAlerts, (v) => set('timer.inspectionAlerts', v))),
+          row('Spoken alerts', toggle(T.inspectionVoice, (v) => set('timer.inspectionVoice', v)), 'Uses the system voice when available')) :
+          h('div', {},
+            row('Start without inspection', seg([{ value: 'instant', label: 'Instant on press' }, { value: 'hold', label: 'Hold & release' }], T.startMode || 'instant', (v) => { set('timer.startMode', v); render(); }), 'Instant: the timer starts the moment you press Space'),
+            (T.startMode || 'instant') === 'hold' ? row('Hold time before ready', range('timer.holdMs', T.holdMs, { min: 0, max: 1000, step: 50, fmt: (v) => `${v} ms` }), 'How long to hold Space before the timer turns green') : null),
+        row('Per-event inspection', evOverride('inspection', 'Inspection', (e) => e.inspection && T.inspection.default, { values: [true, false], fmt: (v) => (v ? 'On' : 'Off'), parse: (v) => v === 'true' }), 'Optional: give an event its own setting. Blindfolded and FMC have no inspection unless you turn it on here. The Inspection button on the timer screen switches it too.')),
       group('Starting & stopping',
-        row('Hold time before ready', range('timer.holdMs', T.holdMs, { min: 0, max: 1000, step: 50, fmt: (v) => `${v} ms` }), 'How long to hold space before the timer turns green (stackmat ≈ 550 ms)'),
         row('Stop with any key', toggle(T.stopAnyKey, (v) => set('timer.stopAnyKey', v)), 'Otherwise only Space stops the timer'),
         row('Hide interface while solving', toggle(T.hideWhileSolving, (v) => set('timer.hideWhileSolving', v)), 'Focus mode: only the timer stays on screen'),
         row('Running display', seg([{ value: 'full', label: 'Full' }, { value: 'seconds', label: 'Seconds' }, { value: 'hidden', label: 'Hidden' }], T.updateMode, (v) => set('timer.updateMode', v)), 'What the timer shows while running'),
         row('Ask before deleting last solve', toggle(T.confirmDNF, (v) => set('timer.confirmDNF', v)))),
-      group('Inspection (WCA 15 s)',
-        row('Use inspection', toggle(T.inspection.default, (v) => set('timer.inspection.default', v)), 'Blindfolded and FMC never use inspection by default'),
-        row('Inspection length', num('timer.inspectionMs', T.inspectionMs, { min: 1, max: 60, scale: 1000, suffix: 'seconds' }), 'Over the limit = +2, over limit + 2 s = DNF'),
-        row('8 s / 12 s alerts', toggle(T.inspectionAlerts, (v) => set('timer.inspectionAlerts', v))),
-        row('Spoken alerts', toggle(T.inspectionVoice, (v) => set('timer.inspectionVoice', v)), 'Uses the system voice when available'),
-        row('Per-event inspection', evOverride('inspection', 'Inspection', (e) => e.inspection && T.inspection.default, { values: [true, false], fmt: (v) => (v ? 'On' : 'Off'), parse: (v) => v === 'true' }))),
       group('Display',
         row('Timer font', h('div', { class: 'row' }, fontSel, preview), 'Orbitron and Rajdhani have proportional digits, so the time shifts slightly while running'),
         row('Timer size', range('timer.size', T.size, { min: 50, max: 160, fmt: (v) => `${v}%` })),
@@ -288,13 +299,13 @@ export function mount(root, { params }) {
     const info = await window.cf.app.info();
     pane.append(
       group('Backup & restore',
-        h('p', { class: 'dim', style: { margin: '0 0 8px' } }, 'Save your complete SubX data to one file and restore it any time, for example after reinstalling Windows. The backup contains every solve, session, scramble, penalty, note, training goal, setting and your cube customisation, including uploaded logos. Personal records are recalculated from your solves.'),
-        row('Export backup', h('button', { class: 'btn sm primary', onclick: exportBackup, html: `${icon('download', 14)} Export backup…` }), 'Saves a .subx file wherever you choose'),
+        h('p', { class: 'dim', style: { margin: '0 0 8px' } }, 'Save your complete Prisma Quantum data to one file and restore it any time, for example after reinstalling Windows. The backup contains every solve, session, scramble, penalty, note, training goal, setting and your cube customisation, including uploaded logos. Personal records are recalculated from your solves.'),
+        row('Export backup', h('button', { class: 'btn sm primary', onclick: exportBackup, html: `${icon('download', 14)} Export backup…` }), 'Saves a .pqbackup file wherever you choose'),
         row('Import backup', h('button', { class: 'btn sm', onclick: importBackup, html: `${icon('upload', 14)} Import backup…` }), 'Shows what is in the file before anything changes')),
       group('Import from other timers',
         h('p', { class: 'dim', style: { margin: '0 0 8px' } }, 'Bring in history from csTimer (.txt/.json export) or any CSV / text file with a time column (optional scramble, date, penalty columns). For Prisma Puzzle Timer, copy or export your times to a text/CSV file first.'),
         row('Import file', h('button', { class: 'btn sm', onclick: importFile, html: `${icon('upload', 14)} Import…` }))),
-      group('Export', row('All solves as CSV', h('button', { class: 'btn sm', onclick: async () => { const byId = Object.fromEntries(store.sessions.map((s) => [s.id, s])); const r = await window.cf.file.saveText('subx-all-solves.csv', toCSV(store.solves, byId)); if (r.ok) toast('CSV exported'); }, html: `${icon('download', 14)} Export CSV` }), 'For spreadsheets. Use “Export backup” to move SubX to another computer')),
+      group('Export', row('All solves as CSV', h('button', { class: 'btn sm', onclick: async () => { const byId = Object.fromEntries(store.sessions.map((s) => [s.id, s])); const r = await window.cf.file.saveText('prisma-quantum-all-solves.csv', toCSV(store.solves, byId)); if (r.ok) toast('CSV exported'); }, html: `${icon('download', 14)} Export CSV` }), 'For spreadsheets. Use “Export backup” to move Prisma Quantum to another computer')),
       group('Storage', row('Database file', h('span', { class: 'mono dim', style: { fontSize: '12px', userSelect: 'text' } }, info.dbFile)), row('Data folder', h('button', { class: 'btn sm', onclick: () => window.cf.app.openDataFolder() }, 'Open data folder')),
         row('Records', h('span', { class: 'mono' }, `${store.solves.length.toLocaleString()} solves · ${store.sessions.length} sessions`))));
   }
@@ -323,15 +334,15 @@ export function mount(root, { params }) {
     const refresh = () => {
       modeInfo.innerHTML = '';
       if (mode === 'replace') {
-        modeInfo.append(h('p', {}, h('b', {}, 'Replace: '), `your current ${r.current.solves.toLocaleString()} solves and ${r.current.sessions} sessions will be removed and replaced by the backup, including its settings. A temporary safety copy of your current data is saved first.`), ack);
+        modeInfo.append(h('p', {}, h('b', {}, 'Replace: '), `your current ${r.current.solves.toLocaleString()} solves and ${r.current.sessions} sessions will be removed and replaced by the backup${sm.hasSettings ? ', including its settings' : ' (your current settings and cube customisation are kept, because the file has none)'}. A temporary safety copy of your current data is saved first.`), ack);
         applyBtn.className = 'btn danger'; applyBtn.textContent = 'Replace all data'; applyBtn.disabled = !understood;
       } else {
-        modeInfo.append(h('p', {}, h('b', {}, 'Merge: '), 'the backup is added to your current data. Solves that are already here are skipped, so nothing is duplicated or deleted.'), settingsRow);
+        modeInfo.append(h('p', {}, h('b', {}, 'Merge: '), 'the backup is added to your current data. Solves that are already here are skipped, so nothing is duplicated or deleted.'), sm.hasSettings ? settingsRow : null);
         applyBtn.className = 'btn primary'; applyBtn.textContent = 'Merge into current data'; applyBtn.disabled = false;
       }
     };
     const body = h('div', { class: 'bk' },
-      h('div', { class: 'bk-file' }, h('span', { html: icon('check', 16) }), h('div', {}, h('b', {}, r.file), h('div', { class: 'dim', style: { fontSize: '12px' } }, `Valid SubX backup${r.meta.exportedAt ? ` · exported ${formatDate(r.meta.exportedAt)}` : ''}${r.meta.appVersion ? ` · SubX ${r.meta.appVersion}` : ''} · integrity ${r.warnings.length ? 'checked record by record' : 'verified'}`))),
+      h('div', { class: 'bk-file' }, h('span', { html: icon('check', 16) }), h('div', {}, h('b', {}, r.file), h('div', { class: 'dim', style: { fontSize: '12px' } }, `Valid Prisma Quantum backup${r.meta.exportedAt ? ` · exported ${formatDate(r.meta.exportedAt)}` : ''}${r.meta.appVersion ? ` · ${/^\d/.test(r.meta.appVersion) ? `version ${r.meta.appVersion}` : r.meta.appVersion}` : ''} · integrity ${r.warnings.length ? 'checked record by record' : 'verified'}`))),
       ...r.warnings.map((w) => h('div', { class: 'dim', style: { fontSize: '12px' } }, w)),
       h('div', { class: 'bk-grid' },
         kv('Solves', sm.solves.toLocaleString()), kv('Sessions', String(sm.sessions)), kv('Scrambles', sm.scrambles.toLocaleString()),
@@ -362,7 +373,7 @@ export function mount(root, { params }) {
     if (!f) return;
     let parsed;
     try { parsed = detectAndParse(f.content, store.event); } catch (e) { toast(`Could not read file: ${e.message}`, { type: 'error' }); return; }
-    if (parsed.format === 'subx') { toast('That is a SubX backup — use “Import backup” instead.'); return; }
+    if (parsed.format === 'pqbackup') { toast('That is a Prisma Quantum backup — use “Import backup” instead.'); return; }
     const total = parsed.sessions.reduce((a, s) => a + s.solves.length, 0);
     if (!total) { toast('No solves found in that file', { type: 'error' }); return; }
     const opts = parsed.sessions.map((s) => ({ ...s, include: true }));
@@ -385,8 +396,8 @@ export function mount(root, { params }) {
 
   async function about() {
     const info = await window.cf.app.info();
-    pane.append(group('SubX',
-      h('div', { class: 'about-hero' }, h('div', { class: 'brand-text', style: { fontSize: '28px' } }, h('b', {}, 'SUB'), h('span', {}, 'X')), h('div', { class: 'dim' }, `Version ${info.version}`)),
+    pane.append(group('Prisma Quantum',
+      h('div', { class: 'about-hero' }, h('div', { class: 'brand-text', style: { fontSize: '28px' } }, h('b', {}, 'PRISMA'), h('span', {}, 'QUANTUM')), h('div', { class: 'dim' }, `Version ${info.version}`)),
       row('Scramble engine', h('span', { class: 'mono' }, info.scrambleEngine), 'Random-state scrambles where the WCA requires them'),
       row('Electron / Chromium', h('span', { class: 'mono' }, `${info.electron} / ${info.chrome}`)),
       row('Platform', h('span', { class: 'mono' }, info.platform)),

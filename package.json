@@ -1,8 +1,8 @@
 {
-  "name": "subx",
-  "productName": "SubX",
+  "name": "prisma-quantum",
+  "productName": "Prisma Quantum",
   "version": "1.0.0",
-  "description": "SubX: next-generation speedcubing timer with WCA scrambles, premium 3D cube, solve history and advanced analytics.",
+  "description": "Prisma Quantum: next-generation speedcubing timer with WCA scrambles, premium 3D cube, solve history and advanced analytics.",
   "main": "src/main/main.js",
   "author": "Belger Company LTDA",
   "license": "UNLICENSED",
@@ -27,21 +27,22 @@
     "electron-builder": "^26.18.0"
   },
   "build": {
-    "appId": "com.belgercompany.subx",
-    "productName": "SubX",
+    "appId": "com.belgercompany.prismaquantum",
+    "productName": "Prisma Quantum",
     "directories": {
       "output": "release"
     },
     "files": [
       "src/**/*",
-      "build/icon.png",
       "node_modules/three/build/**/*",
       "node_modules/three/src/**/*",
       "node_modules/three/package.json",
       "node_modules/cubing/**/*",
       "node_modules/random-uint-below/**/*",
       "node_modules/sql.js/**/*",
-      "package.json"
+      "package.json",
+      "build/icon.png",
+      "build/icon.ico"
     ],
     "asarUnpack": [
       "node_modules/cubing/**/*",
@@ -53,7 +54,7 @@
         "nsis",
         "portable"
       ],
-      "icon": "build/icon.png"
+      "icon": "build/icon.ico"
     },
     "nsis": {
       "oneClick": false,

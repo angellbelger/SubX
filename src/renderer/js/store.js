@@ -15,7 +15,7 @@ export const DEFAULT_SHORTCUTS = {
 export const DEFAULT_SETTINGS = {
   theme: { accent: '#00e5ff', accent2: '#a66bff', accent3: '#3dffa8', bg: '#05060b', glass: 0.55, blur: 18, effects: true, compact: false },
   timer: {
-    font: 'Space Grotesk', size: 100, holdMs: 300, stopAnyKey: true, hideWhileSolving: true, showRunning: true, updateMode: 'full',
+    font: 'Space Grotesk', size: 100, startMode: 'instant', holdMs: 300, stopAnyKey: true, hideWhileSolving: true, showRunning: true, updateMode: 'full',
     inspection: { default: true, overrides: {} }, inspectionMs: 15000, inspectionAlerts: true, inspectionVoice: false,
     sounds: true, volume: 0.6, precision: { default: 2, overrides: {} }, manualEntry: false,
     colors: { idle: '#ffffff', holding: '#ff4d6d', ready: '#3dffa8', running: '#ffffff', inspection: '#ffffff' }, style: 'glass',
@@ -83,7 +83,8 @@ class Store extends EventTarget {
   get event() { return this.session?.event || '333'; }
   sessionSolves(id = this.sessionId) { return this.bySession.get(id) || []; }
   eventSolves(eventId, { includeWarmup = false } = {}) {
-    const warm = new Set(this.sessions.filter((s) => s.mode === 'warmup').map((s) => s.id));
+    // warm-ups and drills (e.g. PLL training) stay out of records and event-wide statistics
+    const warm = new Set(this.sessions.filter((s) => s.mode === 'warmup' || s.mode === 'drill').map((s) => s.id));
     return this.solves.filter((s) => s.event === eventId && (includeWarmup || !warm.has(s.session_id)));
   }
 

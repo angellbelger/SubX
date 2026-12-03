@@ -29,7 +29,7 @@ export function timeTicks(min, max, width) {
   }
   return out;
 }
-export const fmtDateTick = (span) => (v) => { const d = new Date(v); return span > 300 * DAY ? `${MON[d.getMonth()]} ${String(d.getFullYear()).slice(2)}` : `${d.getDate()} ${MON[d.getMonth()]}`; };
+export const fmtDateTick = (span) => (v) => { const d = new Date(v); return span > 300 * DAY ? `${MON[d.getMonth()]} ’${String(d.getFullYear()).slice(2)}` : `${d.getDate()} ${MON[d.getMonth()]}`; };
 
 export function calendarHeatmap(container, solves, { weeks = 53, onDay } = {}) {
   const counts = dailyCounts(solves);
@@ -142,8 +142,13 @@ export function mount(root, { topbar }) {
       ...wins.map((n, k) => ({ name: `ao${n}`, type: 'line', color: pal[k], width: 2, data: sm.windows[n] ? sm.windows[n].series.map((y, i) => ({ x: X(i), y })) : rolling(vals, n).map((y, i) => ({ x: X(i), y })) })),
     ];
     if (trend && st.xMode === 'index') progSeries.push({ name: 'Trend', type: 'line', color: 'rgba(232,238,255,0.45)', dash: [6, 6], width: 1.5, glow: false, noHover: true, data: [{ x: 0, y: trend.at(0) }, { x: vals.length - 1, y: trend.at(vals.length - 1) }] });
+    // keep rare outliers (e.g. a forgotten running timer) from flattening the chart
+    const okVals = vals.filter((x) => x !== DNF);
+    const cap = sm.q3 != null && okVals.length >= 20 ? sm.q3 + 3 * (sm.q3 - sm.q1) : null;
+    const hiddenOutliers = cap ? okVals.filter((x) => x > cap).length : 0;
+    if (hiddenOutliers) prog.el.querySelector('.sub').textContent += ` · ${hiddenOutliers} outlier${hiddenOutliers > 1 ? 's' : ''} above ${tf(cap)} not drawn`;
     const progChart = new Chart(progBox, {
-      series: progSeries, brush: true, smooth: false, yFormat: tf,
+      series: progSeries, brush: true, smooth: false, yFormat: tf, yMax: hiddenOutliers ? cap : undefined,
       xFormat: st.xMode === 'date' ? fmtDateTick(solves[solves.length - 1].created_at - solves[0].created_at) : (v) => `#${Math.round(v) + 1}`,
       xTicks: st.xMode === 'date' ? timeTicks : null,
       tooltip: (x, rows) => {
@@ -226,7 +231,7 @@ export function mount(root, { topbar }) {
     const row3 = h('div', { class: 'stats-grid' }); body.append(row3);
     const period = solves[solves.length - 1].created_at - solves[0].created_at > 120 * DAY ? 'month' : 'week';
     const groups = groupByPeriod(solves, period);
-    const plabel = (g) => { const d = new Date(g.start); return period === 'month' ? `${MON[d.getMonth()]} ${String(d.getFullYear()).slice(2)}` : `${d.getDate()} ${MON[d.getMonth()]}`; };
+    const plabel = (g) => { const d = new Date(g.start); return period === 'month' ? `${MON[d.getMonth()]} ’${String(d.getFullYear()).slice(2)}` : `${d.getDate()} ${MON[d.getMonth()]}`; };
     const vol = card(`${period === 'month' ? 'Monthly' : 'Weekly'} volume`, 'solves per period');
     const volBox = h('div', { class: 'chart-box' }); vol.content.append(volBox);
     charts.push(new Chart(volBox, { cat: true, categories: groups.map(plabel), yZero: true, yFormat: (v) => String(Math.round(v)), hover: 'point', series: [{ name: 'Solves', type: 'bar', color: pal[2], data: groups.map((g, i) => ({ x: i, y: g.count, g })) }], tooltip: (pt) => tooltipRows(plabel(pt.g), [{ label: 'Solves', color: pal[2], value: String(pt.y) }, { label: 'Time', color: pal[2], value: formatDuration(pt.g.solves.reduce((a, s) => a + s.time_ms, 0)) }]) }));

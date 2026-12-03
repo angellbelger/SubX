@@ -8,7 +8,7 @@ export function detectAndParse(text, fallbackEvent = '333') {
   const trimmed = text.trim();
   if (trimmed.startsWith('{')) {
     const data = JSON.parse(trimmed);
-    if (data.format === 'subx-backup' || data.format === 'cubeforge-backup') return { format: 'subx', backup: data };
+    if (['prisma-quantum-backup', 'subx-backup', 'cubeforge-backup'].includes(data.format)) return { format: 'pqbackup', backup: data };
     if (Object.keys(data).some((k) => /^session\d+$/.test(k))) return parseCsTimer(data, fallbackEvent);
     throw new Error('Unrecognised JSON file');
   }

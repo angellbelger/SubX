@@ -25,6 +25,18 @@ let scrambler = null;
 
 function userFile(...p) { return path.join(app.getPath('userData'), ...p); }
 
+/** The app was called SubX (and CubeForge before that). On the first start under the new name,
+ *  copy the existing database across so no solves, sessions or settings are lost. The old copy is left in place. */
+function migrateOldData() {
+  const target = userFile('prisma-quantum.sqlite');
+  if (fs.existsSync(target)) return;
+  const appData = app.getPath('appData');
+  const candidates = [path.join(appData, 'SubX', 'subx.sqlite'), path.join(appData, 'subx', 'subx.sqlite'), path.join(appData, 'CubeForge', 'cubeforge.sqlite'), path.join(appData, 'cubeforge', 'cubeforge.sqlite'), userFile('subx.sqlite')];
+  const found = candidates.find((f) => { try { return fs.statSync(f).size > 0; } catch (_) { return false; } });
+  if (!found) return;
+  try { fs.mkdirSync(path.dirname(target), { recursive: true }); fs.copyFileSync(found, target); console.log(`[migrate] copied ${found} -> ${target}`); } catch (e) { console.error('[migrate] failed', e); }
+}
+
 function resolveAppUrl(url) {
   const u = new URL(url);
   let rel = decodeURIComponent(u.pathname).replace(/^\/+/, '');
@@ -50,8 +62,8 @@ function createWindow() {
     minHeight: 700,
     backgroundColor: '#05060b',
     show: false,
-    title: 'SubX',
-    icon: path.join(ROOT, 'build', 'icon.png'),
+    title: 'Prisma Quantum',
+    icon: path.join(ROOT, 'build', process.platform === 'win32' ? 'icon.ico' : 'icon.png'),
     titleBarStyle: process.platform === 'darwin' ? 'hiddenInset' : 'hidden',
     titleBarOverlay: process.platform === 'darwin' ? undefined : { color: '#00000000', symbolColor: '#9fb3d9', height: 38 },
     webPreferences: {
@@ -65,7 +77,7 @@ function createWindow() {
   });
   if (settings.windowMaximized) win.maximize();
   win.once('ready-to-show', () => win.show());
-  win.loadURL('app://subx/index.html');
+  win.loadURL('app://prisma-quantum/index.html');
   if (isDev) win.webContents.openDevTools({ mode: 'detach' });
   if (process.env.CF_SMOKE && !app.isPackaged) {
     win.webContents.on('console-message', (e) => console.log(`[renderer:${e.level}] ${e.message} (${e.sourceId}:${e.lineNumber})`));
@@ -112,13 +124,13 @@ function registerIpc() {
   // clipboard
   h('clipboard:write', (t) => { clipboard.writeText(String(t)); return true; });
 
-  // backup / restore — one portable .subx file, validated before anything is changed
+  // backup / restore — one portable .pqbackup file, validated before anything is changed
   const pending = new Map(); // token -> validated backup waiting for the user's confirmation
   h('backup:export', async () => {
     const stamp = new Date().toISOString().slice(0, 10);
     const { canceled, filePath } = await dialog.showSaveDialog(win, {
-      title: 'Export SubX backup', defaultPath: path.join(app.getPath('documents'), `SubX-backup-${stamp}.subx`),
-      filters: [{ name: 'SubX backup', extensions: ['subx'] }],
+      title: 'Export Prisma Quantum backup', defaultPath: path.join(app.getPath('documents'), `Prisma-Quantum-backup-${stamp}.pqbackup`),
+      filters: [{ name: 'Prisma Quantum backup', extensions: ['pqbackup'] }],
     });
     if (canceled || !filePath) return { ok: false };
     store.saveNow();
@@ -129,12 +141,12 @@ function registerIpc() {
   });
   h('backup:inspect', async () => {
     const { canceled, filePaths } = await dialog.showOpenDialog(win, {
-      title: 'Import SubX backup', properties: ['openFile'],
-      filters: [{ name: 'SubX backup', extensions: ['subx', 'json'] }, { name: 'All files', extensions: ['*'] }],
+      title: 'Import Prisma Quantum backup', properties: ['openFile'],
+      filters: [{ name: 'Prisma Quantum backup', extensions: ['pqbackup', 'subx', 'json'] }, { name: 'All files', extensions: ['*'] }],
     });
     if (canceled || !filePaths[0]) return { ok: false, canceled: true };
     let parsed;
-    try { parsed = JSON.parse(fs.readFileSync(filePaths[0], 'utf8')); } catch (e) { return { ok: false, file: path.basename(filePaths[0]), errors: ['The file could not be read as a SubX backup (it is not valid backup data).'] }; }
+    try { parsed = JSON.parse(fs.readFileSync(filePaths[0], 'utf8')); } catch (e) { return { ok: false, file: path.basename(filePaths[0]), errors: ['The file could not be read as a Prisma Quantum backup (it is not valid backup data).'] }; }
     const v = validate(parsed);
     if (!v.ok) return { ok: false, file: path.basename(filePaths[0]), errors: v.errors, warnings: v.warnings };
     const token = crypto.randomUUID();
@@ -182,7 +194,8 @@ app.whenReady().then(async () => {
     return net.fetch(pathToFileURL(file).toString());
   });
 
-  store = await new Store(userFile('subx.sqlite')).open();
+  migrateOldData();
+  store = await new Store(userFile('prisma-quantum.sqlite')).open();
   scrambler = new Scrambler();
   scrambler.prefetch(['333']);
   registerIpc();

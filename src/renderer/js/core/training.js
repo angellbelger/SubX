@@ -23,6 +23,7 @@ export const MODES = {
   pb: { label: 'PB attempts', desc: 'Every solve is a shot at your best single. Tracks attempts and near-misses.' },
   warmup: { label: 'Warm-up', desc: 'A short block before serious solving. Excluded from global records.' },
   custom: { label: 'Custom training', desc: 'Your own goal (single, mean, Ao5, Ao12) and a fixed number of solves.' },
+  drill: { label: 'Drill / alg training', desc: 'PLL, OLL, BLD-letter or other drills. Kept in history, excluded from records.' },
 };
 
 export const GOAL_TYPES = { single: 'Single', ao5: 'Ao5', ao12: 'Ao12', mean: 'Session mean', count: 'Solve count' };

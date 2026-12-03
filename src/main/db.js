@@ -254,7 +254,7 @@ class Store {
   // ---------- backup / restore ----------
   exportJSON() {
     return {
-      format: 'subx-backup',
+      format: 'prisma-quantum-backup',
       version: SCHEMA_VERSION,
       exported_at: Date.now(),
       sessions: this.all('SELECT * FROM sessions'),
@@ -268,14 +268,16 @@ class Store {
   /** Replace everything with the backup's tables */
   restoreData(data) {
     this.transaction(() => {
-      for (const t of ['solves', 'sessions', 'scrambles', 'settings']) this.db.run(`DELETE FROM ${t}`);
+      // settings are only replaced when the backup carries them (e.g. a converted history file has none)
+      const withSettings = Array.isArray(data.settings) && data.settings.length > 0;
+      for (const t of ['solves', 'sessions', 'scrambles', ...(withSettings ? ['settings'] : [])]) this.db.run(`DELETE FROM ${t}`);
       const ins = (table, rows) => {
         for (const r of rows || []) {
           const cols = Object.keys(r);
           this.db.run(`INSERT INTO ${table}(${cols.join(',')}) VALUES(${cols.map(() => '?').join(',')})`, cols.map((c) => r[c]));
         }
       };
-      ins('sessions', data.sessions); ins('solves', data.solves); ins('scrambles', data.scrambles); ins('settings', data.settings);
+      ins('sessions', data.sessions); ins('solves', data.solves); ins('scrambles', data.scrambles); if (withSettings) ins('settings', data.settings);
     });
     this.ensureDefaultSession();
     this.saveNow();

@@ -42,7 +42,8 @@ export function mount(root, { topbar, params }) {
     // per-solve context: PB-at-the-time flag and ao5 ending at that solve (within its session)
     meta = new Map();
     const byEvent = new Map();
-    for (const s of store.solves) { if (!byEvent.has(s.event)) byEvent.set(s.event, []); byEvent.get(s.event).push(s); }
+    const excluded = new Set(store.sessions.filter((x) => x.mode === 'warmup' || x.mode === 'drill').map((x) => x.id));
+    for (const s of store.solves) { if (excluded.has(s.session_id)) { meta.set(s.id, { pb: false, v: solveValue(s) }); continue; } if (!byEvent.has(s.event)) byEvent.set(s.event, []); byEvent.get(s.event).push(s); }
     for (const [, list] of byEvent) {
       let best = Infinity;
       for (const s of list) { const v = solveValue(s); const pb = v !== DNF && v < best; if (pb) best = v; meta.set(s.id, { pb, v }); }
@@ -138,7 +139,7 @@ export function mount(root, { topbar, params }) {
   }
   async function exportCSV() {
     const byId = Object.fromEntries(store.sessions.map((s) => [s.id, s]));
-    const r = await window.cf.file.saveText(`subx-solves-${new Date().toISOString().slice(0, 10)}.csv`, toCSV([...rows].sort((a, b) => a.created_at - b.created_at), byId));
+    const r = await window.cf.file.saveText(`prisma-quantum-solves-${new Date().toISOString().slice(0, 10)}.csv`, toCSV([...rows].sort((a, b) => a.created_at - b.created_at), byId));
     if (r.ok) toast(`Exported ${rows.length} solves`);
   }
 

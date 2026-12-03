@@ -6,7 +6,7 @@ if ! command -v node >/dev/null 2>&1; then
   read -r -p "Press Enter to close"; exit 1
 fi
 if [ ! -f node_modules/electron/package.json ]; then
-  echo "First run: installing SubX. This takes a minute or two..."
+  echo "First run: installing Prisma Quantum. This takes a minute or two..."
   npm install || { echo "Installation failed."; read -r -p "Press Enter to close"; exit 1; }
 fi
 if [ ! -e node_modules/electron/path.txt ]; then

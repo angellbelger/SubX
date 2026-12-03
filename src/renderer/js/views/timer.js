@@ -130,7 +130,9 @@ export function mount(root, { topbar }) {
     const manualBtn = h('button', { class: `btn sm ${S().timer.manualEntry ? 'active' : ''}`, title: 'Manual time entry (Ctrl+M)', onclick: () => toggleManual(), html: `${icon('keyboard', 15)} Manual` });
     const layoutBtn = h('button', { class: 'btn sm', title: 'Customise layout', onclick: () => layoutPopover(layoutBtn), html: `${icon('layout', 15)} Layout` });
     const focusBtn = h('button', { class: 'btn icon sm', title: 'Focus mode (Ctrl+Shift+F)', onclick: () => document.body.classList.toggle('focus-mode'), html: icon('focus', 15) });
-    topbar.right.append(manualBtn, layoutBtn, focusBtn);
+    const inspOn = store.inspectionFor(store.event);
+    const inspBtn = h('button', { class: `btn sm ${inspOn ? 'active' : ''}`, title: 'Inspection time on/off (also in Settings › Timer)', onclick: (e) => { e.currentTarget.blur(); toggleInspection(); }, html: `${icon('clock', 15)} Inspection ${inspOn ? 'on' : 'off'}` });
+    topbar.right.append(inspBtn, manualBtn, layoutBtn, focusBtn);
   }
 
   function layoutPopover(anchor) {
@@ -225,7 +227,16 @@ export function mount(root, { topbar }) {
 
   // ---------------------------------------------------------------- timer
   function configureMachine() {
-    machine.configure({ inspection: store.inspectionFor(store.event) && !S().timer.manualEntry, inspectionMs: S().timer.inspectionMs, holdMs: S().timer.holdMs });
+    machine.configure({ inspection: store.inspectionFor(store.event) && !S().timer.manualEntry, inspectionMs: S().timer.inspectionMs, holdMs: S().timer.holdMs, startMode: S().timer.startMode || 'instant' });
+  }
+  /** Quick on/off from the timer screen: follows the global switch, or this event's own setting where it has one */
+  function toggleInspection() {
+    if (machine.state !== STATE.IDLE) return;
+    const on = !store.inspectionFor(store.event);
+    const overrides = { ...S().timer.inspection.overrides };
+    if (ev().inspection) { delete overrides[store.event]; store.setSetting('timer.inspection.overrides', overrides); store.setSetting('timer.inspection.default', on); }
+    else { overrides[store.event] = on; store.setSetting('timer.inspection.overrides', overrides); } // BLD / FMC: off by default
+    toast(on ? 'Inspection on: press Space to start the 15 s countdown' : 'Inspection off: press Space to start the timer', { ms: 2200 });
   }
   const prec = () => store.precisionFor(store.event);
 
@@ -303,7 +314,7 @@ export function mount(root, { topbar }) {
   }
 
   function checkRecords(solve) {
-    if (store.session?.mode === 'warmup') return;
+    if (store.session?.mode === 'warmup' || store.session?.mode === 'drill') return;
     const v = solveValue(solve);
     const all = store.eventSolves(solve.event);
     const prev = all.filter((s) => s.id !== solve.id).map(solveValue);
@@ -346,7 +357,7 @@ export function mount(root, { topbar }) {
     else {
       timerText.classList.remove('hidden'); manualInput.classList.add('hidden');
       timerText.textContent = last ? formatSolve(last, prec()) : (0).toFixed(prec());
-      timerHint.textContent = machine.opts.inspection ? 'Press space to inspect' : 'Hold space, release to start';
+      timerHint.textContent = machine.opts.inspection ? 'Press space to start inspection' : machine.opts.startMode === 'instant' ? 'Press space to start · space again to stop' : 'Hold space, release to start';
     }
     timerSub.textContent = '';
     lastActions.classList.remove('hidden');
@@ -409,7 +420,7 @@ export function mount(root, { topbar }) {
       const pct = Math.min(100, (sess.length / target) * 100);
       items.push(h('div', { class: 'hud-item hud-progress' }, h('span', { class: 'dim' }, s.mode === 'warmup' ? 'Warm-up' : 'Session progress'), h('b', { class: 'mono' }, `${sess.length}/${target}`), h('div', { class: 'bar' }, h('i', { style: { width: `${pct}%` } }))));
     }
-    if (s.mode === 'warmup') items.push(h('div', { class: 'hud-item' }, h('span', { class: 'dim' }, 'Not counted in global records'), h('span', { class: 'badge violet' }, 'WARM-UP')));
+    if (s.mode === 'warmup' || s.mode === 'drill') items.push(h('div', { class: 'hud-item' }, h('span', { class: 'dim' }, 'Not counted in global records'), h('span', { class: 'badge violet' }, s.mode === 'drill' ? 'DRILL' : 'WARM-UP')));
     if (items.length) hud.append(...items);
     hud.classList.toggle('hidden', !items.length);
   }
@@ -422,7 +433,7 @@ export function mount(root, { topbar }) {
     const cols = h('div', { class: 'times-cols' }, h('span', {}, '#'), h('span', {}, 'time'), h('span', {}, ev().format === 'ao5' ? 'ao5' : 'mo3'), h('span', {}, 'ao12'));
     const body = h('div', { class: 'times-body' });
     timesPanel.append(head, cols, body);
-    if (!sess.length) { body.append(h('div', { class: 'empty', html: `${icon('timer', 40)}<div>No solves yet.<br>Hold <span class="kbd">Space</span> and release to start.</div>` })); return; }
+    if (!sess.length) { body.append(h('div', { class: 'empty', html: `${icon('timer', 40)}<div>No solves yet.<br>${machine.opts.inspection ? 'Press <span class="kbd">Space</span> to start inspection.' : machine.opts.startMode === 'instant' ? 'Press <span class="kbd">Space</span> to start.' : 'Hold <span class="kbd">Space</span> and release to start.'}</div>` })); return; }
     const vals = sess.map(solveValue); const n1 = ev().format === 'ao5' ? 5 : 3;
     const r1 = rolling(vals, n1, n1 === 3 ? 0 : 1); const r12 = rolling(vals, 12);
     const ref = refStats(sess.slice(-200));
@@ -541,7 +552,7 @@ export function mount(root, { topbar }) {
     if (path.startsWith('layout') || path === 'timer.size' || path === 'timer.style' || path === '*') applyLayout();
     if (path.startsWith('centerCaps')) { if (display) display.updateCaps(S().centerCaps); }
     else if (path.startsWith('cube') || path === 'dragTurn' || path === 'twistyViz' || path === '*') { if (display) { display.dispose(); display = null; } setupDisplay(); }
-    if (path.startsWith('timer')) { configureMachine(); if (machine.state === STATE.IDLE) renderIdle(); }
+    if (path.startsWith('timer')) { configureMachine(); if (path.startsWith('timer.inspection') || path === 'timer.manualEntry' || path === 'timer.startMode') { renderTopbar(); renderTimes(); } if (machine.state === STATE.IDLE) renderIdle(); }
   }));
 
   applyLayout();

@@ -50,7 +50,8 @@ export function mount(root, { navigate, topbar }) {
     // per-event cards
     const evGrid = h('div', { class: 'event-cards' });
     for (const e of events) {
-      const solves = store.eventSolves(e.id, { includeWarmup: true });
+      const solves = store.eventSolves(e.id);
+      if (!solves.length) continue;
       const p = store.precisionFor(e.id); const fv = (v) => formatValue(v, e.id, p);
       const sm = summarize(solves, e.format === 'ao5' ? [5, 12] : [3, 5]);
       const n = e.format === 'ao5' ? 5 : 3;
@@ -85,7 +86,9 @@ export function mount(root, { navigate, topbar }) {
       if (curSolves.length < 2) { tBox.append(h('div', { class: 'empty' }, 'Not enough solves yet.')); return; }
       const vals = curSolves.map(solveValue); const r5 = rolling(vals, 5); const r12 = rolling(vals, 12);
       const series = [{ name: 'Single', type: 'scatter', color: 'rgba(190,205,255,0.8)', data: vals.map((y, x) => ({ x, y: y === DNF ? null : y })) }, { name: 'ao5', type: 'line', color: pal[0], data: r5.map((y, x) => ({ x, y })) }, { name: 'ao12', type: 'line', color: pal[1], data: r12.map((y, x) => ({ x, y })) }];
-      const ch = new Chart(tBox, { series, smooth: vals.length < 300, yFormat: (v) => formatTime(v, 1), xFormat: (v) => `${Math.round(v) - vals.length + 1 || 'now'}`, tooltip: (x, rows) => tooltipRows(formatDate(curSolves[Math.round(x)]?.created_at || Date.now()), rows.map((r) => ({ label: r.s.name, color: r.s.color, value: fv(r.p.y) }))) });
+      const okv = vals.filter((x) => x !== DNF).sort((a, b) => a - b); const qa = okv[Math.floor(okv.length * 0.25)]; const qb = okv[Math.floor(okv.length * 0.75)];
+      const cap = okv.length >= 20 && okv[okv.length - 1] > qb + 3 * (qb - qa) ? qb + 3 * (qb - qa) : undefined;
+      const ch = new Chart(tBox, { series, yMax: cap, smooth: vals.length < 300, yFormat: (v) => formatTime(v, 1), xFormat: (v) => `${Math.round(v) - vals.length + 1 || 'now'}`, tooltip: (x, rows) => tooltipRows(formatDate(curSolves[Math.round(x)]?.created_at || Date.now()), rows.map((r) => ({ label: r.s.name, color: r.s.color, value: fv(r.p.y) }))) });
       tBox.prepend(legend(ch, [{ name: 'Single', color: 'rgba(190,205,255,0.8)', dot: true }, { name: 'ao5', color: pal[0] }, { name: 'ao12', color: pal[1] }]));
       charts.push(ch);
     });

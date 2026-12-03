@@ -77,9 +77,10 @@ body.solving .bg-grid { animation-play-state: paused; }
 .sidebar { width: var(--sidebar-w); flex: none; display: flex; flex-direction: column; padding: 14px 12px; gap: 8px; background: linear-gradient(180deg, rgba(10, 14, 26, .82), rgba(8, 10, 20, .7)); border-right: 1px solid var(--border); backdrop-filter: blur(var(--glass-blur)); transition: width .3s var(--ease), opacity .3s; -webkit-app-region: drag; }
 .sidebar > * { -webkit-app-region: no-drag; }
 .brand { display: flex; align-items: center; gap: 10px; padding: 6px 8px 18px; -webkit-app-region: drag; }
-.brand-mark { width: 34px; height: 34px; filter: drop-shadow(0 0 10px rgba(var(--accent-rgb), .55)); flex: none; }
+.brand-mark { width: 38px; height: 38px; filter: drop-shadow(0 0 1.5px rgba(255, 90, 230, .9)) drop-shadow(0 0 7px rgba(255, 43, 214, .5)); flex: none; }
 .brand-mark svg { width: 100%; height: 100%; }
-.brand-text { font-family: 'Orbitron', var(--font-display); font-size: 17px; letter-spacing: .16em; white-space: nowrap; }
+.brand-text { font-family: 'Orbitron', var(--font-display); font-size: 15px; letter-spacing: .14em; white-space: nowrap; display: flex; flex-direction: column; line-height: 1.15; }
+.brand-text span { font-size: .7em; letter-spacing: .42em; }
 .brand-text b { color: var(--text); font-weight: 700; }
 .brand-text span { background: linear-gradient(90deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; color: transparent; font-weight: 600; }
 .nav { display: flex; flex-direction: column; gap: 4px; flex: 1; }

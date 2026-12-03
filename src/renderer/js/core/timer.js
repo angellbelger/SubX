@@ -9,7 +9,8 @@ export const STATE = {
 
 export class TimerMachine {
   constructor(opts = {}) {
-    this.opts = { inspection: false, inspectionMs: 15000, holdMs: 300, ...opts };
+    // startMode (inspection off only): 'instant' = starts on the key press, 'hold' = hold until ready, start on release
+    this.opts = { inspection: false, inspectionMs: 15000, holdMs: 300, startMode: 'instant', ...opts };
     this.listeners = new Set();
     this.reset();
   }
@@ -44,6 +45,7 @@ export class TimerMachine {
     switch (this.state) {
       case STATE.IDLE:
         if (this.opts.inspection) { this.pendingInspect = true; return; }
+        if (this.opts.startMode === 'instant') { this.startTime = t; this.set(STATE.RUNNING); return; }
         this.holdStart = t; this.set(STATE.HOLDING); return;
       case STATE.INSPECTING:
         this.holdStart = t; this.wasInspecting = true; this.set(STATE.HOLDING); return;

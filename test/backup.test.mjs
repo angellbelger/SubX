@@ -6,7 +6,7 @@ const require = createRequire(import.meta.url);
 const { Store } = require('../src/main/db.js');
 const { buildBackup, serialize, validate } = require('../src/main/backup.js');
 
-async function fresh(name) { const f = `/tmp/subx-test-${name}-${process.pid}.sqlite`; fs.rmSync(f, { force: true }); return new Store(f).open(); }
+async function fresh(name) { const f = `/tmp/pq-test-${name}-${process.pid}.sqlite`; fs.rmSync(f, { force: true }); return new Store(f).open(); }
 
 test('export → validate → replace restores everything', async () => {
   const a = await fresh('a');

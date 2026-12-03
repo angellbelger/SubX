@@ -51,7 +51,7 @@ test('format & parse', () => {
   assert.equal(formatSolve({ event: '333fm', moves: 28, penalty: 0 }), '28');
 });
 test('timer without inspection', () => {
-  const t = new TimerMachine({ holdMs: 300 });
+  const t = new TimerMachine({ holdMs: 300, startMode: 'hold' });
   const solves = []; t.on((e) => e.type === 'solve' && solves.push(e));
   t.press(0); assert.equal(t.state, STATE.HOLDING);
   t.tick(100); t.release(100); assert.equal(t.state, STATE.IDLE); // too early
@@ -60,6 +60,16 @@ test('timer without inspection', () => {
   t.anyKey(13400.4); assert.equal(t.state, STATE.STOPPED);
   assert.equal(solves[0].time, 12000);
   t.release(13500); assert.equal(t.state, STATE.IDLE);
+});
+test('timer instant start without inspection', () => {
+  const t = new TimerMachine({ inspection: false, startMode: 'instant' });
+  const solves = []; t.on((e) => e.type === 'solve' && solves.push(e));
+  t.press(1000); assert.equal(t.state, STATE.RUNNING);   // starts on the press itself
+  t.release(1080); assert.equal(t.state, STATE.RUNNING); // releasing does nothing
+  t.press(13000); assert.equal(t.state, STATE.STOPPED);   // Space again stops
+  assert.equal(solves[0].time, 12000); assert.equal(solves[0].penalty, 0); assert.equal(solves[0].inspectionMs, null);
+  t.release(13050); assert.equal(t.state, STATE.IDLE);
+  t.press(20000); assert.equal(t.state, STATE.RUNNING);   // next solve starts straight away
 });
 test('timer inspection penalties', () => {
   const t = new TimerMachine({ inspection: true, holdMs: 300 });

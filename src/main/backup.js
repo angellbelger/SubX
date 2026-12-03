@@ -1,6 +1,6 @@
 'use strict';
 /**
- * Portable backups: one .subx file (JSON) holding every session, solve, scramble and setting
+ * Portable backups: one .pqbackup file (JSON) holding every session, solve, scramble and setting
  * (cube customisation and uploaded logos live in the settings), plus a SHA-256 checksum.
  *
  * Restore flow: inspect(file) validates format, version and checksum and returns a summary;
@@ -8,8 +8,8 @@
  */
 const crypto = require('crypto');
 
-const FORMAT = 'subx-backup';
-const LEGACY_FORMATS = ['cubeforge-backup'];
+const FORMAT = 'prisma-quantum-backup';
+const LEGACY_FORMATS = ['subx-backup', 'cubeforge-backup']; // files from the app's earlier names still import
 const VERSION = 2;
 
 const sha256 = (s) => crypto.createHash('sha256').update(s).digest('hex');
@@ -18,7 +18,7 @@ function buildBackup(store, appVersion) {
   const raw = store.exportJSON();
   const data = { sessions: raw.sessions, solves: raw.solves, scrambles: raw.scrambles, settings: raw.settings };
   const json = JSON.stringify(data);
-  return { format: FORMAT, version: VERSION, app: 'SubX', appVersion, exportedAt: Date.now(), summary: summarize(data), checksum: sha256(json), data };
+  return { format: FORMAT, version: VERSION, app: 'Prisma Quantum', appVersion, exportedAt: Date.now(), summary: summarize(data), checksum: sha256(json), data };
 }
 
 function serialize(backup) {
@@ -57,11 +57,11 @@ function summarize(data) {
 /** Validate a parsed file. Returns { ok, errors[], warnings[], data, meta } */
 function validate(parsed) {
   const errors = []; const warnings = [];
-  if (!parsed || typeof parsed !== 'object') return { ok: false, errors: ['The file is not a SubX backup.'], warnings };
+  if (!parsed || typeof parsed !== 'object') return { ok: false, errors: ['The file is not a Prisma Quantum backup.'], warnings };
   const isLegacy = LEGACY_FORMATS.includes(parsed.format);
-  if (parsed.format !== FORMAT && !isLegacy) return { ok: false, errors: ['The file is not a SubX backup.'], warnings };
+  if (parsed.format !== FORMAT && !isLegacy) return { ok: false, errors: ['The file is not a Prisma Quantum backup.'], warnings };
   const version = parsed.version || 1;
-  if (version > VERSION) errors.push(`This backup was made by a newer version of SubX (format v${version}). Update the app, then import it again.`);
+  if (version > VERSION) errors.push(`This backup was made by a newer version of Prisma Quantum (format v${version}). Update the app, then import it again.`);
   // v1 files kept the tables at the top level
   const data = parsed.data || { sessions: parsed.sessions, solves: parsed.solves, scrambles: parsed.scrambles, settings: parsed.settings };
   if (parsed.checksum) {
