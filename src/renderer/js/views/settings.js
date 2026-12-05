@@ -15,8 +15,8 @@ const SECTIONS = [
   ['shortcuts', 'Shortcuts', 'keyboard'], ['graphs', 'Graphs', 'stats'], ['defaults', 'Defaults', 'target'], ['data', 'Data & backup', 'archive'], ['about', 'About', 'info'],
 ];
 const THEMES = [
+  { name: 'Quantum Pink (default)', accent: '#ff2bd6', accent2: '#8b3dff', accent3: '#ff8ae8', bg: '#08030a' },
   { name: 'Cyber Cyan', accent: '#00e5ff', accent2: '#a66bff', accent3: '#3dffa8', bg: '#05060b' },
-  { name: 'Quantum Pink', accent: '#ff2bd6', accent2: '#8b3dff', accent3: '#ff8ae8', bg: '#08030a' },
   { name: 'Synthwave', accent: '#ff3df2', accent2: '#7c4dff', accent3: '#ffd23d', bg: '#08040f' },
   { name: 'Matrix', accent: '#3dff8b', accent2: '#00c2a8', accent3: '#c6ff3d', bg: '#030805' },
   { name: 'Ice', accent: '#7fd8ff', accent2: '#4d7cff', accent3: '#c4f1ff', bg: '#050810' },

@@ -13,7 +13,7 @@ export const DEFAULT_SHORTCUTS = {
 };
 
 export const DEFAULT_SETTINGS = {
-  theme: { accent: '#00e5ff', accent2: '#a66bff', accent3: '#3dffa8', bg: '#05060b', glass: 0.55, blur: 18, effects: true, compact: false },
+  theme: { accent: '#ff2bd6', accent2: '#8b3dff', accent3: '#ff8ae8', bg: '#08030a', glass: 0.55, blur: 18, effects: true, compact: false },
   timer: {
     font: 'Space Grotesk', size: 100, startMode: 'instant', holdMs: 300, stopAnyKey: true, hideWhileSolving: true, showRunning: true, updateMode: 'full',
     inspection: { default: true, overrides: {} }, inspectionMs: 15000, inspectionAlerts: true, inspectionVoice: false,
